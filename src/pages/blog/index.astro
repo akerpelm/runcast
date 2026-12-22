@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/layout/Header.astro";
+import RidgeHead from "@/components/layout/RidgeHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 
 const posts = (await getCollection("blog"))
@@ -14,49 +14,27 @@ const description =
 ---
 
 <Layout title={title} description={description}>
-  <Header />
-  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-    <div class="mb-10">
-      <h1 class="text-4xl text-foreground">Running weather guides</h1>
-      <p class="mt-2 text-muted-foreground">
-        Tips, science, and guides for running in any weather.
-      </p>
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2">
-      {
-        posts.map((post) => (
-          <a
-            href={`/blog/${post.id}`}
-            class="bg-card text-card-foreground card-surface flex flex-col gap-4 p-5"
-            data-slot="card"
-          >
+  <RidgeHead>
+    <h1 class="page-title">Running weather guides</h1>
+    <p class="mt-4 text-lg leading-snug">Tips, science, and guides for running in any weather.</p>
+  </RidgeHead>
+  <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+    <ul>
+      {posts.map((post) => (
+        <li class="border-b border-hair">
+          <a href={`/blog/${post.id}`} class="group grid gap-x-10 gap-y-2 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <h2 class="text-xl leading-snug group-hover:text-primary">{post.data.title}</h2>
             <div>
-              <p class="text-xs text-muted-foreground">
-                {post.data.publishDate.toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
+              <p class="leading-relaxed">{post.data.description}</p>
+              <p class="mt-2 flex flex-wrap gap-x-5 text-sm text-muted-foreground">
+                <span>{post.data.publishDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+                <span>{post.data.tags.join(", ")}</span>
               </p>
-              <h2 class="mt-1 text-lg font-semibold text-foreground leading-snug">
-                {post.data.title}
-              </h2>
-              <p class="mt-2 text-sm text-muted-foreground line-clamp-3">
-                {post.data.description}
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-auto">
-              {post.data.tags.map((tag: string) => (
-                <span class="starwind-badge inline-flex items-center rounded-full font-medium whitespace-nowrap bg-foreground/10 text-foreground px-2.5 py-0.5 text-xs">
-                  {tag}
-                </span>
-              ))}
             </div>
           </a>
-        ))
-      }
-    </div>
+        </li>
+      ))}
+    </ul>
   </main>
   <Footer />
 </Layout>
