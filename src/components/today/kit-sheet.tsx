@@ -15,19 +15,19 @@ export function KitSheet() {
   function reason(item: string): string {
     if (item.includes("Wind-resistant")) return `${speedDisplay(h.windSpeed, prefs.metric)} wind`;
     if (item.includes("Water-resistant") || item.includes("Waterproof")) return `${h.precipProbability}% chance of rain`;
-    if (item === "Sunscreen") return `UV ${h.uvIndex}`;
+    if (item === "Sunscreen") return `UV ${Math.round(h.uvIndex)}`;
     if (item.includes("Brimmed cap")) return "Cold rain";
     if (item === "High-vis vest" || item === "Reflective vest" || item === "Headlamp") {
       return visMi < 3 ? `Visibility ${visMi < 1 ? "under 1" : Math.round(visMi)} mi` : "After dark";
     }
     if (item.includes("Balaclava") || item.includes("Face coverage")) return `Wind chill ${td(b.windChill)}`;
-    if ((item === "Lightweight cap" || item === "Sunglasses") && h.uvIndex >= 6) return `UV ${h.uvIndex}`;
+    if ((item === "Lightweight cap" || item === "Sunglasses") && h.uvIndex >= 6) return `UV ${Math.round(h.uvIndex)}`;
     return `For ${td(target)}`;
   }
 
   const zone = (label: string, main: string, alts: string[]) => (
     <div className="border-t border-hair py-4">
-      <h3 className="font-(family-name:--font-body) text-sm font-semibold text-muted-foreground">{label}</h3>
+      <h3 className="font-(family-name:--face-body) text-sm font-semibold text-muted-foreground">{label}</h3>
       <p className="mt-1 text-lg font-bold">{main}</p>
       <p className="text-sm text-muted-foreground">{reason(main)}</p>
       {alts.length > 0 && <p className="text-sm text-muted-foreground">Or {alts.join(", ").toLowerCase()}</p>}
@@ -45,7 +45,7 @@ export function KitSheet() {
         {zone("Torso", b.clothing.top, b.clothing.topAlts || [])}
         {b.clothing.accessories.length > 0 && (
           <div className="border-t border-hair py-4">
-            <h3 className="font-(family-name:--font-body) text-sm font-semibold text-muted-foreground">Extras</h3>
+            <h3 className="font-(family-name:--face-body) text-sm font-semibold text-muted-foreground">Extras</h3>
             <ul className="mt-2 space-y-2">
               {b.clothing.accessories.map((a) => (
                 <li key={a} className="flex items-baseline justify-between gap-4">

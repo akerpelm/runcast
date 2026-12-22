@@ -5,7 +5,7 @@ import { useToday } from "./today-context";
 
 /** Desktop: the selected hour's facts in a two-column grid. */
 export function ConditionsGrid() {
-  const { view } = useToday();
+  const { view, actions } = useToday();
   const { b, prefs } = view;
   const h = b.hour;
   const td = (f: number) => tempDisplay(f, prefs.celsius);
@@ -16,7 +16,7 @@ export function ConditionsGrid() {
     ["Rain chance", `${h.precipProbability}%`],
     ["Dew point", `${td(h.dewPoint)} (${Math.round(h.humidity)}% humidity)`],
     ["Air quality", b.aqiForHour !== undefined ? `AQI ${b.aqiForHour}` : "n/a"],
-    ["UV index", `${h.uvIndex}`],
+    ["UV index", `${Math.round(h.uvIndex)}`],
     ["Daylight", `${b.daylight.sunrise}–${b.daylight.sunset}`],
     b.nextRain
       ? ["Next rain", `${getDayLabel(b.nextRain.time.slice(0, 10))} ${formatTime(new Date(b.nextRain.time))}`]
@@ -24,12 +24,15 @@ export function ConditionsGrid() {
   ];
   return (
     <section aria-labelledby="aside-cond">
-      <h2 id="aside-cond" className="font-(family-name:--font-display) text-lg font-bold uppercase tracking-[0.04em]">Conditions at {hourLabel(h.time)}</h2>
-      <dl className="mt-2 grid grid-cols-2 gap-x-6">
+      <div className="-mt-2.5 flex items-center justify-between">
+        <h2 id="aside-cond" className="section-title">Conditions at {hourLabel(h.time)}</h2>
+        {!view.embed && <button type="button" onClick={() => actions.openSheet("hours")} className="press min-h-11 font-semibold text-primary">Hour by hour</button>}
+      </div>
+      <dl className="mt-2 grid grid-cols-2 gap-x-8">
         {facts.map(([k, v]) => (
-          <div key={k} className="flex items-baseline justify-between gap-3 border-t border-hair py-1.5">
+          <div key={k} className="border-t border-hair py-2.5">
             <dt className="text-sm text-muted-foreground">{k}</dt>
-            <dd className="text-right text-[0.95rem] font-semibold">{v}</dd>
+            <dd className="text-[0.95rem] font-semibold">{v}</dd>
           </div>
         ))}
       </dl>

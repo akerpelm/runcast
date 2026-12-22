@@ -15,11 +15,10 @@ export function RunWindows() {
   return (
     <>
       <ul>
-        {bw.ranked.map((w) => (
-          <li key={w.startHour} className="flex items-start gap-3 border-t border-hair py-3">
-            <span className={`mt-0.5 inline-flex min-w-14 justify-center rounded-full px-2 py-0.5 text-xs font-bold ${w.label === "Best" ? "bg-infield text-white" : "border border-hair text-foreground"}`}>{w.label}</span>
+        {bw.ranked.map((w, i) => (
+          <li key={w.startHour} className="border-t border-hair py-3">
             <div>
-              <p className="text-base font-bold">{timeRange(w.startHour, w.endHour)}</p>
+              <p className="text-base font-bold">{w.label}, {timeRange(w.startHour, w.endHour)}{i === 0 ? ". Best" : ""}</p>
               <p className="text-sm text-muted-foreground">{w.summary}</p>
             </div>
           </li>

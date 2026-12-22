@@ -13,7 +13,7 @@ export function DayTabs() {
   }, [view.day]);
 
   return (
-    <nav aria-label="Choose a day" data-scroll-row className="no-scrollbar fade-edge -mx-4 flex gap-1 overflow-x-auto px-4 pb-3">
+    <nav aria-label="Choose a day" data-scroll-row className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 py-1">
       {view.days.map((d) => {
         const on = d.date === view.day;
         return (

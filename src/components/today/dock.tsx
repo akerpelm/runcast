@@ -17,7 +17,7 @@ export function Dock() {
     </button>
   );
   return (
-    <nav aria-label="Quick actions" className="pad-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-hair bg-background/95 px-3 pt-2 backdrop-blur-sm lg:hidden">
+    <nav aria-label="Quick actions" className="pad-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-hair bg-background px-3 pt-2 lg:hidden">
       <div className="mx-auto flex max-w-md gap-1">
         {item("hours", clockIcon, "Hours")}
         {item("kit", shirtIcon, "Kit")}

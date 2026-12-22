@@ -16,7 +16,7 @@ export function ConditionsList() {
     ["Wind", `${sd(h.windSpeed)}, gusts ${sd(h.windGusts)}`],
     ["Rain chance", `${h.precipProbability}%`],
     ["Humidity", `${Math.round(h.humidity)}%, dew point ${td(h.dewPoint)}`],
-    ["UV index", `${h.uvIndex}`],
+    ["UV index", `${Math.round(h.uvIndex)}`],
     ["Air quality", b.aqiForHour !== undefined ? `AQI ${b.aqiForHour} (${b.aqiCategory})` : "Not available"],
     ["Visibility", prefs.metric ? `${(h.visibility / 1000).toFixed(0)} km` : `${(h.visibility / 1609).toFixed(0)} mi`],
     ["Daylight", `${b.daylight.sunrise} to ${b.daylight.sunset}`],
@@ -38,7 +38,7 @@ export function ConditionsList() {
           ))}
         </ul>
       ) : (
-        <p className="mb-4 flex items-center gap-2 text-[0.95rem] font-semibold text-infield dark:text-secondary">
+        <p className="mb-4 flex items-center gap-2 text-[0.95rem] font-semibold text-secondary">
           <SvgIcon svg={checkIcon} />
           No safety concerns for this hour
         </p>

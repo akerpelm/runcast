@@ -11,7 +11,7 @@ const chip = "press inline-flex min-h-11 items-center rounded-full border px-4 t
 const chipOn = "border-foreground bg-foreground text-background";
 const chipOff = "border-hair text-foreground hover:bg-muted";
 const primary = primaryButtonClass;
-const stepTitle = "font-(family-name:--font-body) text-base font-bold";
+const stepTitle = "font-(family-name:--face-body) text-base font-bold";
 
 const FEEL = [
   { value: "too-cold", label: "Too cold" },
@@ -90,7 +90,7 @@ export function LogSheet() {
         <p className="text-sm font-semibold text-muted-foreground">Step {step} of 4</p>
         <div className="mt-2 grid grid-cols-4 gap-1.5" aria-hidden="true">
           {[1, 2, 3, 4].map((n) => (
-            <span key={n} className={`h-1.5 rounded-full transition-colors ${n <= step ? "bg-foreground" : "bg-muted"}`} />
+            <span key={n} className={`h-1.5 rounded-full transition-colors motion-reduce:transition-none ${n <= step ? "bg-foreground" : "bg-muted"}`} />
           ))}
         </div>
       </div>
