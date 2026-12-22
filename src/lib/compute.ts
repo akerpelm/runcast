@@ -7,7 +7,7 @@ import { getAQICategory } from "./air-quality";
 import { windChillF } from "./formulas/wind-chill";
 import { getHeatPaceAdjustment, getColdPaceAdjustment, formatPace, adjustPace, windImpactSeconds } from "./formulas/pace";
 import { getIceRisk } from "./formulas/ice-risk";
-import { findBestWindow, hourlyRunScore, type HourlyConditions, type BestWindowResult } from "./formulas/best-window";
+import { findBestWindow, hourCosts, type BestWindowResult, type Cost, type HourlyConditions } from "./formulas/best-window";
 import { getClothingRec, getRunnerFeelsLike } from "./formulas/clothing";
 import { suggestRunType } from "./formulas/run-type";
 import { formatTime } from "./formulas/daylight";
@@ -158,9 +158,9 @@ export function computeForHour(params: ComputeForHourParams): HourBriefing {
   } else if (iceRisk.risk === "LOW") {
     safetyAlerts.push({ severity: "caution", type: "surface", title: "Low Ice Risk", message: iceRisk.reasons.join(". ") });
   } else if (recentPrecip > 0.5) {
-    safetyAlerts.push({ severity: "info", type: "surface", title: "Wet Surfaces", message: "Recent rain - expect puddles and slick spots." });
+    safetyAlerts.push({ severity: "info", type: "surface", title: "Wet Surfaces", message: "Recent rain. Expect puddles and slick spots." });
   } else if (hour.precipitation > 0) {
-    safetyAlerts.push({ severity: "info", type: "surface", title: "Wet Conditions", message: "Active precipitation - surfaces will be slippery." });
+    safetyAlerts.push({ severity: "info", type: "surface", title: "Wet Conditions", message: "Active precipitation. Surfaces will be slippery." });
   }
 
   // Re-sort after adding surface alerts
@@ -182,11 +182,14 @@ export interface ComputeBestWindowParams {
   selectedDayDate: string;
   availableDays: DailyWeather[];
   useCelsius: boolean;
+  airQuality: AirQualityData | null;
+  /** Keep weekday working hours clear. */
+  workday: boolean;
 }
 
 /** Per-hour conditions for the selected day, exactly as the best-window scan sees them. */
 function dayConditions(params: ComputeBestWindowParams): { conditions: HourlyConditions[]; daily: DailyWeather } {
-  const { weather, selectedDayDate, availableDays } = params;
+  const { weather, selectedDayDate, availableDays, airQuality } = params;
   const daily = availableDays.find(d => d.date === selectedDayDate) || weather.daily;
   const dayHours = weather.hourly.filter(h => h.time.startsWith(selectedDayDate));
   const now = new Date();
@@ -200,9 +203,10 @@ function dayConditions(params: ComputeBestWindowParams): { conditions: HourlyCon
   const precip24h = past24h.reduce((s, h) => s + h.precipitation, 0);
 
   const conditions: HourlyConditions[] = dayHours.map(h => ({
-    time: h.time, temperature: h.temperature, dewPoint: h.dewPoint,
+    time: h.time, temperature: h.temperature, apparentTemperature: h.apparentTemperature, dewPoint: h.dewPoint,
     windSpeed: h.windSpeed, windGust: h.windGusts,
-    precipProbability: h.precipProbability, cloudCover: h.cloudCover, uvIndex: h.uvIndex,
+    precipProbability: h.precipProbability, precipitation: h.precipitation, snowfall: h.snowfall,
+    uvIndex: h.uvIndex, visibility: h.visibility, weatherCode: h.weatherCode, aqi: airQuality?.hourlyAQI[h.time],
     iceRisk: getIceRisk(
       { tempF: h.temperature, dewPointF: h.dewPoint, windMph: h.windSpeed, cloudCover: h.cloudCover, precip: h.precipitation },
       { precip24h, tempMin24h, tempMax24h }, new Date(h.time).getHours() < 8
@@ -213,14 +217,18 @@ function dayConditions(params: ComputeBestWindowParams): { conditions: HourlyCon
 
 export function computeBestWindow(params: ComputeBestWindowParams): BestWindowResult {
   const { conditions, daily } = dayConditions(params);
-  const td = (f: number) => tempDisplay(f, params.useCelsius);
-  return findBestWindow(conditions, daily.sunrise, daily.sunset, 60, td);
+  return findBestWindow(conditions, daily, { workday: params.workday, formatTemp: (f) => tempDisplay(f, params.useCelsius) });
 }
 
-/** Each hour's run score (lower is better) from the same formula the best window uses. */
-export function computeHourScores(params: ComputeBestWindowParams): Map<string, number> {
+/** What counts against each hour of the day, from the same costs the best window uses. */
+export function computeHourCosts(params: ComputeBestWindowParams): Map<string, Cost[]> {
   const { conditions, daily } = dayConditions(params);
-  return new Map(conditions.map(c => [c.time, hourlyRunScore(c, daily.sunrise, daily.sunset)]));
+  return new Map(conditions.map((c) => [c.time, hourCosts(c, daily, params.workday)]));
+}
+
+/** Each hour's run score (lower is better). */
+export function computeHourScores(params: ComputeBestWindowParams): Map<string, number> {
+  return new Map([...computeHourCosts(params)].map(([time, costs]) => [time, costs.reduce((sum, c) => sum + c.points, 0)]));
 }
 
 // ─── Briefing Summary Generator ──────────────────────────────────────────────
@@ -234,7 +242,7 @@ export function generateBriefingSummary(b: HourBriefing): string {
     MODERATE: "Solid day for a moderate effort.",
     EASY: "Good day for easy miles.",
     TREADMILL_OR_EASY: "Keep it easy or take it inside.",
-    TREADMILL: "Treadmill day — conditions are rough.",
+    TREADMILL: "Treadmill day. Conditions are rough.",
   };
   parts.push(typeMap[b.runType.type] || "Check conditions before heading out.");
 

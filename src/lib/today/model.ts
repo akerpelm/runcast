@@ -60,20 +60,25 @@ export function runTypeCopy(type: string, fallback: string): string {
   return RUN_TYPE_COPY[type] ?? fallback;
 }
 
-export function verdictHeadline(runType: string, hourTime: string, bw: BestWindowResult, isBestHour: boolean): string {
+export type HourWhen = "over" | "now" | "ahead";
+
+export function hourWhen(iso: string, now: Date): HourWhen {
+  const start = new Date(iso).getTime();
+  if (start + 3_600_000 <= now.getTime()) return "over";
+  return start < now.getTime() ? "now" : "ahead";
+}
+
+export function verdictHeadline(runType: string, hourTime: string, bw: BestWindowResult, isBestHour: boolean, when: HourWhen = "ahead"): string {
+  if (when === "over") return `${hourLabel(hourTime)} has passed`;
   if (runType === "TREADMILL") return "Treadmill day";
   const best = bw.ranked[0];
   if (isBestHour && best) return `Run ${timeRange(best.startHour, best.endHour)}`;
-  return `Run at ${hourLabel(hourTime)}`;
+  return when === "now" ? "Run now" : `Run at ${hourLabel(hourTime)}`;
 }
 
-/** Shown when the selected hour isn't the best window, so the better option stays visible. */
-export function verdictContext(bw: BestWindowResult, isBestHour: boolean): string | null {
-  const best = bw.ranked[0];
-  return !isBestHour && best ? `Your pick. The best window is ${timeRange(best.startHour, best.endHour)}.` : null;
-}
-
-export function daylightNote(hourTime: string, sunrise: string, sunset: string, sunsetLabel: string): string | null {
+export function daylightNote(hourTime: string, sunrise: string, sunset: string, sunsetLabel: string, sunriseLabel: string): string | null {
+  const toSunrise = (new Date(sunrise).getTime() - new Date(hourTime).getTime()) / 60000;
+  if (toSunrise > 0 && toSunrise <= 60) return `Sunrise ${sunriseLabel}`;
   if (isNightHour(hourTime, sunrise, sunset)) return "Dark. Wear lights";
   const toSunset = (new Date(sunset).getTime() - new Date(hourTime).getTime()) / 60000;
   if (toSunset > 0 && toSunset <= 60) return `Sunset ${sunsetLabel}`;
@@ -84,7 +89,7 @@ export function daylightNote(hourTime: string, sunrise: string, sunset: string, 
 export function paceAdjLabel(adj: HourBriefing["paceAdjustment"], windMph: number): string {
   if (adj.warning) return adj.warning;
   const wind = windMph > 10;
-  if (adj.min === 0 && adj.max === 0) return wind ? "Wind adjusted" : "No adjustment today";
+  if (adj.min === 0 && adj.max === 0) return wind ? "Wind adjusted" : "No adjustment needed";
   const range = adj.max === Infinity || adj.max === adj.min ? `+${adj.min}%` : `+${adj.min}–${adj.max}%`;
   return `${range} for ${adj.type}${wind ? " and wind" : ""}`;
 }
@@ -128,7 +133,7 @@ export function bandWord(band: number | undefined): string {
   return band === undefined ? "already passed" : `${BAND_LABELS[band]} for running`;
 }
 
-/** Bar length (percent) for a band: longer is better. */
+/** Bar length (percent) for a band: longer is a better hour, matching the scene. */
 export function bandBarPercent(band: number): number {
   return (5 - band) * 20;
 }
