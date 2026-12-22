@@ -2,28 +2,31 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/embed.astro"]
+related_targets: ["src/pages/embed.astro", "src/components/layout/RidgeHead.astro"]
 ---
 
-# Surface: Today (home briefing) — `/` and `/embed`
+# Surface: Today (home briefing), `/` and `/embed`
 
-Mode: Operate. Audience: training runners first, casual runners second, on a phone at the door or the night before. Job: decide when to run, how fast, and what to wear in seconds; dig into hours, kit and pace only on demand. Constraints: formulas, data layer, Worker and D1 untouched; no feature removed; WCAG 2.2 AA; halo-ui-react drawers and toasts loaded lazily.
+Mode: Operate. Audience: training runners first, casual runners second, on a phone at the door or the night before. Job: decide when to run, how fast, and what to wear in seconds; dig into hours, kit and pace on demand. Constraints: formulas, data layer, Worker and D1 untouched; no feature removed; WCAG 2.2 AA; halo-ui-react drawers and toasts loaded lazily; no middots in UI copy.
 
 ## Direction contract
 
-THESIS: Your training, laid out as a track. Each effort runs in its own lane with today's adjusted pace painted on it, and the verdict sits on the infield. This refuses the weather-app default, where a giant temperature and stacked cards lead with weather, not the run.
+THESIS: The week is terrain. The better the hour, the higher the ground, and the best time to run is the summit with the flag on it. This refuses the weather app's giant temperature over stacked cards.
 
-OWN-WORLD: Track-rubber oxide red lanes divided by white lane paint with lane numerals in a gutter, an infield-green verdict panel, and a chalk ground (in dark mode the ground is the stadium at night: near-black, with the same rubber and infield deepened). Barlow Condensed for display and lane numerals, Barlow for UI, tabular figures everywhere. Hazards are marked by shape (diamond for caution/warning, octagon for danger) plus words, never by colour alone. Hairlines divide, and only the verdict panel is raised.
+OWN-WORLD: Swiss shaded relief: teal valleys, meadow green, ochre slopes, pale summits, blue-violet shadow. Cool mist page ground, navy ink, one magenta overprint colour kept for the best time, links and the selected effort. Geologica, sentence case, tabular figures. Below the scene everything is flat and ruled.
 
-STORY: The runner sees "Run 6–7 AM" with the effort and any hazard in one block, glances at their lane's adjusted pace, reads the one-line kit, and leaves. They tap for hours, the full kit, paces, location or logging, and each opens as a spring bottom sheet.
+STORY: The runner reads "Run 8 to 9 AM", sees the summit it stands on, drags to try another hour while the light and every number follow, checks their pace, and leaves.
 
-FIRST VIEWPORT (390×844): top bar with the wordmark left and the location chip right (44px). A day selector row. Infield panel: the verdict headline at display scale (best window or "Treadmill day"), the effort line, the conditions line, and hazards inline. Directly attached below it, the five-lane panel (Easy → Interval), lanes as 52px pressable rows showing base struck → adjusted pace, selected lane deeper. Then the hour strip with the best window outlined. A thumb dock pinned to the bottom (safe-area): Hours · Kit · Log run.
+FIRST VIEWPORT (390x844): wordmark and location on the hour's sky; verdict at 48 to 58px; why; one line of kit; one conditions line; any hazard; the lit terrain full-bleed with a flag planted at the chosen hour; hour axis; day tabs; the suggested times. Desktop: verdict and why at left, kit at right, over the same full-bleed scene with a 24-hour axis, then day tabs, suggested times, and paces beside conditions.
 
-FORM: Track Lanes (pick card, #1 of the round-2 grounded list; kept from declined challengers: fixed hour grid, nothing labelled twice, minimal type scale, changed values marked). seed:3deae6d018c46b53
+FORM: Mountain pass (pick card, #1 of the grounded list; kept from declined challengers: one overprint colour for selection, one hour-to-x mapping for scene, axis and marker). seed:00dc39a804de3364
 
-SIGNATURE INTERACTION: Tapping a lane re-dresses the kit and re-paces the verdict, with a spring settle of the lane highlight. Sheets drag with momentum and snap (halo Drawer); press states respond on pointerdown.
+SIGNATURE INTERACTION: Dragging across the terrain moves the sun through the real day (sunrise and sunset from the forecast) and re-paces everything below. Choosing a day walks the camera to that day's ridge.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Unresolved
-- Desktop: a two-column deliberate layout (verdict + lanes left; hours table, kit and windows right). Sheets become right-side drawers.
+## Departures from the picked sketch
+- The owner found "the best time is the low pass" confusing, so height was flipped: high ground is good. Hours that are over are flat, and later days sit low in haze so only the chosen day has a skyline.
+- The route line is gone; it crossed ground the runner could not use.
+- Selection colour is magenta, not the sketch's red, because red is reserved for danger marks.
+- The verdict never overlaps the peaks; the sketch's second line did.
