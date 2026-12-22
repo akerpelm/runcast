@@ -7,7 +7,7 @@ tags: ["heat", "safety", "summer"]
 draft: false
 ---
 
-You check the forecast. It says 88°F. Is that too hot to run? The answer depends on more than just temperature — **dew point is the real villain**.
+You check the forecast. It says 88°F. Is that too hot to run? The answer depends on more than just temperature: **dew point is the real villain**.
 
 ## Temperature Alone Isn't Enough
 
@@ -26,17 +26,17 @@ The running community's most widely used heat assessment is the **Hadley method*
 | 161–180 | Dangerous | Easy effort with extreme caution |
 | > 180 | Hard running NOT recommended | Treadmill day |
 
-**Example:** 88°F + 72°F dew point = **160**. That's in the "brutal" range — you should slow way down or go inside.
+**Example:** 88°F + 72°F dew point = **160**. That's in the "brutal" range, so you should slow way down or go inside.
 
-Compare: 88°F + 35°F dew point = **123**. That's "noticeably warm" — manageable with some pace adjustment.
+Compare: 88°F + 35°F dew point = **123**. That's "noticeably warm", but manageable with some pace adjustment.
 
 ## Heat Index: The NWS Thresholds
 
 The National Weather Service Heat Index combines temperature and relative humidity into a single "feels like" number. For runners, these are the critical levels:
 
 - **Below 90°F heat index:** Good conditions for any workout
-- **90–104°F:** Use caution — adjust pace, bring water, avoid peak sun
-- **105–124°F:** Easy effort only — consider treadmill
+- **90–104°F:** Use caution, adjust pace, bring water, avoid peak sun
+- **105–124°F:** Easy effort only, consider treadmill
 - **125°F+:** Do not run outdoors
 
 Remember: runners breathe 10–20x more air per minute than sedentary people, so heat affects you more than the general population.
@@ -53,7 +53,7 @@ Heat forces your body to divert blood flow to cooling (skin) instead of propulsi
 | 151–160 | 4.5–6% slower |
 | 161–170 | 6–8% slower |
 
-An 8:00/mile easy pace becomes roughly **8:24–8:29** when the combined value hits 153. Fighting this will only make things worse — your heart rate will spike, perceived effort will skyrocket, and recovery will suffer.
+An 8:00/mile easy pace becomes roughly **8:24–8:29** when the combined value hits 153. Fighting this will only make things worse: your heart rate will spike, perceived effort will skyrocket, and recovery will suffer.
 
 ## The Decision Framework
 
@@ -63,7 +63,7 @@ Here's a simple flowchart:
 2. **Check the heat index.** If ≥ 125°F, stay inside.
 3. **If combined is 141–180**, run easy only. No speed work, no long runs.
 4. **If combined is 121–140**, adjust pace by the percentages above.
-5. **If combined ≤ 120**, you're good — run your planned workout.
+5. **If combined ≤ 120**, you're good. Run your planned workout.
 
 ## Let Should I Run Decide
 

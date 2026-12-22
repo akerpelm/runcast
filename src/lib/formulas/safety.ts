@@ -197,7 +197,7 @@ function getVisibilityAlert(visibilityMeters: number): SafetyAlert | null {
       severity: "danger",
       type: "visibility",
       title: "Near-Zero Visibility",
-      message: `Visibility under ½ mile. Do not run on or near roads — drivers cannot see you. If running, stay on closed paths and wear high-vis with a headlamp.`,
+      message: `Visibility under ½ mile. Do not run on or near roads. Drivers cannot see you. If running, stay on closed paths and wear high-vis with a headlamp.`,
     };
   }
   if (visMiles < 1) {

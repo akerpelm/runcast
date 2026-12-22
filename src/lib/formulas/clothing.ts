@@ -124,7 +124,7 @@ function getBaseRecommendation(feelsLikeF: number): ClothingRec {
     top: "Base + mid + wind shell",
     topAlts: [],
     accessories: [
-      "Full coverage - minimize exposed skin",
+      "Full coverage. Minimize exposed skin",
       "Insulated gloves",
       "Balaclava",
       "Face coverage / balaclava",

@@ -25,7 +25,7 @@ export function checkDaylightAtEnd(
   if (minutesBeforeSunset > 0) {
     return {
       safe: true,
-      message: `You'll finish ~${minutesBeforeSunset} min before sunset - bring reflective gear just in case`,
+      message: `You'll finish ~${minutesBeforeSunset} min before sunset. Bring reflective gear just in case`,
     };
   }
 

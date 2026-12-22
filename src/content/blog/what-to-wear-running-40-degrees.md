@@ -11,7 +11,7 @@ Forty degrees is the sweet spot where most runners make clothing mistakes. Too m
 
 ## The Runner's +15°F Rule
 
-Your body generates significant heat while running — roughly 15–20°F worth of perceived warmth above what a sedentary person feels. This means at 40°F, you should dress as if it's **55°F**. That's the "dress for 15–20 degrees warmer" rule that experienced runners swear by.
+Your body generates significant heat while running, roughly 15–20°F worth of perceived warmth above what a sedentary person feels. This means at 40°F, you should dress as if it's **55°F**. That's the "dress for 15–20 degrees warmer" rule that experienced runners swear by.
 
 Should I Run takes this further by adjusting for your **effort level**:
 
@@ -29,7 +29,7 @@ An easy 40°F run and a tempo 40°F run require completely different clothing.
 
 For an **easy run** at 40°F (dressing for ~55°F):
 
-**Bottom:** Shorts or half tights — you may be surprised, but most acclimated runners are fine in shorts at this temperature. Alternatives: capris or joggers if you prefer coverage.
+**Bottom:** Shorts or half tights. You may be surprised, but most acclimated runners are fine in shorts at this temperature. Alternatives: capris or joggers if you prefer coverage.
 
 **Top:** Long-sleeve tech tee. A lightweight half-zip or thin hoodie also works well. The key is a single breathable layer that wicks moisture.
 
@@ -44,11 +44,11 @@ Wind is the hidden variable at 40°F. The NWS wind chill formula tells us:
 
 If wind chill drops you into the 30s, bump up one clothing tier: running tights instead of shorts, add a half-zip over your long sleeve, and upgrade to warmer gloves.
 
-Should I Run automatically factors wind chill into its clothing recommendations — [check today's conditions](/) for your location.
+Should I Run automatically factors wind chill into its clothing recommendations. [Check today's conditions](/) for your location.
 
 ## The "Runs Hot" Factor
 
-Some runners generate more metabolic heat than others. If you're someone who's always shedding layers, Should I Run's "Runs hot" toggle adds an extra +5°F offset to your clothing calculation. At 40°F, that means dressing for 60°F instead of 55°F — likely shorts and a t-shirt territory for easy runs.
+Some runners generate more metabolic heat than others. If you're someone who's always shedding layers, Should I Run's "Runs hot" toggle adds an extra +5°F offset to your clothing calculation. At 40°F, that means dressing for 60°F instead of 55°F, likely shorts and a t-shirt territory for easy runs.
 
 ## Common Mistakes at 40°F
 
@@ -62,4 +62,4 @@ A few degrees changes the kit. See [35°F](/what-to-wear-running/35-degrees/), [
 
 ## Bottom Line
 
-Forty degrees is nearly ideal running weather — you just need the right layers. Start with a long-sleeve tech tee, shorts or half tights, and light gloves. Adjust up for wind, down for harder efforts. And let [Should I Run](/) do the math for you based on today's actual conditions.
+Forty degrees is nearly ideal running weather. You just need the right layers. Start with a long-sleeve tech tee, shorts or half tights, and light gloves. Adjust up for wind, down for harder efforts. And let [Should I Run](/) do the math for you based on today's actual conditions.
