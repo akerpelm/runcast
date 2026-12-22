@@ -1,24 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f3f1eb"/>
-  <!-- Infield verdict panel -->
-  <rect x="80" y="70" width="1040" height="300" rx="36" fill="#1c5a39"/>
-  <g transform="translate(130 128)">
-    <rect width="72" height="72" rx="18" fill="#a83f2a"/>
-    <rect x="10" y="19" width="52" height="34" rx="17" fill="none" stroke="#fff" stroke-width="3.5"/>
-    <rect x="20" y="29" width="32" height="14" rx="7" fill="#1c5a39" stroke="#fff" stroke-width="2.5"/>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8eb2ca"/><stop offset=".8" stop-color="#fad0ac"/></linearGradient>
+    <linearGradient id="slope" x1="0" x2="0" y1="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b5835f"/><stop offset=".45" stop-color="#b79a5f"/><stop offset=".75" stop-color="#75935a"/><stop offset="1" stop-color="#21665e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g transform="translate(0 330)">
+    <path d="M0 165C54.5 165 54.5 132.6 109.1 132.6C163.6 132.6 163.6 151.5 218.2 151.5C272.7 151.5 272.7 111 327.3 111C381.8 111 381.8 143.4 436.4 143.4C490.9 143.4 490.9 121.8 545.5 121.8C600 121.8 600 84 654.5 84C709.1 84 709.1 116.4 763.6 116.4C818.2 116.4 818.2 138 872.7 138C927.3 138 927.3 105.6 981.8 105.6C1036.4 105.6 1036.4 148.8 1090.9 148.8C1145.5 148.8 1145.5 138 1200 138V300H0Z" fill="#a9b9b4" opacity=".45"/>
+    <path d="M0 208.2C54.5 208.2 54.5 219 109.1 219C163.6 219 163.6 165 218.2 165C272.7 165 272.7 186.6 327.3 186.6C381.8 186.6 381.8 219 436.4 219C490.9 219 490.9 181.2 545.5 181.2C600 181.2 600 202.8 654.5 202.8C709.1 202.8 709.1 148.8 763.6 148.8C818.2 148.8 818.2 175.8 872.7 175.8C927.3 175.8 927.3 208.2 981.8 208.2C1036.4 208.2 1036.4 170.4 1090.9 170.4C1145.5 170.4 1145.5 192 1200 192V300H0Z" fill="#a9b9b4"/>
+    <path d="M0 246C54.5 246 54.5 267.6 109.1 267.6C163.6 267.6 163.6 256.8 218.2 256.8C272.7 256.8 272.7 208.2 327.3 208.2C381.8 208.2 381.8 235.2 436.4 235.2C490.9 235.2 490.9 267.6 545.5 267.6C600 267.6 600 273 654.5 273C709.1 273 709.1 240.6 763.6 240.6C818.2 240.6 818.2 165 872.7 165C927.3 165 927.3 46.2 981.8 46.2C1036.4 46.2 1036.4 132.6 1090.9 132.6C1145.5 132.6 1145.5 208.2 1200 208.2V300H0Z" fill="url(#slope)"/>
+    <g transform="translate(981.8181818181819 46.20000000000001)"><path d="M0 0V-44" stroke="#16233f" stroke-width="3"/><path d="M1-44 28-34 1-24Z" fill="#b80f77"/></g>
   </g>
-  <text x="226" y="186" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="80" font-weight="800" fill="#ffffff" letter-spacing="1">SHOULD I RUN</text>
-  <text x="130" y="272" font-family="'Barlow', Arial, sans-serif" font-size="40" font-weight="600" fill="#ffffff">When to run, how fast, and what to wear. Today.</text>
-  <text x="130" y="318" font-family="'Barlow', Arial, sans-serif" font-size="26" fill="#cfe6d8">Weather-adjusted pace, ice and heat warnings, and the best time to run</text>
-  <!-- Lanes -->
-  <rect x="80" y="340" width="1040" height="220" rx="36" fill="#a83f2a"/>
-  <rect x="80" y="340" width="1040" height="40" fill="#a83f2a"/>
-  <g stroke="#ffffff" stroke-width="4">
-    <path d="M80 400h1040M80 450h1040M80 500h1040"/>
-    <path d="M140 400v160"/>
-  </g>
-  <g font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="34" font-weight="800" fill="#ffffff">
-    <text x="102" y="437">1</text><text x="102" y="487">2</text><text x="102" y="537">3</text>
-  </g>
-  <text x="1090" y="600" font-family="'Barlow', Arial, sans-serif" font-size="24" font-weight="600" fill="#5c5850" text-anchor="end">shouldirun.today</text>
+  
+  <text x="72" y="184" font-family="Geologica, Helvetica Neue, Arial, sans-serif" fill="#16233f" font-weight="700" font-size="96" letter-spacing="-4">Should I run?</text><text x="72" y="244" font-family="Geologica, Helvetica Neue, Arial, sans-serif" fill="#16233f" font-weight="600" font-size="32">When to run, how fast, and what to wear</text>
 </svg>

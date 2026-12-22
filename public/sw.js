@@ -1,5 +1,5 @@
-// Should I Run Service Worker — Offline-first caching
-const CACHE_VERSION = "sir-v3";
+// Should I Run Service Worker: offline-first caching
+const CACHE_VERSION = "sir-v4";
 const APP_SHELL = [
   "/",
   "/about/",
