@@ -1,20 +1,18 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { syncFeedback } from "@/lib/sync";
-import { ConditionsGrid } from "./conditions-grid";
-import { DayTabs } from "./day-tabs";
-import { Dock } from "./dock";
+import { ConditionsStrip } from "./conditions-strip";
 import { ErrorState } from "./error-state";
 import { Hero } from "./hero";
+import { KitList } from "./kit-list";
 import { LogRow } from "./log-row";
+import { MoreFacts } from "./more-facts";
 import { LAYER_EVENT } from "./notify";
 import { PaceRows } from "./pace-rows";
 import { Skeleton } from "./skeleton";
-import { RunOptions } from "./run-options";
-import { RunsHotRow } from "./runs-hot-row";
 import { TodayContext } from "./today-context";
 import { useTodayState } from "./use-today-state";
-import { WorkdaySwitch } from "./workday-switch";
+import { Verdict } from "./verdict";
 
 const SheetLayer = lazy(() => import("./sheet-layer").then((m) => ({ default: m.SheetLayer })));
 
@@ -52,29 +50,24 @@ function TodayScreen({ embed }: { embed: boolean }) {
   const { view, actions } = state;
   return (
     <TodayContext.Provider value={{ view, actions }}>
-      <main data-halo-recess className="bg-background">
+      {/* The road is always tarmac, whichever theme the rest of the site uses. */}
+      <main data-halo-recess className="dark bg-background text-foreground">
         {/* The page's h1 is the server-rendered "Should I run today?" below the app, so search engines see it without JavaScript. */}
         <p className="sr-only" aria-live="polite">{view.updating ? "Updating forecast…" : ""}</p>
         <Hero />
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-2 lg:grid-cols-[minmax(0,1fr)_auto]">
-            <DayTabs />
-            <div className="lg:col-span-2"><RunOptions /></div>
-            <WorkdaySwitch />
+        <ConditionsStrip />
+        <Verdict />
+        <div className="road-more">
+          <div className="min-w-0">
+            <PaceRows />
+            {!embed && <LogRow />}
           </div>
-          <div className="mt-7 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-            <div className="min-w-0">
-              <PaceRows />
-              <RunsHotRow />
-              {!embed && <LogRow />}
-            </div>
-            <div className="hidden lg:block">
-              <ConditionsGrid />
-            </div>
+          <div className="min-w-0">
+            <KitList />
+            <MoreFacts />
           </div>
         </div>
       </main>
-      {!embed && <Dock />}
       {!embed && (layerWanted || view.sheet) && (
         <Suspense fallback={null}>
           <SheetLayer />

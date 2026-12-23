@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './road.css' layer(components);
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
@@ -25,9 +26,9 @@
     }
   }
 
-  --radius-container: 16px;
-  --radius-base: 12px;
-  --radius-inner: 8px;
+  --radius-container: 2px;
+  --radius-base: 2px;
+  --radius-inner: 2px;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -67,128 +68,101 @@
   --color-hair: var(--hair);
   --color-raised: var(--raised);
   --color-window: var(--window);
-  --color-paper: var(--paper);
-  --color-overprint: var(--overprint);
+  --color-tar: var(--tar);
+  --color-paint: var(--paint);
+  --color-yellow: var(--yellow);
 
-  --radius-xs: calc(var(--radius) - 0.375rem);
-  --radius-sm: calc(var(--radius) - 0.25rem);
-  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 0.25rem);
-  --radius-2xl: calc(var(--radius) + 0.5rem);
-  --radius-3xl: calc(var(--radius) + 1rem);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
 }
 
 
 /*
- * MOUNTAIN PASS, light: cool mist ground, navy ink, one magenta overprint
- * colour for the best time, links and the selected effort; the chosen hour is a navy or white pill.
+ * LONG SHADOWS. Tarmac, white road paint, one road-marking yellow for the best time and what is chosen.
+ * The Today screen is always the dark set; the guides follow the theme.
  */
 :root {
-  --background: #eef2f5;
-  --foreground: #16233f;
-  --card: #fbfcfd;
-  --card-foreground: #16233f;
-  --popover: #fbfcfd;
-  --popover-foreground: #16233f;
-  --raised: #fbfcfd;
-  --primary: #a8126f;
+  --background: #f4f2ea;
+  --foreground: #1d1e22;
+  --card: #fffdf7;
+  --card-foreground: #1d1e22;
+  --popover: #fffdf7;
+  --popover-foreground: #1d1e22;
+  --raised: #fffdf7;
+  --primary: #6b4a00;
   --primary-foreground: #ffffff;
-  --primary-accent: #7f0b53;
-  --secondary: #16635a;
+  --primary-accent: #4f3600;
+  --secondary: #1f5f46;
   --secondary-foreground: #ffffff;
-  --muted: #dfe6ec;
-  --muted-foreground: #4a5672;
-  --accent: #16635a;
+  --muted: #e6e3d8;
+  --muted-foreground: #55545a;
+  --accent: #1f5f46;
   --accent-foreground: #ffffff;
-  --info: #16635a;
+  --info: #1f5f46;
   --info-foreground: #ffffff;
-  --success: #16635a;
+  --success: #1f5f46;
   --success-foreground: #ffffff;
-  --warning: #f0b429;
-  --warning-foreground: #16233f;
-  --error: #b3261e;
+  --warning: #ffc417;
+  --warning-foreground: #1d1e22;
+  --error: #a3231a;
   --error-foreground: #ffffff;
-  --border: #c9d2dc;
-  --input: #6b7891;
-  --outline: #16233f;
-  --pick: #f6dcec;
-  --pick-ink: #7f0b53;
-  --caution: #f0b429;
-  --caution-ink: #16181a;
-  --danger: #b3261e;
-  --hair: #c9d2dc;
-  --window: #a8126f;
-  /* The scene keeps its own light, so these do not change with the theme. */
-  --ink: #16233f;
-  --paper: #ffffff;
-  --overprint: #b80f77;
-  --overprint-night: #ff8fce;
-  --ridge-far: #a9bfc9;
-  --ridge-mid: #7fa58f;
-  --ridge-near: #2f7a6c;
-  --ridge-far-night: #33447a;
-  --ridge-mid-night: #2c5070;
-  --ridge-near-night: #2a6470;
-  --flag: #b80f77;
-  --head-top: #8eb2ca;
-  --head-horizon: #fad0ac;
-  --ridge-back: #a9b9b4;
-  --slope-top: #b5835f;
-  --slope-high: #b79a5f;
-  --slope-low: #75935a;
-  --slope-foot: #21665e;
-  --snow: #f4f7fc;
-  --radius: 0.75rem;
+  --border: #cfcbbd;
+  --input: #77756f;
+  --outline: #1d1e22;
+  --pick: #ffc417;
+  --pick-ink: #1d1e22;
+  --caution: #ffc417;
+  --caution-ink: #1d1e22;
+  --danger: #a3231a;
+  --hair: #cfcbbd;
+  --window: #ffc417;
+  /* Road colours stay put in either theme. */
+  --tar: #1d1e22;
+  --tar-raised: #2a2b30;
+  --paint: #f4f2ea;
+  --yellow: #ffc417;
+  --radius: 0.125rem;
   --shadow-card: none;
   --shadow-card-hover: none;
-  --shadow-raised: 0 2px 4px rgb(22 35 63 / 0.08), 0 18px 40px -16px rgb(22 35 63 / 0.35);
-  --face-display: var(--font-geologica);
-  --face-body: var(--font-geologica);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.12), 0 18px 40px -16px rgb(0 0 0 / 0.45);
+  --face-display: var(--font-overpass);
+  --face-body: var(--font-overpass);
   color-scheme: light;
 }
 
-/* MOUNTAIN PASS, dark: the valley after sunset. */
 .dark {
-  --background: #111b35;
-  --foreground: #edf1f8;
-  --card: #1a2746;
-  --card-foreground: #edf1f8;
-  --popover: #1a2746;
-  --popover-foreground: #edf1f8;
-  --raised: #1a2746;
-  --primary: #ff8fce;
-  --primary-foreground: #111b35;
-  --primary-accent: #ffb5de;
-  --secondary: #7fd3c3;
-  --secondary-foreground: #111b35;
-  --muted: #24335a;
-  --muted-foreground: #b0bcd4;
-  --accent: #7fd3c3;
-  --accent-foreground: #111b35;
-  --info: #7fd3c3;
-  --info-foreground: #111b35;
-  --success: #7fd3c3;
-  --success-foreground: #111b35;
-  --error: #ff9d94;
-  --error-foreground: #111b35;
-  --border: #2f4069;
-  --input: #7485ab;
-  --outline: #edf1f8;
-  --pick: #4a1f4c;
-  --pick-ink: #ffc4e5;
-  --hair: #2f4069;
-  --window: #ff8fce;
-  --flag: #ff8fce;
-  --head-top: #101a3a;
-  --head-horizon: #344270;
-  --ridge-back: #2c3f68;
-  --slope-top: #8c93b8;
-  --slope-high: #5d6d88;
-  --slope-low: #35596c;
-  --slope-foot: #1b3f58;
-  --snow: #b9c4e0;
-  --shadow-raised: 0 2px 4px rgb(4 8 20 / 0.4), 0 18px 40px -16px rgb(4 8 20 / 0.8);
+  --background: #1d1e22;
+  --foreground: #f4f2ea;
+  --card: #2a2b30;
+  --card-foreground: #f4f2ea;
+  --popover: #2a2b30;
+  --popover-foreground: #f4f2ea;
+  --raised: #2a2b30;
+  --primary: #ffc417;
+  --primary-foreground: #1d1e22;
+  --primary-accent: #ffd658;
+  --secondary: #8fd6b4;
+  --secondary-foreground: #1d1e22;
+  --muted: #35363c;
+  --muted-foreground: #c9c8c4;
+  --accent: #8fd6b4;
+  --accent-foreground: #1d1e22;
+  --info: #8fd6b4;
+  --info-foreground: #1d1e22;
+  --success: #8fd6b4;
+  --success-foreground: #1d1e22;
+  --error: #ff9d8f;
+  --error-foreground: #1d1e22;
+  --border: #4a4b52;
+  --input: #8d8c8a;
+  --outline: #ffc417;
+  --hair: #55565d;
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -16px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
 
@@ -203,7 +177,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground font-(family-name:--face-body) antialiased;
+    @apply bg-background text-foreground font-(family-name:--face-body) font-medium antialiased;
     font-variant-numeric: tabular-nums;
   }
   button {
@@ -216,7 +190,7 @@
   h5,
   h6 {
     font-family: var(--face-display);
-    font-weight: 640;
+    font-weight: 900;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -307,86 +281,32 @@
   }
 }
 
-/* The hour's sky. Registered so the gradient itself can ease between hours. */
-@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #8eb2ca; }
-@property --sky-horizon { syntax: "<color>"; inherits: true; initial-value: #fad0ac; }
-
 @layer components {
-  .hero {
-    color: var(--sky-ink);
-    background: linear-gradient(var(--sky-top), var(--sky-horizon) 52%);
-    transition: --sky-top 420ms ease-out, --sky-horizon 420ms ease-out, color 160ms linear;
-  }
-  .hero :focus-visible {
-    outline-color: currentColor;
-  }
-  /* Before the forecast arrives there is no hour to light the sky. */
-  .still-sky { --sky-top: var(--head-top); --sky-horizon: var(--head-horizon); --sky-ink: var(--foreground); }
-  /* Content pages open on the same sky, held still. */
-  .ridge-head {
-    background: linear-gradient(var(--head-top), var(--head-horizon) 85%);
-  }
-  :root:not(.dark) .ridge-head[data-season="cold"] { --head-top: #a4b4c2; --head-horizon: #dfe7ec; --ridge-back: #b9c8d3; }
-  :root:not(.dark) .ridge-head[data-season="hot"] { --head-top: #7eb4d0; --head-horizon: #f9dfae; --slope-low: #a99a55; --slope-foot: #6d7a48; }
   .page-title {
     font-size: clamp(2.25rem, 8.5vw, 3.5rem);
-    font-weight: 660;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-  .verdict {
-    font-family: var(--face-display);
-    font-size: clamp(2.9rem, 13.6vw, 3.75rem);
-    font-weight: 660;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    display: flex;
-    align-items: flex-end;
-    height: 1.05em;
-    white-space: nowrap;
-  }
-  /* Long verdicts shrink inside the same box instead of wrapping and pushing the page. */
-  .verdict[data-long] { font-size: clamp(2.2rem, 10.6vw, 3.1rem); height: calc(1.05 * clamp(2.9rem, 13.6vw, 3.75rem)); }
-  @media (min-width: 64rem) {
-    .verdict, .verdict[data-long] { font-size: 5rem; height: 5.25rem; }
-    .verdict[data-long] { font-size: 4.25rem; }
-      }
   .section-title {
     font-family: var(--face-display);
     font-size: 1.25rem;
-    font-weight: 640;
+    font-weight: 900;
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
-
-  /* The scrubber is a real range input laid over the scene, so touch, mouse,
-     arrow keys and screen readers all work. Its thumb is drawn by the marker. */
-  .scrub {
-    appearance: none;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    background: transparent;
-    cursor: ew-resize;
-    touch-action: pan-y;
+  .text-link {
+    min-height: 2.75rem;
+    flex: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  .scrub:focus { outline: none; }
-  .scrub:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; border-radius: 12px; }
-  .scrub::-webkit-slider-runnable-track { height: 100%; background: transparent; }
-  .scrub::-webkit-slider-thumb { appearance: none; width: 44px; height: 100%; background: transparent; }
-  .scrub::-moz-range-track { height: 100%; background: transparent; }
-  .scrub::-moz-range-thumb { width: 44px; height: 100%; border: 0; background: transparent; }
-
-  .marker { transition: left 180ms cubic-bezier(0.16, 1, 0.3, 1); }
-  /* The pin rides the ground. */
-  .pin { transition: bottom 420ms cubic-bezier(0.16, 1, 0.3, 1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton-pulse { animation: none; }
-  .hero, .marker, .pin { transition: none; }
   .press, .press:active { transition: none; transform: none; }
 }
 
@@ -427,7 +347,7 @@
 .sheet-title {
   font-family: var(--face-display);
   font-size: 1.6rem;
-  font-weight: 640;
+  font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }

@@ -6,7 +6,7 @@ import { bandBarPercent, bandWord, isNightHour, windowHours } from "@/lib/today/
 import { SvgIcon } from "./svg-icon";
 import { useToday } from "./today-context";
 
-/** Every hour as a row; the bar shows how good the hour is, like the scene. Rows select the hour. */
+/** Every hour as a row; the bar shows how good the hour is, like the crossing. Rows select the hour. */
 export function HourTable() {
   const { view, actions } = useToday();
   const { b, bw, prefs, bands } = view;
@@ -50,7 +50,7 @@ export function HourTable() {
               <span className={`relative min-w-0 flex-1 truncate text-sm ${sel ? "" : "text-muted-foreground"}`}>
                 {speedDisplay(hr.windSpeed, prefs.metric)} wind{hr.precipProbability >= 20 ? `, ${hr.precipProbability}% rain` : ""}
               </span>
-              {best.has(hr.time) && <span className="relative shrink-0 rounded-full bg-window px-2.5 py-0.5 text-xs font-bold text-primary-foreground">Best</span>}
+              {best.has(hr.time) && <span className="relative shrink-0 rounded-full bg-window px-2.5 py-0.5 text-xs font-bold text-tar">Best</span>}
               {good.has(hr.time) && <span className="relative shrink-0 rounded-full border border-current px-2.5 py-0.5 text-xs font-bold">Good</span>}
             </button>
           </li>

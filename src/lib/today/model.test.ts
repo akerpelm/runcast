@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   bandBarPercent, bandsAhead, bandsFor, bandWord, daylightNote, defaultHourIndex, hourLabel,
-  hourWhen, isNightHour, paceAdjLabel, paceTitle, shortHour, timeRange, verdictHeadline, windowHours,
+  hourWhen, isNightHour, paceAdjLabel, paceTitle, shortHour, timeRange, windowHours,
 } from "./model";
 import type { BestWindowResult } from "../formulas/best-window";
 import type { HourlyWeather } from "../weather";
@@ -38,34 +38,6 @@ describe("time formatting", () => {
     expect(isNightHour("2026-11-27T05:00", "2026-11-27T06:56", "2026-11-27T16:30")).toBe(true);
     expect(isNightHour("2026-11-27T12:00", "2026-11-27T06:56", "2026-11-27T16:30")).toBe(false);
     expect(isNightHour("2026-11-27T16:30", "2026-11-27T06:56", "2026-11-27T16:30")).toBe(true);
-  });
-});
-
-describe("verdict", () => {
-  const best = bw(["2026-11-27T09:00", "2026-11-27T10:00"]);
-  it("headlines the best window when it's selected", () => {
-    expect(verdictHeadline("ANY", "2026-11-27T09:00", best, true)).toBe(`Run 9–10${NB}AM`);
-  });
-  it("headlines the chosen hour otherwise", () => {
-    expect(verdictHeadline("EASY", "2026-11-27T15:00", best, false)).toBe(`Run at 3${NB}PM`);
-  });
-  it("never tells you to run at a time that has gone", () => {
-    const now = new Date("2026-11-27T12:46");
-    expect(hourWhen("2026-11-27T07:00", now)).toBe("over");
-    expect(hourWhen("2026-11-27T12:00", now)).toBe("now");
-    expect(hourWhen("2026-11-27T13:00", now)).toBe("ahead");
-    expect(verdictHeadline("ANY", "2026-11-27T07:00", best, false, "over")).toBe(`7${NB}AM has passed`);
-    expect(verdictHeadline("ANY", "2026-11-27T12:00", best, false, "now")).toBe("Run now");
-  });
-  it("says treadmill day regardless of hour", () => {
-    expect(verdictHeadline("TREADMILL", "2026-11-27T09:00", best, true)).toBe("Treadmill day");
-  });
-  it("notes darkness and an imminent sunset", () => {
-    const sr = "2026-11-27T06:56", ss = "2026-11-27T16:30";
-    expect(daylightNote("2026-11-27T20:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Dark. Wear lights");
-    expect(daylightNote("2026-11-27T06:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunrise 6:56 AM");
-    expect(daylightNote("2026-11-27T16:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunset 4:30 PM");
-    expect(daylightNote("2026-11-27T12:00", sr, ss, "4:30 PM", "6:56 AM")).toBeNull();
   });
 });
 
@@ -135,5 +107,21 @@ describe("windows and default hour", () => {
   });
   it("falls back to the last hour when nothing is late enough", () => {
     expect(defaultHourIndex(hours("2026-11-27", 6), "", true, new Date("2026-11-27T22:00"))).toBe(5);
+  });
+});
+
+describe("hour notes", () => {
+  it("knows which hours have gone", () => {
+    const now = new Date("2026-11-27T12:46");
+    expect(hourWhen("2026-11-27T07:00", now)).toBe("over");
+    expect(hourWhen("2026-11-27T12:00", now)).toBe("now");
+    expect(hourWhen("2026-11-27T13:00", now)).toBe("ahead");
+  });
+  it("notes darkness and an imminent sunset", () => {
+    const sr = "2026-11-27T06:56", ss = "2026-11-27T16:30";
+    expect(daylightNote("2026-11-27T20:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Dark. Wear lights");
+    expect(daylightNote("2026-11-27T06:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunrise 6:56 AM");
+    expect(daylightNote("2026-11-27T16:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunset 4:30 PM");
+    expect(daylightNote("2026-11-27T12:00", sr, ss, "4:30 PM", "6:56 AM")).toBeNull();
   });
 });

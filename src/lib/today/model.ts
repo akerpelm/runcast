@@ -68,14 +68,6 @@ export function hourWhen(iso: string, now: Date): HourWhen {
   return start < now.getTime() ? "now" : "ahead";
 }
 
-export function verdictHeadline(runType: string, hourTime: string, bw: BestWindowResult, isBestHour: boolean, when: HourWhen = "ahead"): string {
-  if (when === "over") return `${hourLabel(hourTime)} has passed`;
-  if (runType === "TREADMILL") return "Treadmill day";
-  const best = bw.ranked[0];
-  if (isBestHour && best) return `Run ${timeRange(best.startHour, best.endHour)}`;
-  return when === "now" ? "Run now" : `Run at ${hourLabel(hourTime)}`;
-}
-
 export function daylightNote(hourTime: string, sunrise: string, sunset: string, sunsetLabel: string, sunriseLabel: string): string | null {
   const toSunrise = (new Date(sunrise).getTime() - new Date(hourTime).getTime()) / 60000;
   if (toSunrise > 0 && toSunrise <= 60) return `Sunrise ${sunriseLabel}`;
