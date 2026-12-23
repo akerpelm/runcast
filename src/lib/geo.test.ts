@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeFromCloudflare, placeName, withoutRegionNumber } from "./geo";
+import { hasStateCode, isNearby, placeFromCloudflare, placeName, withoutRegionNumber } from "./geo";
 
 describe("placeName", () => {
   it("uses the state code where people do", () => {
@@ -16,6 +16,21 @@ describe("placeName", () => {
     expect(placeName("Singapore", "SG", "")).toBe("Singapore");
     expect(placeName("Rome", "", "")).toBe("Rome");
     expect(placeName("", "IT", "IT-62")).toBe("Your Location");
+  });
+});
+
+describe("hasStateCode", () => {
+  it("tells old device places from searched cities", () => {
+    expect(["Portland, ME", "Sydney, NSW"].every(hasStateCode)).toBe(true);
+    expect(["Portland, Maine", "Rome, Italy", "Rome"].some(hasStateCode)).toBe(false);
+  });
+});
+
+describe("isNearby", () => {
+  const portland = { latitude: 43.66, longitude: -70.26 };
+  it("accepts a network guess a city away, not one across the sea", () => {
+    expect(isNearby(portland, { latitude: 42.36, longitude: -71.06 })).toBe(true);
+    expect(isNearby(portland, { latitude: 41.9, longitude: 12.5 })).toBe(false);
   });
 });
 

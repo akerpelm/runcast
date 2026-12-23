@@ -1,7 +1,7 @@
 import { cityNow } from "@/lib/city-clock";
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getUserLocation, loadSavedLocation, requestPreciseLocation, saveLocation, DEFAULT_LOCATION, type GeoLocation } from "@/lib/geo";
+import { askForLocationOnce, getUserLocation, loadSavedLocation, requestPreciseLocation, saveLocation, DEFAULT_LOCATION, type GeoLocation } from "@/lib/geo";
 import { fetchWeather } from "@/lib/weather";
 import { fetchAirQuality } from "@/lib/air-quality";
 import {
@@ -72,11 +72,21 @@ export function useTodayState(embed: boolean): TodayState {
     queryKey: ["location"],
     queryFn: getUserLocation,
     initialData: seed,
-    // A saved choice is authoritative; an inferred place is re-checked in the background.
+    // A searched city stays; any other place is re-checked in the background, as people travel.
     staleTime: seed?.source === "saved" || embed ? Infinity : 0,
     enabled: !embed,
   });
   const loc = locationQuery.data;
+
+  // The browser's question sits outside React. The page shows the approximate city until it is answered.
+  useEffect(() => {
+    if (embed) return;
+    void askForLocationOnce().then(async (here) => {
+      if (!here) return;
+      await queryClient.cancelQueries({ queryKey: ["location"] });
+      queryClient.setQueryData(["location"], here);
+    });
+  }, [embed, queryClient]);
 
   const forecastQuery = useQuery<Forecast>({
     queryKey: ["forecast", loc ? loc.latitude.toFixed(2) : null, loc ? loc.longitude.toFixed(2) : null],
@@ -233,7 +243,7 @@ export function useTodayState(embed: boolean): TodayState {
     usePreciseLocation: async () => {
       try {
         const next = await requestPreciseLocation();
-        actions.changeLocation({ ...next, source: "saved" });
+        actions.changeLocation(next);
       } catch {
         notify("error", "Couldn't get your location", "Location access is off for this site. Search for your city instead.");
       }

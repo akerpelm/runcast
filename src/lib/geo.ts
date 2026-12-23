@@ -1,5 +1,6 @@
 import { fetchInTime } from "./fetch-in-time";
 
+/** "saved" is a city the runner searched for, "browser" is where the device was. */
 export type GeoSource = "saved" | "browser" | "ip" | "default";
 
 export interface GeoLocation {
@@ -25,6 +26,7 @@ const BROOKLYN_DEFAULT: GeoLocation = {
 };
 
 const LS_LOCATION = "runcast-location";
+const LS_ASKED = "runcast-location-asked";
 
 export function saveLocation(location: GeoLocation): void {
   localStorage.setItem(LS_LOCATION, JSON.stringify(location));
@@ -35,12 +37,17 @@ export function loadSavedLocation(): GeoLocation | null {
     const s = localStorage.getItem(LS_LOCATION);
     if (s) {
       const loc = JSON.parse(s) as GeoLocation;
-      loc.source = "saved";
+      loc.source = loc.source === "browser" || hasStateCode(loc.name) ? "browser" : "saved";
       loc.name = withoutRegionNumber(loc.name);
       return loc;
     }
   } catch { /* ignore */ }
   return null;
+}
+
+/** Device places used to be stored as "saved". Only they end in a state code, "Portland, ME": searches say "Portland, Maine". */
+export function hasStateCode(name: string): boolean {
+  return /, [A-Z]{2,3}$/.test(name);
 }
 
 export function clearSavedLocation(): void {
@@ -96,20 +103,8 @@ export async function reverseGeocode(lat: number, lng: number): Promise<string> 
 
 function getBrowserLocation(): Promise<GeolocationPosition> {
   return new Promise((resolve, reject) => {
-    const timeoutId = setTimeout(() => {
-      reject(new Error("Geolocation timed out"));
-    }, 10_000);
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        clearTimeout(timeoutId);
-        resolve(position);
-      },
-      (error) => {
-        clearTimeout(timeoutId);
-        reject(error);
-      }
-    );
+    // The browser's own limit doesn't count the time someone takes to answer its question.
+    navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10_000 });
   });
 }
 
@@ -141,14 +136,23 @@ async function getLocationFromIP(): Promise<GeoLocation> {
   return { ...await response.json(), source: "ip" };
 }
 
-/** True only when the user already granted geolocation, so reading it shows no prompt. */
-async function geolocationAlreadyGranted(): Promise<boolean> {
+/** Null when the browser can't say. */
+async function geolocationPermission(): Promise<PermissionState | null> {
   try {
     const status = await navigator.permissions?.query({ name: "geolocation" });
-    return status?.state === "granted";
+    return status?.state ?? null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+const NEARBY_KM = 200; // network estimates can be a city or two off
+
+export function isNearby(a: Pick<GeoLocation, "latitude" | "longitude">, b: Pick<GeoLocation, "latitude" | "longitude">): boolean {
+  const rad = Math.PI / 180;
+  const h = Math.sin(((b.latitude - a.latitude) * rad) / 2) ** 2
+    + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(((b.longitude - a.longitude) * rad) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h)) < NEARBY_KM;
 }
 
 async function browserLocation(): Promise<GeoLocation> {
@@ -159,31 +163,45 @@ async function browserLocation(): Promise<GeoLocation> {
 }
 
 /**
- * Resolve a location without ever prompting: saved, then an already-granted
- * browser fix, then IP, then the Brooklyn default.
+ * Resolve a location without prompting: a searched city, then where the device is if that's allowed,
+ * then where the device last was if the network agrees, then the network's guess, then Brooklyn.
  */
 export async function getUserLocation(): Promise<GeoLocation> {
   const saved = loadSavedLocation();
-  if (saved) return saved;
+  if (saved?.source === "saved") return saved;
 
-  if (typeof navigator !== "undefined" && navigator.geolocation && await geolocationAlreadyGranted()) {
+  if (await geolocationPermission() === "granted") {
     try {
-      return await browserLocation();
+      const here = await browserLocation();
+      saveLocation(here);
+      return here;
     } catch {
-      // Fall through to IP-based geolocation
+      // Fall through to the network's guess
     }
   }
 
-  try {
-    return await getLocationFromIP();
-  } catch {
-    // Fall through to hardcoded default
-  }
-
-  return BROOKLYN_DEFAULT;
+  const guess = await getLocationFromIP().catch(() => null);
+  if (saved && (!guess || isNearby(saved, guess))) return saved;
+  return guess ?? BROOKLYN_DEFAULT;
 }
 
-/** Ask the browser for a precise fix. This is the only path that may prompt; it rejects on denial. */
+/** Shows the browser's location question, unless it was answered before or the runner searched for a city. */
+export async function askForLocationOnce(): Promise<GeoLocation | null> {
+  const searched = () => loadSavedLocation()?.source === "saved";
+  if (searched() || localStorage.getItem(LS_ASKED) || await geolocationPermission() !== "prompt") return null;
+  try {
+    const here = await browserLocation();
+    if (searched()) return null; // they picked a city while the question was open
+    saveLocation(here);
+    return here;
+  } catch {
+    return null;
+  } finally {
+    localStorage.setItem(LS_ASKED, "yes");
+  }
+}
+
+/** Ask the browser for a precise fix. May prompt; rejects on denial. */
 export async function requestPreciseLocation(): Promise<GeoLocation> {
   if (typeof navigator === "undefined" || !navigator.geolocation) {
     throw new Error("Location isn't available in this browser.");
