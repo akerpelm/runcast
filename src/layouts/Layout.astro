@@ -150,6 +150,13 @@ const ogImageURL = ogImage
       </script>
     )}
 
+    {!embed && (
+      <script>
+        import { countVisit } from "@/lib/visits";
+        countVisit("view");
+      </script>
+    )}
+
     <!-- Theme toggle logic -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {

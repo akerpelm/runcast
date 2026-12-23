@@ -4,6 +4,8 @@
  */
 import { LS_FEEDBACK } from "./feedback";
 
+/** The Worker refuses larger batches. */
+const MAX_BATCH = 10;
 const SYNC_ENDPOINT = "https://runcast-feedback-sync.akerpelm.workers.dev/feedback";
 
 export function syncFeedback(): void {
@@ -12,8 +14,9 @@ export function syncFeedback(): void {
     if (!raw) return;
 
     const entries = JSON.parse(raw) as { synced?: boolean; id?: string }[];
-    const unsynced = entries.filter(e => e.synced === false);
-    if (unsynced.length === 0) return;
+    const pending = entries.filter(e => e.synced === false && e.id);
+    if (pending.length === 0) return;
+    const unsynced = pending.slice(0, MAX_BATCH);
 
     // Fire-and-forget — don't block UI
     fetch(SYNC_ENDPOINT, {
@@ -34,6 +37,7 @@ export function syncFeedback(): void {
             }
           }
           localStorage.setItem(LS_FEEDBACK, JSON.stringify(all));
+          if (pending.length > MAX_BATCH) syncFeedback();
         }
       })
       .catch(() => {

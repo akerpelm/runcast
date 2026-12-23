@@ -1,7 +1,7 @@
 /**
  * RunCast Feedback Sync Worker
- * Receives feedback entries from the client and persists them in D1.
- * Idempotent on `id` field (INSERT OR IGNORE).
+ * Receives run logs (/feedback) and visit counts (/visit) and persists them in D1.
+ * Run logs are idempotent on `id` field (INSERT OR IGNORE).
  */
 
 interface Env {
@@ -23,6 +23,8 @@ interface FeedbackPayload {
   clothingFeel?: string | null;
   effortLevel?: string | null;
   shoes?: string | null;
+  wornTop?: string | null;
+  wornBottom?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -80,6 +82,27 @@ function validateEntry(entry: unknown): entry is FeedbackPayload {
 }
 
 // ---------------------------------------------------------------------------
+// Visit counts: daily totals only, nothing about one visitor
+// ---------------------------------------------------------------------------
+const SITE_ORIGIN = "https://shouldirun.today";
+const VISIT_FIELDS = {
+  kind: /^(view|log_open|log_done)$/,
+  path: /^\/[\w\-./]{0,120}$/,
+  source: /^[a-z0-9.\-]{1,80}$/,
+  device: /^(phone|larger)$/,
+  visitor: /^(new|back|again)$/,
+};
+
+function isVisit(value: unknown): value is Record<keyof typeof VISIT_FIELDS, string> {
+  if (typeof value !== "object" || value === null) return false;
+  const visit = value as Record<string, unknown>;
+  return Object.entries(VISIT_FIELDS).every(([field, allowed]) => {
+    const text = visit[field];
+    return typeof text === "string" && allowed.test(text);
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Worker
 // ---------------------------------------------------------------------------
 function jsonResponse(body: Record<string, unknown>, status: number, cors: Record<string, string>) {
@@ -106,7 +129,7 @@ export default {
     }
 
     const url = new URL(request.url);
-    if (url.pathname !== "/feedback") {
+    if (url.pathname !== "/feedback" && url.pathname !== "/visit") {
       return jsonResponse({ error: "Not found" }, 404, corsHeaders);
     }
 
@@ -131,6 +154,20 @@ export default {
       }
 
       const parsed: unknown = JSON.parse(bodyText);
+
+      if (url.pathname === "/visit") {
+        if (request.headers.get("Origin") !== SITE_ORIGIN || !isVisit(parsed)) {
+          return jsonResponse({ error: "Invalid visit" }, 400, corsHeaders);
+        }
+        await env.DB.prepare(
+          `INSERT INTO visits (day, kind, path, source, device, country, visitor)
+           VALUES (date('now'), ?, ?, ?, ?, ?, ?)
+           ON CONFLICT DO UPDATE SET n = n + 1`,
+        )
+          .bind(parsed.kind, parsed.path, parsed.source, parsed.device, request.headers.get("CF-IPCountry") ?? "unknown", parsed.visitor)
+          .run();
+        return jsonResponse({ counted: true }, 200, corsHeaders);
+      }
 
       if (!Array.isArray(parsed) || parsed.length === 0) {
         return jsonResponse({ error: "Expected non-empty array" }, 400, corsHeaders);
@@ -160,8 +197,8 @@ export default {
       // Insert
       const stmt = env.DB.prepare(
         `INSERT OR IGNORE INTO feedback
-         (id, anon_id, timestamp, date, location, lat, lng, weather_json, aqi, recommended_json, prefs_json, clothing_feel, effort_level, shoes)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (id, anon_id, timestamp, date, location, lat, lng, weather_json, aqi, recommended_json, prefs_json, clothing_feel, effort_level, shoes, worn_top, worn_bottom)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       );
 
       const batch = entries.map((e) =>
@@ -180,6 +217,8 @@ export default {
           e.clothingFeel || null,
           e.effortLevel || null,
           e.shoes || null,
+          e.wornTop || null,
+          e.wornBottom || null,
         ),
       );
 
