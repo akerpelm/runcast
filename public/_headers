@@ -7,3 +7,7 @@
 /embed/*
   Content-Security-Policy: frame-ancestors 'self' https://hub.akerpelm.workers.dev
   X-Robots-Tag: noindex
+
+# The road's textures. Rename a file when it changes.
+/road/*
+  Cache-Control: public, max-age=31536000, immutable
