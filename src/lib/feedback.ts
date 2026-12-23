@@ -157,29 +157,22 @@ export function getAnonId(): string {
   return id;
 }
 
-export function getFeedbackCount(): number {
+/** Everything answered except "didn't run". */
+function loadRuns(): Partial<FeedbackEntry>[] {
   try {
-    const raw = localStorage.getItem(LS_FEEDBACK);
-    if (!raw) return 0;
-    return (JSON.parse(raw) as unknown[]).length;
-  } catch { return 0; }
+    const entries = JSON.parse(localStorage.getItem(LS_FEEDBACK) ?? "[]") as Partial<FeedbackEntry>[];
+    return entries.filter(e => e.clothingFeel !== "didnt-run");
+  } catch { return []; }
+}
+
+export function getFeedbackCount(): number {
+  return loadRuns().length;
 }
 
 export function getPersonalInsight(): string | null {
   try {
-    const raw = localStorage.getItem(LS_FEEDBACK);
-    if (!raw) return null;
-    const entries = JSON.parse(raw) as { clothingFeel?: string; effortLevel?: string; shoes?: string; date?: string }[];
+    const entries = loadRuns();
     if (entries.length < 3) return null;
-
-    // Warm/cold tendency (5+ entries)
-    if (entries.length >= 5) {
-      const tooWarm = entries.filter(e => e.clothingFeel === "too-warm").length;
-      const tooCold = entries.filter(e => e.clothingFeel === "too-cold").length;
-      const ratio = entries.length;
-      if (tooWarm / ratio >= 0.4) return "You tend to run warm. Your clothing recs are calibrating warmer.";
-      if (tooCold / ratio >= 0.4) return "You tend to run cold. Your clothing recs are calibrating cooler.";
-    }
 
     // Most-used shoe (3+ entries with shoes)
     const withShoes = entries.filter(e => e.shoes);
@@ -213,20 +206,14 @@ export function getPersonalInsight(): string | null {
     const thisMonthCount = entries.filter(e => e.date?.startsWith(monthStr)).length;
     if (thisMonthCount >= 2) return `You've logged ${thisMonthCount} runs in ${monthNames[now.getMonth()]}.`;
 
-    if (entries.length >= 10) return `${entries.length} runs logged. Your recommendations are personalized.`;
     return null;
   } catch { return null; }
 }
 
 // ─── Day checks ──────────────────────────────────────────────────────────────
 export function hasFeedbackToday(): boolean {
-  try {
-    const raw = localStorage.getItem(LS_FEEDBACK);
-    if (!raw) return false;
-    const entries = JSON.parse(raw) as { date: string }[];
-    const today = localDateStr(new Date());
-    return entries.some(e => e.date === today);
-  } catch { return false; }
+  const today = localDateStr(new Date());
+  return loadRuns().some(e => e.date === today);
 }
 
 export function isFeedbackDismissedToday(): boolean {
@@ -238,14 +225,14 @@ export function dismissFeedbackToday(): void {
 }
 
 // ─── Save ────────────────────────────────────────────────────────────────────
-export function saveFeedback(b: FeedbackBriefing, ctx: FeedbackContext, state: FeedbackState): void {
+/** An entry for the hour on screen, dated by that hour, with nothing answered yet. */
+export function buildEntry(b: FeedbackBriefing, ctx: FeedbackContext): FeedbackEntry {
   const h = b.hour;
-
-  const entry: FeedbackEntry = {
+  return {
     id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     anonId: getAnonId(),
     timestamp: new Date().toISOString(),
-    date: localDateStr(new Date()),
+    date: h.time.slice(0, 10),
     location: ctx.locationName,
     lat: ctx.lat != null ? Math.round(ctx.lat * 100) / 100 : null,
     lng: ctx.lng != null ? Math.round(ctx.lng * 100) / 100 : null,
@@ -285,18 +272,32 @@ export function saveFeedback(b: FeedbackBriefing, ctx: FeedbackContext, state: F
       runsHot: ctx.runsHot,
       basePace: ctx.basePace,
     },
+    clothingFeel: null,
+    effortLevel: null,
+    shoes: null,
+    wornTop: null,
+    wornBottom: null,
+  };
+}
+
+export function saveFeedback(b: FeedbackBriefing, ctx: FeedbackContext, state: FeedbackState): void {
+  storeEntry({
+    ...buildEntry(b, ctx),
+    date: localDateStr(new Date()),
     clothingFeel: state.feedbackClothing,
     effortLevel: state.feedbackEffortLevel,
     shoes: state.feedbackShoes || null,
     wornTop: state.feedbackWornTop || null,
     wornBottom: state.feedbackWornBottom || null,
-  };
+  });
 
   // Persist shoe to history if provided
   if (state.feedbackShoes) {
     saveShoeToHistory(state.feedbackShoes);
   }
+}
 
+export function storeEntry(entry: FeedbackEntry): void {
   let entries: unknown[] = [];
   try {
     const raw = localStorage.getItem(LS_FEEDBACK);

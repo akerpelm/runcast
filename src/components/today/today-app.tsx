@@ -5,6 +5,7 @@ import { ConditionsStrip } from "./conditions-strip";
 import { ErrorState } from "./error-state";
 import { Hero } from "./hero";
 import { KitList } from "./kit-list";
+import { KitQuestion } from "./kit-question";
 import { LogRow } from "./log-row";
 import { MoreFacts } from "./more-facts";
 import { LAYER_EVENT } from "./notify";
@@ -57,6 +58,7 @@ function TodayScreen({ embed }: { embed: boolean }) {
         <Hero />
         <ConditionsStrip />
         <Verdict />
+        {!embed && <KitQuestion />}
         <div className="road-more">
           <div className="min-w-0">
             <PaceRows />

@@ -28,6 +28,8 @@ export interface ComputeForHourParams {
   paces: UserPaces;
   selectedEffort: EffortLevel;
   runsHot: boolean;
+  /** Degrees F learned from the runner's own answers. */
+  kitShift: number;
   selectedDayDate: string;
   availableDays: DailyWeather[];
   useCelsius: boolean;
@@ -35,7 +37,7 @@ export interface ComputeForHourParams {
 }
 
 export function computeForHour(params: ComputeForHourParams): HourBriefing {
-  const { hour, weather, airQuality, paces, selectedEffort, runsHot, selectedDayDate, availableDays, useCelsius, useMetric } = params;
+  const { hour, weather, airQuality, paces, selectedEffort, runsHot, kitShift, selectedDayDate, availableDays, useCelsius, useMetric } = params;
   const daily = availableDays.find(d => d.date === selectedDayDate) || weather.daily;
   const now = cityNow(weather.utcOffsetSeconds);
 
@@ -95,10 +97,10 @@ export function computeForHour(params: ComputeForHourParams): HourBriefing {
     isEarlyMorning
   );
 
-  // Clothing — offset by effort level and runs-hot preference
+  // Clothing — offset by effort level, runs-hot preference and the runner's own answers
   const effortOffset = EFFORT_HEAT_OFFSET[selectedEffort];
   const hotOffset = runsHot ? 5 : 0;
-  const feelsLike = getRunnerFeelsLike(hour.apparentTemperature) - 15 + effortOffset + hotOffset;
+  const feelsLike = getRunnerFeelsLike(hour.apparentTemperature) - 15 + effortOffset + hotOffset + kitShift;
   const clothing = getClothingRec(feelsLike, {
     windMph: hour.windSpeed,
     precipitating: hour.precipitation > 0,

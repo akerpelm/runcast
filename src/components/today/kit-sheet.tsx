@@ -9,7 +9,7 @@ export function KitSheet() {
   const { b, prefs } = view;
   const h = b.hour;
   const td = (f: number) => tempDisplay(f, prefs.celsius);
-  const target = dressingFor(h.apparentTemperature, prefs.effort, prefs.runsHot);
+  const target = dressingFor(h.apparentTemperature, prefs.effort, prefs.runsHot, view.kitShift);
   const visMi = h.visibility / 1609;
 
   function reason(item: string): string {
@@ -35,7 +35,7 @@ export function KitSheet() {
   );
 
   const effortOffset = EFFORT_HEAT_OFFSET[prefs.effort];
-  const math = `Feels like ${td(h.apparentTemperature)}, plus ${tempDeltaDisplay(effortOffset, prefs.celsius)} for ${EFFORT_LABELS[prefs.effort].toLowerCase()} effort${prefs.runsHot ? `, plus ${tempDeltaDisplay(5, prefs.celsius)} because you run hot` : ""}: dress for ${td(target)}.`;
+  const math = `Feels like ${td(h.apparentTemperature)}, plus ${tempDeltaDisplay(effortOffset, prefs.celsius)} for ${EFFORT_LABELS[prefs.effort].toLowerCase()} effort${prefs.runsHot ? `, plus ${tempDeltaDisplay(5, prefs.celsius)} because you run hot` : ""}${view.kitShift ? `, ${view.kitShift < 0 ? "minus" : "plus"} ${tempDeltaDisplay(Math.abs(view.kitShift), prefs.celsius)} from your answers` : ""}: dress for ${td(target)}.`;
 
   return (
     <>

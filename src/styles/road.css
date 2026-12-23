@@ -144,6 +144,10 @@
 .road-options strong { margin-right: 3px; font-size: 19px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
 .road-options button:hover { background: var(--tar-raised); }
 .road-options [aria-pressed="true"] { background: var(--paint) !important; color: var(--tar); }
+.road-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 48px; padding: 16px 40px 20px; border-top: 2px dashed var(--hair, #ffffff40); }
+.road-answers { display: grid; flex: 0 1 34rem; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.road-answers button { min-height: 48px; border: 2px solid var(--paint); font-size: 15px; font-weight: 700; }
+.road-answers button:hover { background: var(--tar-raised); }
 .road-more { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 64px; padding: 26px 40px 60px; border-top: 4px solid var(--paint); }
 
 /* Guides and other pages open on the same tarmac. */
@@ -184,6 +188,8 @@
   .road-options { display: flex; flex-wrap: wrap; }
   .road-options li { flex: 1 1 40%; }
   .road-more { padding: 28px 16px 40px; }
+  .road-ask { padding: 14px 16px 18px; }
+  .road-answers { flex: 1 1 100%; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 759px) and (max-height: 760px) {
   .road-clock { height: 76px; }
