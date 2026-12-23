@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer.astro";
 
 <Layout
   title="Privacy Policy & Terms of Service | Should I Run"
-  description="Should I Run privacy policy, terms of service, and third-party data disclosures. No accounts, no cookies, no tracking. Your data stays yours."
+  description="Should I Run privacy policy, terms of service, and third-party data disclosures. No accounts, no cookies, no third-party trackers."
 >
   <Header />
 
@@ -16,7 +16,7 @@ import Footer from "@/components/layout/Footer.astro";
         <h1 class="page-title">
           Legal
         </h1>
-        <p class="mt-2 text-sm text-muted-foreground">Last updated: March 2026</p>
+        <p class="mt-2 text-sm text-muted-foreground">Last updated: December 2026</p>
 
         <!-- Terms of Service -->
         <section class="mt-10">
@@ -56,7 +56,8 @@ import Footer from "@/components/layout/Footer.astro";
             <ul class="list-disc list-inside space-y-1.5">
               <li><strong class="text-foreground">No accounts.</strong> There is no sign-up, login, or user profile.</li>
               <li><strong class="text-foreground">Anonymous identifier.</strong> We generate a random anonymous ID stored in your browser's localStorage. This ID has no connection to your real identity. You can reset it at any time by clearing site data.</li>
-              <li><strong class="text-foreground">No cookies or tracking.</strong> We don't use cookies, analytics trackers, or fingerprinting.</li>
+              <li><strong class="text-foreground">No cookies or third-party trackers.</strong> We don't use cookies, advertising trackers, or fingerprinting.</li>
+              <li><strong class="text-foreground">Visit counts.</strong> We count visits ourselves as daily totals: the page, the site you came from, your country, phone or larger screen, whether you've visited before, and whether the run log was opened or finished. We don't store your IP address or any ID with these counts. Your browser keeps the date of your last visit so you aren't counted twice in a day.</li>
               <li><strong class="text-foreground">Local storage.</strong> Your preferences (paces, effort level, runs-hot toggle), feedback entries, and shoe history are stored in your browser's localStorage.</li>
               <li><strong class="text-foreground">Feedback sync.</strong> When you log a run, your feedback entry is synced to our server (Cloudflare D1) so we can improve recommendations. No personally identifiable information is collected.</li>
               <li><strong class="text-foreground">Data retention.</strong> Synced feedback entries are retained indefinitely to improve recommendations. Contact us with your anonymous ID (<code class="rounded bg-muted px-1.5 py-0.5 text-xs font-mono">runcast-anon-id</code>) to request deletion.</li>

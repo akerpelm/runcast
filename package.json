@@ -13,6 +13,7 @@
     "generate-types": "wrangler types",
     "deploy": "npm run build && wrangler deploy",
     "test": "vitest run",
+    "stats": "node scripts/stats.mjs",
     "check": "astro check"
   },
   "dependencies": {

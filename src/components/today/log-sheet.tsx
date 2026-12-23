@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BOTTOM_OPTIONS, TOP_OPTIONS, dismissFeedbackToday, getFeedbackCount, getPersonalInsight, getShoeHistory,
   hasFeedbackToday, saveFeedback, type FeedbackState,
 } from "@/lib/feedback";
 import { syncFeedback } from "@/lib/sync";
+import { countVisit } from "@/lib/visits";
 import { useToday } from "./today-context";
 import { fieldClass, primaryButtonClass } from "./field";
 
@@ -45,7 +46,12 @@ export function LogSheet() {
   const [shoes, setShoes] = useState<string | null>(null);
   const [otherShoe, setOtherShoe] = useState(false);
 
-  if (view.logged && hasFeedbackToday()) {
+  const alreadyLogged = view.logged && hasFeedbackToday();
+  useEffect(() => {
+    if (!alreadyLogged) countVisit("log_open");
+  }, []);
+
+  if (alreadyLogged) {
     const count = getFeedbackCount();
     const insight = getPersonalInsight();
     return (
@@ -79,6 +85,7 @@ export function LogSheet() {
     };
     saveFeedback(b, view.feedbackContext, state);
     syncFeedback();
+    countVisit("log_done");
     actions.markLogged();
     actions.closeSheet();
     actions.notify("success", "Run logged", "Thanks. Your kit picks get sharper with every log.");
