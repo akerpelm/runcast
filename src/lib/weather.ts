@@ -1,3 +1,5 @@
+import { fetchInTime } from "./fetch-in-time";
+
 export interface WeatherData {
   current: CurrentWeather;
   hourly: HourlyWeather[];
@@ -135,7 +137,7 @@ export async function fetchWeather(lat: number, lng: number): Promise<WeatherDat
 
   let response: Response;
   try {
-    response = await fetch(url);
+    response = await fetchInTime(url, [4000, 6000]);
   } catch (err) {
     throw new Error(
       `Weather fetch failed: network error - ${err instanceof Error ? err.message : String(err)}`
