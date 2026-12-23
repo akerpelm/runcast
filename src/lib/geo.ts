@@ -34,6 +34,7 @@ export function loadSavedLocation(): GeoLocation | null {
     if (s) {
       const loc = JSON.parse(s) as GeoLocation;
       loc.source = "saved";
+      loc.name = withoutRegionNumber(loc.name);
       return loc;
     }
   } catch { /* ignore */ }
@@ -60,6 +61,23 @@ export async function searchLocations(query: string): Promise<SearchResult[]> {
   }));
 }
 
+/** Countries whose people write a city with its state or province code. */
+const STATE_CODE_COUNTRIES = ["US", "CA", "AU"];
+
+/** "Brooklyn, NY" where state codes are in everyday use, "Rome, Italy" elsewhere: Lazio's code is "IT-62". */
+export function placeName(city: string, countryCode: string, subdivisionCode: string): string {
+  if (!city) return "Your Location";
+  const state = subdivisionCode.split("-")[1];
+  if (state && STATE_CODE_COUNTRIES.includes(countryCode)) return `${city}, ${state}`;
+  const country = countryCode && new Intl.DisplayNames(["en"], { type: "region" }).of(countryCode);
+  return country && country !== city ? `${city}, ${country}` : city;
+}
+
+/** Names saved before placeName existed could end in a region number, such as "Rome, 62". */
+export function withoutRegionNumber(name: string): string {
+  return name.replace(/, \w*\d\w*$/, "");
+}
+
 export async function reverseGeocode(lat: number, lng: number): Promise<string> {
   try {
     const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
@@ -68,19 +86,7 @@ export async function reverseGeocode(lat: number, lng: number): Promise<string> 
       return "Your Location";
     }
     const data = await response.json();
-    const city: string = data.city ?? "";
-    const subdivisionCode: string = data.principalSubdivisionCode ?? "";
-    // principalSubdivisionCode is like "US-NY"; extract the state abbreviation after the dash
-    const stateAbbrev = subdivisionCode.includes("-")
-      ? subdivisionCode.split("-")[1]
-      : subdivisionCode;
-    if (city && stateAbbrev) {
-      return `${city}, ${stateAbbrev}`;
-    }
-    if (city) {
-      return city;
-    }
-    return "Your Location";
+    return placeName(data.city ?? "", data.countryCode ?? "", data.principalSubdivisionCode ?? "");
   } catch {
     return "Your Location";
   }
