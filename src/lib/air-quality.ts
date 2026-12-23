@@ -1,3 +1,5 @@
+import { fetchInTime } from "./fetch-in-time";
+
 export interface AirQualityData {
   currentAQI: number; // US AQI value
   pm25: number;
@@ -115,7 +117,7 @@ export async function fetchAirQuality(
   url.searchParams.append("hourly", "us_aqi,pm10,pm2_5");
   url.searchParams.append("timezone", "auto");
 
-  const response = await fetch(url.toString());
+  const response = await fetchInTime(url.toString(), [2500, 2500]);
 
   if (!response.ok) {
     throw new Error(

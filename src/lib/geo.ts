@@ -1,3 +1,5 @@
+import { fetchInTime } from "./fetch-in-time";
+
 export type GeoSource = "saved" | "browser" | "ip" | "default";
 
 export interface GeoLocation {
@@ -81,7 +83,7 @@ export function withoutRegionNumber(name: string): string {
 export async function reverseGeocode(lat: number, lng: number): Promise<string> {
   try {
     const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
-    const response = await fetch(url);
+    const response = await fetchInTime(url, [4000]);
     if (!response.ok) {
       return "Your Location";
     }
@@ -112,7 +114,7 @@ function getBrowserLocation(): Promise<GeolocationPosition> {
 }
 
 async function getLocationFromIP(): Promise<GeoLocation> {
-  const response = await fetch("https://ipapi.co/json/");
+  const response = await fetchInTime("https://ipapi.co/json/", [4000]);
   if (!response.ok) {
     throw new Error("IP geolocation request failed");
   }
