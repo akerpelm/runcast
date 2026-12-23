@@ -39,6 +39,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@playwright/test": "1.66.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
