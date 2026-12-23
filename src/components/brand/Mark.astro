@@ -1,10 +1,9 @@
 ---
 type Props = { class?: string };
-const { class: className = "h-8 w-8" } = Astro.props;
+const { class: className = "h-7 w-7" } = Astro.props;
 ---
 
 <svg viewBox="0 0 32 32" class:list={["shrink-0", className]} aria-hidden="true">
-  <path d="M2 28 9.5 18l4 4L19 13l11 15Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-  <path d="M19 14V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-  <path d="M20 2.5 29 6l-9 3.5Z" fill="var(--flag)" />
+  <path d="M3 16h7v13H3zM22 11h7v18h-7z" fill="currentColor" />
+  <path d="M12.500 3h7v26h-7z" fill="var(--mark, var(--yellow))" />
 </svg>

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import RidgeHead from "@/components/layout/RidgeHead.astro";
+import RoadHead from "@/components/layout/RoadHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 
 const posts = (await getCollection("blog"))
@@ -14,10 +14,10 @@ const description =
 ---
 
 <Layout title={title} description={description}>
-  <RidgeHead>
+  <RoadHead>
     <h1 class="page-title">Running weather guides</h1>
     <p class="mt-4 text-lg leading-snug">Tips, science, and guides for running in any weather.</p>
-  </RidgeHead>
+  </RoadHead>
   <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6">
     <ul>
       {posts.map((post) => (

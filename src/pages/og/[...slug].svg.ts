@@ -1,6 +1,8 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { SUMMIT, ridges } from "@/lib/scene/ridge";
+
+/** A crossing, longer for better hours, with the best one in yellow. */
+const STRIPES = [40, 60, 110, 190, 230, 210, 150, 90, 60, 50, 60, 100, 160, 200, 170, 110, 60];
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getCollection("blog");
@@ -18,23 +20,13 @@ export const GET: APIRoute = ({ props }) => {
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   const titleLines = wrapText(title, 30);
-  const [far, mid, near] = ridges(1200, 300);
-  const font = `font-family="Geologica, 'Helvetica Neue', Arial, sans-serif" fill="#16233f"`;
+  const font = `font-family="Overpass, 'Helvetica Neue', Arial, sans-serif" fill="#f4f2ea"`;
 
   const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8eb2ca"/><stop offset=".8" stop-color="#fad0ac"/></linearGradient>
-    <linearGradient id="slope" x1="0" x2="0" y1="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b5835f"/><stop offset=".45" stop-color="#b79a5f"/><stop offset=".75" stop-color="#75935a"/><stop offset="1" stop-color="#21665e"/></linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#sky)"/>
-  <g transform="translate(0 330)">
-    <path d="${far?.area}" fill="#a9b9b4" opacity=".45"/>
-    <path d="${mid?.area}" fill="#a9b9b4"/>
-    <path d="${near?.area}" fill="url(#slope)"/>
-    <g transform="translate(${SUMMIT.x * 1200} ${SUMMIT.y * 300})"><path d="M0 0V-44" stroke="#16233f" stroke-width="3"/><path d="M1-44 28-34 1-24Z" fill="#b80f77"/></g>
-  </g>
-  <text x="72" y="92" ${font} font-weight="600" font-size="30">Should I Run</text>
-  ${titleLines.map((line, i) => `<text x="72" y="${184 + i * 70}" ${font} font-weight="700" font-size="64" letter-spacing="-2">${esc(line)}</text>`).join("\n  ")}
+  <rect width="1200" height="630" fill="#1d1e22"/>
+  ${STRIPES.map((h, i) => `<rect x="${72 + i * 63}" y="${590 - h}" width="42" height="${h}" fill="${i === 4 ? "#ffc417" : "#f4f2ea"}"/>`).join("")}
+  <text x="72" y="92" ${font} font-weight="800" font-size="30">Should I Run</text>
+  ${titleLines.map((line, i) => `<text x="72" y="${184 + i * 70}" ${font} font-weight="900" font-size="64" letter-spacing="-2">${esc(line)}</text>`).join("\n  ")}
 </svg>`;
 
   return new Response(svg, {

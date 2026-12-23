@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import RidgeHead from "@/components/layout/RidgeHead.astro";
+import RoadHead from "@/components/layout/RoadHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 
 export async function getStaticPaths() {
@@ -25,14 +25,14 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
   title={`${post.data.title} | Should I Run Blog`}
   description={post.data.description}
 >
-  <RidgeHead>
+  <RoadHead>
     <a href="/blog/" class="inline-flex min-h-11 items-center gap-1 font-semibold">
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
       All guides
     </a>
     <h1 class="page-title mt-2">{post.data.title}</h1>
     <p class="mt-4 max-w-[60ch] text-lg leading-snug">{post.data.description}</p>
-  </RidgeHead>
+  </RoadHead>
   <main class="mx-auto max-w-4xl px-4 pt-6 pb-12 sm:px-6">
     <article>
       <div class="mb-8 flex flex-wrap gap-x-6 gap-y-1 border-b border-hair pb-4 text-[0.95rem] text-muted-foreground">

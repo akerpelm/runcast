@@ -34,8 +34,7 @@ const ogImageURL = ogImage
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#8eb2ca" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111b35" />
+    <meta name="theme-color" content="#1d1e22" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Should I Run" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -67,7 +66,7 @@ const ogImageURL = ogImage
     <link rel="preconnect" href="https://air-quality-api.open-meteo.com" />
 
     <!-- Self-hosted fonts via Astro Fonts API -->
-    <Font cssVariable="--font-geologica" preload />
+    <Font cssVariable="--font-overpass" preload />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />

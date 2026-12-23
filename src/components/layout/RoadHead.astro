@@ -1,0 +1,14 @@
+---
+import Header from "./Header.astro";
+/** Opens a content page on the same road as the forecast. A freezing temperature brings snow to the kerb. */
+type Props = { tempF?: number };
+const { tempF } = Astro.props;
+const snow = tempF !== undefined && tempF <= 32;
+---
+
+<div class="road-head dark text-foreground" data-snow={snow || undefined}>
+  <Header />
+  <div class="mx-auto max-w-4xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16">
+    <slot />
+  </div>
+</div>

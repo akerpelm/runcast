@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import RidgeHead from "@/components/layout/RidgeHead.astro";
+import RoadHead from "@/components/layout/RoadHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 import TempIndex from "@/components/guide/TempIndex.astro";
 import GuideTable from "@/components/guide/GuideTable.astro";
@@ -93,7 +93,7 @@ const link = "font-semibold text-primary underline decoration-primary/30 underli
 ---
 
 <Layout title={title} description={description}>
-  <RidgeHead tempF={tempF}>
+  <RoadHead tempF={tempF}>
     <nav aria-label="Breadcrumb" class="text-sm">
       <ol class="flex flex-wrap items-center gap-1">
         <li><a href="/" class="inline-flex min-h-11 items-center underline decoration-current/40 hover:decoration-current">Today</a></li>
@@ -107,7 +107,7 @@ const link = "font-semibold text-primary underline decoration-primary/30 underli
         What to wear running in {tempF}&nbsp;degree weather
       </h1>
     <p class="mt-4 max-w-[60ch] text-lg leading-snug font-medium">{answer}</p>
-  </RidgeHead>
+  </RoadHead>
   <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
     <article>
       <p class="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">

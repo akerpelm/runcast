@@ -1,16 +1,16 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import RidgeHead from "@/components/layout/RidgeHead.astro";
+import RoadHead from "@/components/layout/RoadHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 ---
 
 <Layout title="Page Not Found | Should I Run" noindex={true}>
   <main>
-    <RidgeHead flag>
+    <RoadHead>
       <h1 class="page-title">Wrong turn</h1>
       <p class="mt-4 text-lg leading-snug">This page doesn't exist. Let's get you back on course.</p>
       <a href="/" class="press mt-6 inline-flex min-h-12 items-center rounded-full bg-foreground px-6 font-semibold text-background">Back to Should I Run</a>
-    </RidgeHead>
+    </RoadHead>
   </main>
 
   <Footer />

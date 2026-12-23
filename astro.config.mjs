@@ -14,9 +14,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Geologica",
-      cssVariable: "--font-geologica",
-      weights: ["300 800"],
+      name: "Overpass",
+      cssVariable: "--font-overpass",
+      weights: ["400 900"],
       styles: ["normal"],
       subsets: ["latin"],
     },
