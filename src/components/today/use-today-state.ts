@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getUserLocation, loadSavedLocation, requestPreciseLocation, saveLocation, DEFAULT_LOCATION, type GeoLocation } from "@/lib/geo";
 import { fetchWeather } from "@/lib/weather";
 import { fetchAirQuality } from "@/lib/air-quality";
 import {
-  loadDist, loadEffort, loadPaces, loadRunsHot, loadUnits,
-  saveDist, saveEffort, savePaces, saveRunsHot, saveUnits, type EffortLevel, type UserPaces,
+  loadDist, loadEffort, loadPaces, loadRunsHot, loadUnits, loadWorkday,
+  saveDist, saveEffort, savePaces, saveRunsHot, saveUnits, saveWorkday, type EffortLevel, type UserPaces,
 } from "@/lib/state";
-import { computeBestWindow, computeForHour, computeHourScores, getFeedbackContext } from "@/lib/compute";
+import { computeBestWindow, computeForHour, computeHourCosts, computeHourScores, getFeedbackContext } from "@/lib/compute";
 import { getDayLabel, localDateStr } from "@/lib/display";
 import { hasFeedbackToday } from "@/lib/feedback";
 import { bandsAhead, defaultHourIndex } from "@/lib/today/model";
@@ -38,13 +38,13 @@ function initialLocation(embed: boolean): GeoLocation | undefined {
 }
 
 function initialPrefs(embed: boolean): Prefs {
-  if (embed) return { paces: { ...EMBED_PACES }, effort: "easy", runsHot: false, celsius: false, metric: false };
-  return { paces: loadPaces(), effort: loadEffort(), runsHot: loadRunsHot(), celsius: loadUnits(), metric: loadDist() };
+  if (embed) return { paces: { ...EMBED_PACES }, effort: "easy", runsHot: false, workday: true, celsius: false, metric: false };
+  return { paces: loadPaces(), effort: loadEffort(), runsHot: loadRunsHot(), workday: loadWorkday(), celsius: loadUnits(), metric: loadDist() };
 }
 
 export type TodayState =
   | { status: "loading" }
-  | { status: "error"; message: string; retry: () => void }
+  | { status: "error"; retry: () => void }
   | { status: "ready"; view: TodayView; actions: TodayActions };
 
 export function useTodayState(embed: boolean): TodayState {
@@ -53,6 +53,8 @@ export function useTodayState(embed: boolean): TodayState {
   const [url, setUrl] = useState<TodayUrlState>(() => (embed ? { day: null, hour: null, sheet: null } : parseTodayUrl(location.search)));
   const [theme, setThemeState] = useState<ThemeChoice>(() => (embed ? "system" : readTheme()));
   const [logged, setLogged] = useState(() => !embed && hasFeedbackToday());
+
+  const urlTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Back/forward restores the day, hour and open sheet from the URL.
   useEffect(() => {
@@ -104,16 +106,22 @@ export function useTodayState(embed: boolean): TodayState {
   function commitUrl(next: TodayUrlState, mode: "push" | "replace"): void {
     setUrl(next);
     if (embed) return;
-    const href = `${location.pathname}${serializeTodayUrl(location.search, next)}${location.hash}`;
-    if (mode === "push") history.pushState({ runcastSheet: next.sheet }, "", href);
-    else history.replaceState(history.state, "", href);
+    const write = (state: TodayUrlState) =>
+      history.replaceState(history.state, "", `${location.pathname}${serializeTodayUrl(location.search, state)}${location.hash}`);
+    clearTimeout(urlTimer.current);
+    if (mode === "push") {
+      write(url); // settle any scrub still waiting, so Back returns to the same hour
+      history.pushState({ runcastSheet: next.sheet }, "", `${location.pathname}${serializeTodayUrl(location.search, next)}${location.hash}`);
+      return;
+    }
+    // Dragging changes the hour many times a second and Safari limits history writes.
+    urlTimer.current = setTimeout(() => write(next), 200);
   }
 
   const forecast = forecastQuery.data;
   if (!loc || !forecast) {
     if (forecastQuery.isError || locationQuery.isError) {
-      const message = (forecastQuery.error ?? locationQuery.error)?.message ?? "Something went wrong";
-      return { status: "error", message, retry: () => void queryClient.invalidateQueries() };
+      return { status: "error", retry: () => void queryClient.invalidateQueries() };
     }
     return { status: "loading" };
   }
@@ -125,12 +133,12 @@ export function useTodayState(embed: boolean): TodayState {
   const days = weather.dailyAll.filter((d) => d.date >= todayStr);
   const day = url.day && days.some((d) => d.date === url.day) ? url.day : todayStr;
   const hours = weather.hourly.filter((h) => h.time.startsWith(day));
-  const bwParams = { weather, selectedDayDate: day, availableDays: days, useCelsius: prefs.celsius };
+  const bwParams = { weather, selectedDayDate: day, availableDays: days, useCelsius: prefs.celsius, airQuality, workday: prefs.workday };
   const bw = computeBestWindow(bwParams);
   const fromUrl = url.hour === null ? -1 : hours.findIndex((h) => new Date(h.time).getHours() === url.hour);
   const hourIndex = fromUrl !== -1 ? fromUrl : defaultHourIndex(hours, bw.startHour, day === todayStr, now);
   const hour = hours[hourIndex];
-  if (!hour) return { status: "error", message: "No forecast hours for this day", retry: () => void queryClient.invalidateQueries() };
+  if (!hour) return { status: "error", retry: () => void queryClient.invalidateQueries() };
 
   const b = computeForHour({
     hour, weather, airQuality, paces: prefs.paces, selectedEffort: prefs.effort, runsHot: prefs.runsHot,
@@ -142,6 +150,7 @@ export function useTodayState(embed: boolean): TodayState {
     location: loc,
     approximate: loc.source === "ip" || loc.source === "default",
     updating: forecastQuery.isFetching || forecastQuery.isPlaceholderData,
+    weather,
     days,
     day,
     dayLabel: getDayLabel(day),
@@ -150,6 +159,8 @@ export function useTodayState(embed: boolean): TodayState {
     isBestHour: hour.time === bw.startHour,
     b,
     bw,
+    costs: computeHourCosts(bwParams),
+    scoring: bwParams,
     bands: bandsAhead(computeHourScores(bwParams), now),
     prefs,
     sheet: url.sheet,
@@ -189,6 +200,10 @@ export function useTodayState(embed: boolean): TodayState {
     setRunsHot: (runsHot) => {
       saveRunsHot(runsHot);
       updatePrefs({ runsHot });
+    },
+    setWorkday: (workday) => {
+      saveWorkday(workday);
+      updatePrefs({ workday });
     },
     setUnits: ({ celsius, metric }) => {
       if (celsius !== undefined) saveUnits(celsius);

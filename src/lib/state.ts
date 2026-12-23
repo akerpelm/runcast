@@ -73,6 +73,7 @@ export interface HourBriefing {
 // ─── Constants ───────────────────────────────────────────────────────────────
 export const LS_PACES = "runcast-paces";
 export const LS_RUNS_HOT = "runcast-runs-hot";
+export const LS_WORKDAY = "runcast-workday";
 export const LS_EFFORT = "runcast-effort";
 export const LS_UNITS = "runcast-units";
 export const LS_DIST = "runcast-dist";
@@ -173,6 +174,9 @@ export function loadPaces(): UserPaces {
 export function savePaces(p: UserPaces): void { localStorage.setItem(LS_PACES, JSON.stringify(p)); }
 export function loadRunsHot(): boolean { return localStorage.getItem(LS_RUNS_HOT) === "true"; }
 export function saveRunsHot(v: boolean): void { localStorage.setItem(LS_RUNS_HOT, v ? "true" : "false"); }
+/** On unless switched off: most people can't run mid-morning on a Tuesday. */
+export function loadWorkday(): boolean { return localStorage.getItem(LS_WORKDAY) !== "false"; }
+export function saveWorkday(v: boolean): void { localStorage.setItem(LS_WORKDAY, v ? "true" : "false"); }
 export function loadEffort(): EffortLevel {
   const v = localStorage.getItem(LS_EFFORT);
   return EFFORTS.includes(v as EffortLevel) ? v as EffortLevel : "easy";

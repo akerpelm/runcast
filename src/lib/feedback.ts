@@ -177,8 +177,8 @@ export function getPersonalInsight(): string | null {
       const tooWarm = entries.filter(e => e.clothingFeel === "too-warm").length;
       const tooCold = entries.filter(e => e.clothingFeel === "too-cold").length;
       const ratio = entries.length;
-      if (tooWarm / ratio >= 0.4) return "You tend to run warm — your clothing recs are calibrating warmer.";
-      if (tooCold / ratio >= 0.4) return "You tend to run cold — your clothing recs are calibrating cooler.";
+      if (tooWarm / ratio >= 0.4) return "You tend to run warm. Your clothing recs are calibrating warmer.";
+      if (tooCold / ratio >= 0.4) return "You tend to run cold. Your clothing recs are calibrating cooler.";
     }
 
     // Most-used shoe (3+ entries with shoes)

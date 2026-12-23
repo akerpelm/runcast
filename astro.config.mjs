@@ -14,17 +14,11 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Barlow Condensed",
-      cssVariable: "--font-display",
-      weights: [600, 700, 800],
+      name: "Overpass",
+      cssVariable: "--font-overpass",
+      weights: ["400 900"],
       styles: ["normal"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Barlow",
-      cssVariable: "--font-body",
-      weights: [400, 500, 600, 700],
-      styles: ["normal"],
+      subsets: ["latin"],
     },
   ],
 

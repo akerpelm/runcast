@@ -6,7 +6,7 @@ import { bandBarPercent, bandWord, isNightHour, windowHours } from "@/lib/today/
 import { SvgIcon } from "./svg-icon";
 import { useToday } from "./today-context";
 
-/** Hours as a bar chart: the bar behind each row shows how the hour ranks. Rows select the hour. */
+/** Every hour as a row; the bar shows how good the hour is, like the crossing. Rows select the hour. */
 export function HourTable() {
   const { view, actions } = useToday();
   const { b, bw, prefs, bands } = view;
@@ -15,7 +15,11 @@ export function HourTable() {
 
   // Open long lists at the selected row rather than midnight.
   useEffect(() => {
-    selected.current?.scrollIntoView({ block: "center" });
+    // Scroll the list only: scrollIntoView would also drag the drawer itself up the screen.
+    const row = selected.current;
+    const list = row?.closest<HTMLElement>(".sheet-scroll");
+    if (!row || !list) return;
+    list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 5; // near the top, so it shows at the half-open height too
   }, []);
 
   return (
@@ -33,7 +37,7 @@ export function HourTable() {
               className={`press relative my-0.5 flex min-h-12 w-full items-center gap-3 rounded-[10px] px-2.5 text-left ${sel ? "bg-foreground text-background" : "hover:bg-muted"}`}
             >
               {!sel && band !== undefined && (
-                <span className="absolute inset-y-1 left-0 rounded-[10px] bg-window/25" style={{ width: `${bandBarPercent(band)}%` }} aria-hidden="true" />
+                <span className="absolute bottom-0 left-2.5 h-1 rounded-full bg-input/60" style={{ width: `calc(${bandBarPercent(band)}% - 1.25rem)` }} aria-hidden="true" />
               )}
               <span className={`relative w-14 shrink-0 text-[0.95rem] font-semibold ${!sel && band === undefined ? "text-muted-foreground" : ""}`}>
                 {formatTime(new Date(hr.time)).replace(":00", "")}
@@ -46,7 +50,7 @@ export function HourTable() {
               <span className={`relative min-w-0 flex-1 truncate text-sm ${sel ? "" : "text-muted-foreground"}`}>
                 {speedDisplay(hr.windSpeed, prefs.metric)} wind{hr.precipProbability >= 20 ? `, ${hr.precipProbability}% rain` : ""}
               </span>
-              {best.has(hr.time) && <span className="relative shrink-0 rounded-full bg-infield px-2.5 py-0.5 text-xs font-bold text-white">Best</span>}
+              {best.has(hr.time) && <span className="relative shrink-0 rounded-full bg-window px-2.5 py-0.5 text-xs font-bold text-tar">Best</span>}
               {good.has(hr.time) && <span className="relative shrink-0 rounded-full border border-current px-2.5 py-0.5 text-xs font-bold">Good</span>}
             </button>
           </li>

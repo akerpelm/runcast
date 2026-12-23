@@ -1,202 +1,202 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T03:16:22+00:00",
+  "generatedAt": "2026-12-22T12:08:57+00:00",
   "title": "Design System: Should I Run",
   "extensions": {
     "colorMeta": {
-      "chalk": {
+      "mist": {
         "role": "neutral",
-        "displayName": "Chalk",
-        "canonical": "#f3f1eb",
+        "displayName": "Mist",
+        "canonical": "#eef2f5",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262523",
-          "#43423f",
-          "#63615d",
-          "#84827d",
-          "#a6a5a0",
-          "#cac9c5",
-          "#efeeeb"
+          "#0a0b0c",
+          "#232527",
+          "#3f4245",
+          "#5e6264",
+          "#7f8385",
+          "#a2a5a8",
+          "#c7c9cc",
+          "#eceff0"
         ]
       },
-      "chalk-raised": {
+      "mist-raised": {
         "role": "neutral",
-        "displayName": "Raised Chalk",
-        "canonical": "#fbfaf6",
+        "displayName": "Raised Mist",
+        "canonical": "#fbfcfd",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252523",
-          "#424240",
-          "#62615e",
-          "#83827f",
-          "#a6a5a2",
-          "#cac9c6",
-          "#efeeec"
-        ]
-      },
-      "chalk-muted": {
-        "role": "neutral",
-        "displayName": "Worn Chalk",
-        "canonical": "#e9e6dd",
-        "tonalRamp": [
-          "#0c0b09",
-          "#262521",
-          "#44423d",
-          "#63615b",
-          "#85827a",
-          "#a7a59e",
-          "#cbc9c3",
-          "#f0eeea"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#16181a",
-        "tonalRamp": [
-          "#0b0b0c",
+          "#0b0b0b",
           "#242526",
-          "#414244",
-          "#5f6164",
-          "#808385",
-          "#a3a5a7",
-          "#c7c9cb",
-          "#edeff0"
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
         ]
       },
-      "ink-muted": {
+      "mist-deep": {
         "role": "neutral",
-        "displayName": "Ink Muted",
-        "canonical": "#5c5850",
+        "displayName": "Deep Mist",
+        "canonical": "#dfe6ec",
         "tonalRamp": [
-          "#0c0b09",
-          "#272521",
-          "#44423c",
-          "#64615a",
-          "#868279",
-          "#a8a59d",
-          "#ccc9c3",
-          "#f1eee9"
+          "#090b0e",
+          "#222629",
+          "#3e4347",
+          "#5c6267",
+          "#7d8389",
+          "#a0a6ab",
+          "#c5cace",
+          "#ebeff2"
         ]
       },
-      "hair": {
+      "navy": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "canonical": "#16233f",
+        "tonalRamp": [
+          "#050b18",
+          "#1b253a",
+          "#34425d",
+          "#516181",
+          "#7282a4",
+          "#95a5c6",
+          "#bbcae6",
+          "#e7efff"
+        ]
+      },
+      "navy-muted": {
+        "role": "neutral",
+        "displayName": "Muted Navy",
+        "canonical": "#4a5672",
+        "tonalRamp": [
+          "#060b17",
+          "#1d2537",
+          "#37415a",
+          "#55617d",
+          "#7582a0",
+          "#98a5c1",
+          "#bec9e2",
+          "#e7efff"
+        ]
+      },
+      "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#dcd7cc",
+        "canonical": "#c9d2dc",
         "tonalRamp": [
-          "#0c0b08",
-          "#272520",
-          "#44423c",
-          "#656159",
-          "#868278",
-          "#a9a59c",
-          "#ccc9c1",
-          "#f1eee8"
+          "#080b0f",
+          "#21262b",
+          "#3c434a",
+          "#5a626b",
+          "#7b838c",
+          "#9ea6af",
+          "#c3cad1",
+          "#eaeff5"
         ]
       },
       "field-edge": {
         "role": "neutral",
         "displayName": "Field Edge",
-        "canonical": "#cfc9bc",
+        "canonical": "#6b7891",
         "tonalRamp": [
-          "#0c0b08",
-          "#272520",
-          "#45423a",
-          "#656157",
-          "#878276",
-          "#a9a59a",
-          "#cdc9c0",
-          "#f1eee7"
+          "#060b15",
+          "#1d2535",
+          "#384257",
+          "#556179",
+          "#76839c",
+          "#99a5be",
+          "#bfcade",
+          "#e6efff"
         ]
       },
-      "track-rubber": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "magenta": {
         "role": "primary",
-        "displayName": "Track Rubber",
-        "canonical": "#a83f2a",
+        "displayName": "Overprint Magenta",
+        "canonical": "#a8126f",
         "tonalRamp": [
-          "#1c0200",
-          "#43130a",
-          "#6d2a1c",
-          "#9a4231",
-          "#c85d47",
-          "#e58874",
-          "#ffb3a1",
-          "#ffdecf"
+          "#1c000f",
+          "#48002c",
+          "#78034d",
+          "#a91770",
+          "#d14492",
+          "#f370b4",
+          "#feadd3",
+          "#ffe7f1"
         ]
       },
-      "track-rubber-deep": {
+      "overprint": {
         "role": "primary",
-        "displayName": "Deep Rubber",
-        "canonical": "#7f2e1f",
+        "displayName": "Flag Magenta",
+        "canonical": "#b80f77",
         "tonalRamp": [
-          "#1a0402",
-          "#3e1811",
-          "#663025",
-          "#914a3c",
-          "#bd6655",
-          "#da8f7e",
-          "#f7b7a9",
-          "#ffe1d6"
+          "#1d000e",
+          "#48002b",
+          "#78034c",
+          "#ac0d6f",
+          "#d63b91",
+          "#f96ab3",
+          "#feadd1",
+          "#ffe7f1"
         ]
       },
-      "track-rubber-muted": {
+      "pick": {
         "role": "primary",
-        "displayName": "Rubber Chalk",
-        "canonical": "#f6d9d0",
+        "displayName": "Selected Effort",
+        "canonical": "#f6dcec",
         "tonalRamp": [
-          "#100907",
-          "#2d221f",
-          "#4e3e39",
-          "#715c55",
-          "#957c74",
-          "#b69f98",
-          "#d8c4be",
-          "#faebe6"
+          "#11080e",
+          "#2e2029",
+          "#4e3b47",
+          "#6f5a67",
+          "#917a89",
+          "#b49eab",
+          "#d6c3ce",
+          "#f8eaf3"
         ]
       },
-      "infield": {
-        "role": "secondary",
-        "displayName": "Infield Green",
-        "canonical": "#1c5a39",
+      "pick-ink": {
+        "role": "primary",
+        "displayName": "Selected Effort Ink",
+        "canonical": "#7f0b53",
         "tonalRamp": [
-          "#010f06",
-          "#102b1c",
-          "#264b35",
-          "#3d6d50",
-          "#56916e",
-          "#81b393",
-          "#acd5ba",
-          "#d8f8e3"
+          "#1c000f",
+          "#48002c",
+          "#74104d",
+          "#9e316e",
+          "#c4558f",
+          "#e77db2",
+          "#feadd3",
+          "#ffe7f1"
         ]
       },
-      "infield-muted": {
+      "valley-teal": {
         "role": "secondary",
-        "displayName": "Infield Mist",
-        "canonical": "#cfe6d8",
+        "displayName": "Valley Teal",
+        "canonical": "#16635a",
         "tonalRamp": [
-          "#070d09",
-          "#1e2822",
-          "#39463e",
-          "#55665c",
-          "#73887c",
-          "#98aa9f",
-          "#becdc4",
-          "#e6f2eb"
-        ]
-      },
-      "indoor": {
-        "role": "secondary",
-        "displayName": "Indoor Slate",
-        "canonical": "#2b2e31",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#242527",
-          "#404244",
-          "#5f6264",
-          "#7f8386",
-          "#a2a5a8",
-          "#c7c9cc",
-          "#edeff1"
+          "#000f0c",
+          "#002c27",
+          "#024d46",
+          "#276f65",
+          "#4b9187",
+          "#74b3a9",
+          "#a1d5cd",
+          "#d2f8f1"
         ]
       },
       "caution": {
@@ -204,14 +204,29 @@
         "displayName": "Caution Amber",
         "canonical": "#f0b429",
         "tonalRamp": [
-          "#170700",
-          "#381f00",
-          "#5d3a00",
-          "#855700",
-          "#af7600",
-          "#cd9c35",
-          "#ebc378",
-          "#ffeab2"
+          "#120a00",
+          "#322200",
+          "#563d02",
+          "#7c5b09",
+          "#a67a11",
+          "#d09b1e",
+          "#efc26a",
+          "#ffecca"
+        ]
+      },
+      "caution-ink": {
+        "role": "tertiary",
+        "displayName": "Caution Ink",
+        "canonical": "#16181a",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242527",
+          "#404244",
+          "#5f6164",
+          "#808385",
+          "#a3a5a8",
+          "#c7c9cb",
+          "#edeff0"
         ]
       },
       "danger": {
@@ -219,433 +234,538 @@
         "displayName": "Danger Red",
         "canonical": "#b3261e",
         "tonalRamp": [
-          "#200000",
-          "#490906",
-          "#761e17",
-          "#a6342a",
-          "#d84d40",
-          "#f47d6e",
-          "#ffab9c",
-          "#ffd8cc"
+          "#1f0000",
+          "#4c0202",
+          "#810002",
+          "#af241c",
+          "#d74d40",
+          "#fa7868",
+          "#feb3a8",
+          "#ffe9e5"
         ]
       },
-      "run-band-0": {
-        "role": "secondary",
-        "displayName": "Run Band 0",
-        "canonical": "#1c5a39",
+      "sky-top": {
+        "role": "scene",
+        "displayName": "Sky Top",
+        "canonical": "#8eb2ca",
         "tonalRamp": [
-          "#010f06",
-          "#102b1c",
-          "#264b35",
-          "#3d6d50",
-          "#56916e",
-          "#81b393",
-          "#acd5ba",
-          "#d8f8e3"
+          "#010d16",
+          "#112836",
+          "#284658",
+          "#45667b",
+          "#65879e",
+          "#8aaac0",
+          "#b2cee0",
+          "#dff2ff"
         ]
       },
-      "run-band-1": {
-        "role": "secondary",
-        "displayName": "Run Band 1",
-        "canonical": "#2f7a50",
+      "sky-horizon": {
+        "role": "scene",
+        "displayName": "Sky Horizon",
+        "canonical": "#fad0ac",
         "tonalRamp": [
-          "#001005",
-          "#0a2d1a",
-          "#1e4d32",
-          "#336f4c",
-          "#4b9469",
-          "#79b58f",
-          "#a6d7b7",
-          "#d4f9e0"
+          "#150700",
+          "#361f07",
+          "#593a1d",
+          "#7c5938",
+          "#9f7a58",
+          "#c19d7e",
+          "#e2c3a8",
+          "#ffead9"
         ]
       },
-      "run-band-2": {
-        "role": "secondary",
-        "displayName": "Run Band 2",
-        "canonical": "#86bb98",
+      "ridge-back": {
+        "role": "scene",
+        "displayName": "Ridge Back",
+        "canonical": "#a9b9b4",
         "tonalRamp": [
-          "#030f06",
-          "#142b1d",
-          "#2a4a36",
-          "#426c51",
-          "#5d906f",
-          "#86b194",
-          "#b0d3bb",
-          "#dbf7e4"
+          "#070d0b",
+          "#1e2725",
+          "#394541",
+          "#576561",
+          "#778682",
+          "#9aa9a4",
+          "#c0ccc8",
+          "#e8f1ee"
         ]
       },
-      "run-band-3": {
-        "role": "secondary",
-        "displayName": "Run Band 3",
-        "canonical": "#c3dfcb",
+      "slope-top": {
+        "role": "scene",
+        "displayName": "Slope Top",
+        "canonical": "#b5835f",
         "tonalRamp": [
-          "#070d08",
-          "#1d2820",
-          "#37473b",
-          "#526759",
-          "#708a78",
-          "#95ac9c",
-          "#bccfc1",
-          "#e4f3e8"
+          "#170600",
+          "#3a1c03",
+          "#5f3717",
+          "#835532",
+          "#a77653",
+          "#c89a79",
+          "#e8c0a4",
+          "#ffeadc"
         ]
       },
-      "run-band-4": {
-        "role": "secondary",
-        "displayName": "Run Band 4",
-        "canonical": "#e6e4dc",
+      "slope-high": {
+        "role": "scene",
+        "displayName": "Slope High",
+        "canonical": "#b79a5f",
         "tonalRamp": [
-          "#0c0b09",
-          "#262522",
-          "#43423e",
-          "#63615b",
-          "#84827b",
-          "#a7a59f",
-          "#cac9c4",
-          "#efeeea"
+          "#110a00",
+          "#312200",
+          "#553e01",
+          "#785d21",
+          "#9a7e44",
+          "#bca16c",
+          "#ddc69a",
+          "#feedcb"
+        ]
+      },
+      "slope-low": {
+        "role": "scene",
+        "displayName": "Slope Low",
+        "canonical": "#75935a",
+        "tonalRamp": [
+          "#050e00",
+          "#192b04",
+          "#324a19",
+          "#4f6b35",
+          "#708d55",
+          "#93b07b",
+          "#bad3a6",
+          "#e3f6d4"
+        ]
+      },
+      "slope-foot": {
+        "role": "scene",
+        "displayName": "Slope Foot",
+        "canonical": "#21665e",
+        "tonalRamp": [
+          "#000f0c",
+          "#012c28",
+          "#0b4d46",
+          "#2b6e66",
+          "#4f9087",
+          "#77b2aa",
+          "#a4d5cd",
+          "#d3f7f1"
+        ]
+      },
+      "snow": {
+        "role": "scene",
+        "displayName": "Snow",
+        "canonical": "#f4f7fc",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
         ]
       },
       "night-ground": {
         "role": "neutral",
         "displayName": "Night Ground",
-        "canonical": "#0f1110",
+        "canonical": "#111b35",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242525",
-          "#414242",
-          "#606261",
-          "#808382",
-          "#a3a6a4",
-          "#c8cac9",
-          "#edefee"
+          "#060b18",
+          "#1c2439",
+          "#36415c",
+          "#54617f",
+          "#7482a2",
+          "#97a5c4",
+          "#bdc9e4",
+          "#e7efff"
         ]
       },
       "night-raised": {
         "role": "neutral",
         "displayName": "Night Raised",
-        "canonical": "#181b19",
+        "canonical": "#1a2746",
         "tonalRamp": [
-          "#0a0b0b",
-          "#242524",
-          "#404341",
-          "#5f6260",
-          "#808381",
-          "#a3a6a4",
-          "#c7cac8",
-          "#edefee"
+          "#050a19",
+          "#1a243b",
+          "#34415f",
+          "#516184",
+          "#7182a7",
+          "#95a5c8",
+          "#bbc9e8",
+          "#e7efff"
         ]
       },
-      "night-muted": {
+      "night-deep": {
         "role": "neutral",
-        "displayName": "Night Muted",
-        "canonical": "#1f2321",
+        "displayName": "Night Deep",
+        "canonical": "#24335a",
         "tonalRamp": [
-          "#0a0b0b",
-          "#232625",
-          "#404341",
-          "#5e6260",
-          "#7f8481",
-          "#a2a6a4",
-          "#c6cac8",
-          "#ecefee"
+          "#050a1c",
+          "#19243f",
+          "#324165",
+          "#4f608a",
+          "#6f81ae",
+          "#92a5cf",
+          "#b9c9ee",
+          "#e7effe"
         ]
       },
       "night-ink": {
         "role": "neutral",
         "displayName": "Night Ink",
-        "canonical": "#edebe4",
+        "canonical": "#edf1f8",
         "tonalRamp": [
-          "#0c0b09",
-          "#262522",
-          "#43423e",
-          "#63615c",
-          "#84827c",
-          "#a6a5a0",
-          "#cac9c4",
-          "#efeeeb"
+          "#0a0b0e",
+          "#232529",
+          "#3f4247",
+          "#5e6167",
+          "#7f8289",
+          "#a2a5ab",
+          "#c6c9ce",
+          "#eceef2"
         ]
       },
       "night-ink-muted": {
         "role": "neutral",
         "displayName": "Night Ink Muted",
-        "canonical": "#a7a39a",
+        "canonical": "#b0bcd4",
         "tonalRamp": [
-          "#0c0b09",
-          "#272521",
-          "#44423c",
-          "#64615a",
-          "#868279",
-          "#a8a59d",
-          "#ccc9c3",
-          "#f0eee9"
+          "#070b14",
+          "#1e2533",
+          "#394254",
+          "#576176",
+          "#778399",
+          "#9ba5bb",
+          "#c0c9dc",
+          "#e8effd"
         ]
       },
-      "night-hair": {
+      "night-hairline": {
         "role": "neutral",
         "displayName": "Night Hairline",
-        "canonical": "#2a2e2b",
+        "canonical": "#2f4069",
         "tonalRamp": [
-          "#0a0b0b",
-          "#242624",
-          "#404341",
-          "#5e625f",
-          "#7f8480",
-          "#a2a6a3",
-          "#c7cac7",
-          "#ecefed"
+          "#040a1c",
+          "#182440",
+          "#314166",
+          "#4e608b",
+          "#6e82af",
+          "#91a5d0",
+          "#b8c9ef",
+          "#e7efff"
         ]
       },
-      "night-track-rubber": {
+      "night-field-edge": {
+        "role": "neutral",
+        "displayName": "Night Field Edge",
+        "canonical": "#7485ab",
+        "tonalRamp": [
+          "#050a19",
+          "#1a243c",
+          "#344160",
+          "#516184",
+          "#7182a7",
+          "#95a5c9",
+          "#bbc9e8",
+          "#e7effe"
+        ]
+      },
+      "night-magenta": {
         "role": "primary",
-        "displayName": "Night Track Rubber",
-        "canonical": "#8e3626",
+        "displayName": "Night Magenta",
+        "canonical": "#ff8fce",
         "tonalRamp": [
-          "#1a0302",
-          "#3f170f",
-          "#682e23",
-          "#934839",
-          "#c06452",
-          "#dd8d7c",
-          "#fab6a7",
-          "#ffe0d4"
+          "#1c0010",
+          "#470030",
+          "#711551",
+          "#9a3473",
+          "#c05795",
+          "#e27fb7",
+          "#feacd8",
+          "#fee7f3"
         ]
       },
-      "night-track-rubber-deep": {
+      "night-pick": {
         "role": "primary",
-        "displayName": "Night Deep Rubber",
-        "canonical": "#6b281c",
+        "displayName": "Night Pick",
+        "canonical": "#4a1f4c",
         "tonalRamp": [
-          "#180503",
-          "#3b1a14",
-          "#61332a",
-          "#8a4e42",
-          "#b56b5d",
-          "#d39285",
-          "#f1baae",
-          "#ffe3da"
+          "#150317",
+          "#361737",
+          "#58315a",
+          "#7c4e7d",
+          "#9f6fa0",
+          "#c193c2",
+          "#e2bae2",
+          "#ffe5ff"
         ]
       },
-      "night-track-rubber-muted": {
+      "night-pick-ink": {
         "role": "primary",
-        "displayName": "Night Rubber Chalk",
-        "canonical": "#f2cfc4",
+        "displayName": "Night Pick Ink",
+        "canonical": "#ffc4e5",
         "tonalRamp": [
-          "#110907",
-          "#2f211d",
-          "#503d37",
-          "#745a52",
-          "#997a70",
-          "#ba9e95",
-          "#dbc3bc",
-          "#fceae4"
+          "#170410",
+          "#39182c",
+          "#5c314b",
+          "#814f6c",
+          "#a46f8e",
+          "#c693b0",
+          "#e6bad3",
+          "#fee7f3"
         ]
       },
-      "night-infield": {
+      "night-valley-teal": {
         "role": "secondary",
-        "displayName": "Night Infield Green",
-        "canonical": "#16492f",
+        "displayName": "Night Valley Teal",
+        "canonical": "#7fd3c3",
         "tonalRamp": [
-          "#030e07",
-          "#142b1e",
-          "#2b4a38",
-          "#436c54",
-          "#5e8f72",
-          "#87b197",
-          "#b1d3bd",
-          "#dcf6e5"
+          "#000f0c",
+          "#012c26",
+          "#064d44",
+          "#117163",
+          "#3f9385",
+          "#6bb5a7",
+          "#9bd7cb",
+          "#cdfaf0"
         ]
       },
-      "night-infield-muted": {
-        "role": "secondary",
-        "displayName": "Night Infield Mist",
-        "canonical": "#c9e3d3",
+      "night-error": {
+        "role": "tertiary",
+        "displayName": "Night Error",
+        "canonical": "#ff9d94",
         "tonalRamp": [
-          "#070d09",
-          "#1e2822",
-          "#37463d",
-          "#53675b",
-          "#71897b",
-          "#96ab9e",
-          "#bdcec4",
-          "#e5f2ea"
+          "#1f0001",
+          "#470b0c",
+          "#702522",
+          "#99423d",
+          "#bf645d",
+          "#e18a82",
+          "#feb3ab",
+          "#ffe9e6"
         ]
       },
-      "night-signal-green": {
-        "role": "secondary",
-        "displayName": "Signal Green",
-        "canonical": "#6fc395",
+      "night-sky-top": {
+        "role": "scene",
+        "displayName": "Night Sky Top",
+        "canonical": "#101a3a",
         "tonalRamp": [
-          "#001005",
-          "#052d1a",
-          "#174e33",
-          "#2b714e",
-          "#42956a",
-          "#73b690",
-          "#a2d8b8",
-          "#d1fae1"
+          "#060a1a",
+          "#1b243c",
+          "#354161",
+          "#526085",
+          "#7281a9",
+          "#96a4ca",
+          "#bcc9e9",
+          "#e8eeff"
         ]
       },
-      "night-oxide-text": {
-        "role": "primary",
-        "displayName": "Night Oxide",
-        "canonical": "#e07a62",
+      "night-sky-horizon": {
+        "role": "scene",
+        "displayName": "Night Sky Horizon",
+        "canonical": "#344270",
         "tonalRamp": [
-          "#1b0301",
-          "#41150c",
-          "#6a2d1f",
-          "#964633",
-          "#c4624b",
-          "#e18b76",
-          "#fdb5a3",
-          "#ffdfd1"
+          "#05091e",
+          "#192342",
+          "#333f69",
+          "#4f5f8f",
+          "#6f80b3",
+          "#93a3d4",
+          "#b9c8f2",
+          "#e8eeff"
         ]
       },
-      "night-run-band-0": {
-        "role": "secondary",
-        "displayName": "Night Run Band 0",
-        "canonical": "#79d0a0",
+      "night-ridge-back": {
+        "role": "scene",
+        "displayName": "Night Ridge Back",
+        "canonical": "#2c3f68",
         "tonalRamp": [
-          "#001005",
-          "#032d1a",
-          "#144e32",
-          "#28714d",
-          "#3f9669",
-          "#71b790",
-          "#a1d8b7",
-          "#d0fbe1"
+          "#040a1d",
+          "#172440",
+          "#2f4166",
+          "#4c618c",
+          "#6c82af",
+          "#90a5d0",
+          "#b7c9ef",
+          "#e7efff"
         ]
       },
-      "night-run-band-1": {
-        "role": "secondary",
-        "displayName": "Night Run Band 1",
-        "canonical": "#4fa577",
+      "night-slope-top": {
+        "role": "scene",
+        "displayName": "Night Slope Top",
+        "canonical": "#8c93b8",
         "tonalRamp": [
-          "#001005",
-          "#042d1a",
-          "#154e32",
-          "#29714d",
-          "#409669",
-          "#72b78f",
-          "#a1d8b7",
-          "#d0fbe0"
+          "#080a18",
+          "#202339",
+          "#3b405d",
+          "#595f81",
+          "#7980a4",
+          "#9ca3c5",
+          "#c1c7e5",
+          "#eaeeff"
         ]
       },
-      "night-run-band-2": {
-        "role": "secondary",
-        "displayName": "Night Run Band 2",
-        "canonical": "#2c6a49",
+      "night-slope-high": {
+        "role": "scene",
+        "displayName": "Night Slope High",
+        "canonical": "#5d6d88",
         "tonalRamp": [
-          "#010f06",
-          "#102c1c",
-          "#254b36",
-          "#3c6e51",
-          "#55926f",
-          "#80b394",
-          "#acd5bb",
-          "#d8f8e3"
+          "#050b16",
+          "#1b2536",
+          "#354259",
+          "#52627c",
+          "#73839f",
+          "#96a6c0",
+          "#bccae1",
+          "#e6efff"
         ]
       },
-      "night-run-band-3": {
-        "role": "secondary",
-        "displayName": "Night Run Band 3",
-        "canonical": "#1f4331",
+      "night-slope-low": {
+        "role": "scene",
+        "displayName": "Night Slope Low",
+        "canonical": "#35596c",
         "tonalRamp": [
-          "#050e08",
-          "#192920",
-          "#31483b",
-          "#4b6959",
-          "#678c78",
-          "#8eae9c",
-          "#b6d1c1",
-          "#e0f4e8"
+          "#010d15",
+          "#0f2835",
+          "#274657",
+          "#43677a",
+          "#63889c",
+          "#88abbe",
+          "#b1cedf",
+          "#ddf2fe"
         ]
       },
-      "night-run-band-4": {
-        "role": "secondary",
-        "displayName": "Night Run Band 4",
-        "canonical": "#1b201d",
+      "night-slope-foot": {
+        "role": "scene",
+        "displayName": "Night Slope Foot",
+        "canonical": "#1b3f58",
         "tonalRamp": [
-          "#0a0c0b",
-          "#232624",
-          "#3f4341",
-          "#5e6360",
-          "#7e8480",
-          "#a1a7a3",
-          "#c6cac8",
-          "#ecefed"
+          "#000c18",
+          "#0e2839",
+          "#26465c",
+          "#426680",
+          "#6287a3",
+          "#87aac5",
+          "#b0cee5",
+          "#e0f1ff"
+        ]
+      },
+      "night-snow": {
+        "role": "scene",
+        "displayName": "Night Snow",
+        "canonical": "#b9c4e0",
+        "tonalRamp": [
+          "#070b15",
+          "#1f2534",
+          "#3a4156",
+          "#576179",
+          "#78829c",
+          "#9ba5bd",
+          "#c0c9de",
+          "#e8eeff"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Verdict headline only."
+      "verdict": {
+        "displayName": "Verdict",
+        "purpose": "Verdict headline on phones."
       },
-      "headline": {
-        "displayName": "Headline",
+      "verdict-long": {
+        "displayName": "Verdict Long",
+        "purpose": "Verdicts over 12 characters, in a box of the same height."
+      },
+      "verdict-wide": {
+        "displayName": "Verdict Wide",
+        "purpose": "Verdict from 1024px."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Content page headings."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
         "purpose": "Sheet and drawer titles."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Uppercase section headings."
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Section headings under the scene."
       },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Lane numbers in the gutter."
+      "option-time": {
+        "displayName": "Option Time",
+        "purpose": "The hour on each suggested time."
       },
       "pace": {
         "displayName": "Pace",
-        "purpose": "Adjusted paces on the lanes."
+        "purpose": "Adjusted paces."
+      },
+      "advice": {
+        "displayName": "Advice",
+        "purpose": "The line under the verdict."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Verdict lines, kit, conditions, sheet copy."
+        "purpose": "Default text."
       },
-      "body-strong": {
-        "displayName": "Body Strong",
-        "purpose": "Lane names, emphasised values."
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Supporting lines."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Tabs, chips, legends, field labels, data keys."
+        "purpose": "Tabs, flags, text buttons."
+      },
+      "axis": {
+        "displayName": "Axis",
+        "purpose": "Hour, icon and temperature under the scene."
       }
     },
     "shadows": [
       {
         "name": "raised",
-        "value": "0 1px 2px rgb(22 24 26 / 0.08), 0 10px 28px -12px rgb(22 24 26 / 0.28)",
-        "purpose": "Verdict panel, sheets, drawers, toasts (light)."
+        "value": "0 2px 4px rgb(22 35 63 / 0.08), 0 18px 40px -16px rgb(22 35 63 / 0.35)",
+        "purpose": "Sheets, drawers and toasts (light)."
       },
       {
         "name": "raised-night",
-        "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7)",
-        "purpose": "Same roles on the night ground."
+        "value": "0 2px 4px rgb(4 8 20 / 0.4), 0 18px 40px -16px rgb(4 8 20 / 0.8)",
+        "purpose": "The same roles in the dark theme."
       }
     ],
     "motion": [
       {
         "name": "press",
         "value": "transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1); :active scale(0.97)",
-        "purpose": "Instant press feedback on every button."
+        "purpose": "Press feedback on buttons."
       },
       {
-        "name": "lane-settle",
-        "value": "380ms cubic-bezier(0.16, 1, 0.3, 1); scaleX 0.6 → 1.02 → 1 from the left, opacity 0 → 1",
-        "purpose": "Selected-lane highlight settling in."
+        "name": "sky",
+        "value": "420ms ease-out on --sky-top and --sky-horizon; text colour 160ms linear",
+        "purpose": "The sky easing between hours."
       },
       {
-        "name": "verdict-enter",
-        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1); opacity 0 → 1, translateY 6px → 0",
-        "purpose": "Verdict panel arriving after a change."
+        "name": "marker",
+        "value": "left 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The flag sliding to an hour."
+      },
+      {
+        "name": "pin",
+        "value": "bottom 420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The flag settling onto the ground."
+      },
+      {
+        "name": "terrain",
+        "value": "exponential ease, rate 7 per second; camera capped at 4 days per second",
+        "purpose": "Light, snow and day changes in the scene."
       },
       {
         "name": "sheet-spring",
         "value": "halo-ui-react Drawer springs (world: track)",
-        "purpose": "Bottom sheets and right drawers with drag momentum and snap points."
+        "purpose": "Bottom sheets and right drawers."
       },
       {
         "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce disables press, lane-settle, verdict-enter and skeleton shimmer",
-        "purpose": "Every animation is optional."
+        "value": "prefers-reduced-motion: reduce removes sky, marker, pin, press and skeleton motion; the scene jumps to its target",
+        "purpose": "Still path for the main movements."
       }
     ],
     "breakpoints": [
@@ -661,152 +781,160 @@
   },
   "components": [
     {
-      "name": "Verdict Panel",
-      "kind": "card",
-      "refersTo": "verdict-panel",
-      "description": "The infield: the one raised surface, carrying the verdict, effort line, conditions and hazards.",
-      "html": "<section class=\"ds-verdict\"><h2 class=\"ds-verdict-h\">Run 6–7 AM</h2><p class=\"ds-verdict-effort\">Any workout goes</p><p class=\"ds-verdict-line\">Today's best window · 41°F, feels 33°F · Overcast · wind 10 mph</p><ul class=\"ds-verdict-hazards\"><li><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M12 1.5 22.5 12 12 22.5 1.5 12Z\" fill=\"var(--caution, #f0b429)\" stroke=\"#16181a\" stroke-width=\"1.2\"/><path d=\"M12 7v6M12 16.5v.5\" stroke=\"#16181a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><span><b>Ice possible.</b> <span class=\"ds-muted\">Bridges and shaded paths may be slick.</span></span></li></ul></section>",
-      "css": ".ds-verdict { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; background: var(--infield, #1c5a39); color: #fff; border-radius: 20px; padding: 20px 20px 24px; box-shadow: var(--shadow-raised, 0 1px 2px rgb(22 24 26 / 0.08), 0 10px 28px -12px rgb(22 24 26 / 0.28)); } .ds-verdict-h { font-family: var(--font-display, 'Barlow Condensed', sans-serif); margin: 0; font-size: 3.25rem; line-height: 0.92; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; } .ds-verdict-effort { margin: 12px 0 0; font-size: 1.125rem; font-weight: 600; } .ds-verdict-line { margin: 4px 0 0; font-size: 0.95rem; color: var(--infield-muted, #cfe6d8); } .ds-verdict-hazards { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 0.95rem; } .ds-verdict-hazards li { display: flex; gap: 12px; align-items: flex-start; } .ds-verdict .ds-muted { color: var(--infield-muted, #cfe6d8); }"
+      "name": "Terrain and Flags",
+      "kind": "custom",
+      "refersTo": "flag-chosen",
+      "description": "Static stand-in for the live scene: summit pennant for the best hour, navy pill for the chosen one.",
+      "html": "<div class=\"ds-scene\"><svg viewBox=\"0 0 360 160\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 160V110C40 110 50 88 90 88S150 104 190 100 250 76 290 80 330 98 360 96V160Z\" fill=\"#a9b9b4\"/><path d=\"M0 160V152H60C95 152 95 62 130 62S190 112 225 112 275 96 300 104 335 134 360 134V160Z\" fill=\"#75935a\"/></svg><span class=\"ds-pole ds-pole-best\"><i></i></span><span class=\"ds-pole ds-pole-on\"><b>10 AM</b></span></div>",
+      "css": ".ds-scene { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; position: relative; height: 200px; overflow: hidden; background: linear-gradient(#8eb2ca, #fad0ac); } .ds-scene svg { position: absolute; inset: auto 0 0; width: 100%; height: 160px; } .ds-pole { position: absolute; width: 2px; background: #16233f; } .ds-pole-best { left: 36%; bottom: 98px; height: 40px; } .ds-pole-best i { position: absolute; top: 0; left: 2px; width: 16px; height: 14px; background: var(--overprint, #b80f77); clip-path: polygon(0 0,100% 50%,0 100%); } .ds-pole-on { left: 62%; bottom: 48px; height: 68px; } .ds-pole-on b { position: absolute; right: 0; bottom: 36px; padding: 6px 12px; border-radius: 12px 0 0 12px; background: #16233f; color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }"
     },
     {
-      "name": "Effort Lanes",
+      "name": "Best Time Flag",
       "kind": "custom",
-      "refersTo": "lane",
-      "description": "Track-rubber lanes with numerals in a gutter and struck base → adjusted pace; the selected lane is deeper.",
-      "html": "<ul class=\"ds-lanes\"><li><button class=\"ds-lane\" aria-pressed=\"true\"><span class=\"ds-lane-n\">1</span><span class=\"ds-lane-name\">Easy</span><span class=\"ds-lane-pace\"><s>8:00</s><b>8:00–8:10</b><small>/mi</small></span></button></li><li><button class=\"ds-lane\" aria-pressed=\"false\"><span class=\"ds-lane-n\">2</span><span class=\"ds-lane-name\">Endurance</span><span class=\"ds-lane-pace\"><s>7:30</s><b>7:30–7:39</b><small>/mi</small></span></button></li><li><button class=\"ds-lane\" aria-pressed=\"false\"><span class=\"ds-lane-n\">3</span><span class=\"ds-lane-name\">Tempo</span><span class=\"ds-lane-pace\"><s>6:50</s><b>6:50–6:58</b><small>/mi</small></span></button></li></ul>",
-      "css": ".ds-lanes { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; list-style: none; margin: 0; padding: 0 0 8px; background: var(--track, #a83f2a); color: var(--track-ink, #fff); border-radius: 0 0 20px 20px; } .ds-lane { display: grid; grid-template-columns: 2.75rem minmax(0,1fr) auto; align-items: center; width: 100%; min-height: 52px; padding: 0 16px 0 0; border: 0; border-top: 2px solid rgb(255 255 255 / 0.9); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ds-lane:hover { background: rgb(0 0 0 / 0.1); } .ds-lane[aria-pressed=true] { background: var(--track-deep, #7f2e1f); } .ds-lane-n { font-family: var(--font-display, 'Barlow Condensed', sans-serif); display: flex; align-self: stretch; align-items: center; justify-content: center; border-right: 2px solid rgb(255 255 255 / 0.9); font-size: 1.5rem; font-weight: 800; } .ds-lane-name { padding-left: 12px; font-weight: 600; } .ds-lane-pace { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; } .ds-lane-pace s, .ds-lane-pace small { font-size: 0.8rem; color: var(--track-muted, #f6d9d0); } .ds-lane-pace b { font-family: var(--font-display, 'Barlow Condensed', sans-serif); font-size: 1.3rem; font-weight: 700; } .ds-lane:focus-visible { outline: 3px solid #fff; outline-offset: -3px; } .ds-lane { transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-lane:active { transform: scale(0.97); }"
+      "refersTo": "flag-best",
+      "description": "The label when the chosen hour is the best hour.",
+      "html": "<span class=\"ds-flag-best\">Best time, 8 AM</span>",
+      "css": ".ds-flag-best { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-block; padding: 6px 12px; border-radius: 0 12px 12px 0; background: var(--overprint, #b80f77); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }"
+    },
+    {
+      "name": "Suggested Times",
+      "kind": "custom",
+      "refersTo": "run-option",
+      "description": "Good times in day order; the chosen one fills navy.",
+      "html": "<div class=\"ds-options\"><button class=\"ds-option\" aria-pressed=\"true\"><span>Morning</span><b>8 AM</b><small>Best</small></button><button class=\"ds-option\" aria-pressed=\"false\"><span>Evening</span><b>6 PM</b><small>Windier</small></button></div>",
+      "css": ".ds-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ds-option { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--input, #6b7891); border-radius: 16px; background: transparent; color: var(--foreground, #16233f); text-align: left; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-option span, .ds-option small { font-size: 0.875rem; } .ds-option b { font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; } .ds-option small { margin-top: 4px; font-weight: 600; } .ds-option:hover { background: var(--muted, #dfe6ec); } .ds-option[aria-pressed=true] { border-color: var(--foreground, #16233f); background: var(--foreground, #16233f); color: var(--background, #eef2f5); } .ds-option:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-option:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-option, .ds-option:active { transition: none; transform: none; } }"
+    },
+    {
+      "name": "Pace Row",
+      "kind": "custom",
+      "refersTo": "effort-row-selected",
+      "description": "The chosen effort: magenta wash, filled mark, editable pace, adjusted pace.",
+      "html": "<div class=\"ds-pace\"><button class=\"ds-effort\" aria-pressed=\"true\"><i aria-hidden=\"true\"></i>Easy</button><input class=\"ds-pace-in\" aria-label=\"Your easy pace\" value=\"8:30\"><span><b>8:42</b> /mi</span></div>",
+      "css": ".ds-pace { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: grid; grid-template-columns: minmax(0,1fr) 76px 116px; align-items: center; gap: 8px; padding-left: 12px; border-radius: 16px; background: var(--pick, #f6dcec); color: var(--pick-ink, #7f0b53); } .ds-effort { display: flex; min-height: 56px; align-items: center; gap: 12px; border: 0; border-radius: 16px; background: transparent; color: inherit; font: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-effort i { box-sizing: border-box; width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 9999px; background: radial-gradient(currentColor 5px, transparent 5.5px); } .ds-pace-in { box-sizing: border-box; width: 76px; height: 44px; border: 1px solid var(--input, #6b7891); border-radius: 12px; background: var(--card, #fbfcfd); color: var(--foreground, #16233f); font: inherit; text-align: center; } .ds-pace > span { padding-right: 24px; text-align: right; font-size: 0.875rem; } .ds-pace b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; } .ds-effort:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-effort:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-effort, .ds-effort:active { transition: none; transform: none; } } .ds-pace-in:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; }"
     },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink pill for the one committing action in a sheet (Save paces, Log it).",
+      "description": "The one committing action in a sheet or error state.",
       "html": "<button class=\"ds-btn-primary\">Save paces</button>",
-      "css": ".ds-btn-primary { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 9999px; background: var(--foreground, #16181a); color: var(--background, #f3f1eb); font-size: 1rem; font-weight: 700; cursor: pointer; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; } .ds-btn-primary { transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-btn-primary:active { transform: scale(0.97); }"
+      "css": ".ds-btn-primary { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; min-height: 48px; padding: 0 24px; border: 0; background: var(--foreground, #16233f); color: var(--background, #eef2f5); font-size: 1rem; font-weight: 700; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:disabled { background: var(--muted, #dfe6ec); color: var(--muted-foreground, #4a5672); opacity: 1; cursor: not-allowed; } .ds-btn-primary:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-btn-primary, .ds-btn-primary:active { transition: none; transform: none; } }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Ink-outlined pill that fills with ink on hover (desktop Log run).",
+      "description": "Navy outline that fills on hover (desktop Log run).",
       "html": "<button class=\"ds-btn-secondary\">Log run</button>",
-      "css": ".ds-btn-secondary { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; min-height: 44px; padding: 0 20px; border: 1px solid var(--foreground, #16181a); border-radius: 9999px; background: transparent; color: var(--foreground, #16181a); font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-btn-secondary:hover { background: var(--foreground, #16181a); color: var(--background, #f3f1eb); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; } .ds-btn-secondary { transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-btn-secondary:active { transform: scale(0.97); }"
+      "css": ".ds-btn-secondary { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; min-height: 44px; padding: 0 20px; border: 1px solid var(--foreground, #16233f); background: transparent; color: var(--foreground, #16233f); font-size: 0.875rem; font-weight: 600; } .ds-btn-secondary:hover { background: var(--foreground, #16233f); color: var(--background, #eef2f5); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary, .ds-btn-secondary:active { transition: none; transform: none; } }"
     },
     {
       "name": "Text Button",
       "kind": "button",
       "refersTo": "button-text",
-      "description": "Rubber-coloured label in a 44px pill hit area (Details, Why this kit).",
+      "description": "Magenta label in a 44px hit area.",
       "html": "<button class=\"ds-btn-text\">Why this kit</button>",
-      "css": ".ds-btn-text { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; min-height: 44px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; color: var(--primary, #a83f2a); font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-btn-text:hover { background: var(--muted, #e9e6dd); } .ds-btn-text:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; }"
+      "css": ".ds-btn-text { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--primary, #a8126f); font-size: 0.875rem; font-weight: 600; } .ds-btn-text:hover { background: var(--muted, #dfe6ec); } .ds-btn-text:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-btn-text:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-btn-text, .ds-btn-text:active { transition: none; transform: none; } }"
     },
     {
       "name": "Day Tabs",
       "kind": "nav",
       "refersTo": "day-tab",
-      "description": "Scrolling day selector; the active day is an ink pill.",
-      "html": "<nav class=\"ds-days\" aria-label=\"Choose a day\"><button class=\"ds-day\" aria-pressed=\"true\">Today</button><button class=\"ds-day\" aria-pressed=\"false\">Tomorrow</button><button class=\"ds-day\" aria-pressed=\"false\">Fri, 11/27</button></nav>",
-      "css": ".ds-days { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; display: flex; gap: 4px; } .ds-day { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; background: transparent; color: var(--muted-foreground, #5c5850); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-day:hover { background: var(--muted, #e9e6dd); color: var(--foreground, #16181a); } .ds-day[aria-pressed=true] { background: var(--foreground, #16181a); color: var(--background, #f3f1eb); } .ds-day:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; }"
+      "description": "Scrolling day selector; the active day is a navy pill.",
+      "html": "<nav class=\"ds-days\" aria-label=\"Choose a day\"><button class=\"ds-day\" aria-pressed=\"true\">Today</button><button class=\"ds-day\" aria-pressed=\"false\">Tomorrow</button></nav>",
+      "css": ".ds-days { display: flex; gap: 4px; } .ds-day { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--muted-foreground, #4a5672); font-size: 0.875rem; font-weight: 600; } .ds-day:hover { background: var(--muted, #dfe6ec); color: var(--foreground, #16233f); } .ds-day[aria-pressed=true] { background: var(--foreground, #16233f); color: var(--background, #eef2f5); } .ds-day:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-day:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-day, .ds-day:active { transition: none; transform: none; } }"
     },
     {
-      "name": "Hour Cells",
-      "kind": "custom",
-      "refersTo": "hour-cell",
-      "description": "Band-shaded hour cells with a rank bar; best/good windows get solid/dashed outlines outside the cell.",
-      "html": "<ul class=\"ds-hours\"><li><button class=\"ds-hour ds-b0 ds-best\" aria-pressed=\"false\"><span class=\"ds-hour-t\">6a</span><span class=\"ds-hour-v\">41°</span><span class=\"ds-rank\" style=\"--w:100%\"></span></button></li><li><button class=\"ds-hour ds-b1 ds-good\" aria-pressed=\"false\"><span class=\"ds-hour-t\">7a</span><span class=\"ds-hour-v\">43°</span><span class=\"ds-rank\" style=\"--w:80%\"></span></button></li><li><button class=\"ds-hour ds-sel\" aria-pressed=\"true\"><span class=\"ds-hour-t\">8a</span><span class=\"ds-hour-v\">45°</span></button></li><li><button class=\"ds-hour ds-b3\" aria-pressed=\"false\"><span class=\"ds-hour-t\">9a</span><span class=\"ds-hour-v\">46°</span><span class=\"ds-rank\" style=\"--w:40%\"></span></button></li><li><button class=\"ds-hour ds-b4\" aria-pressed=\"false\"><span class=\"ds-hour-t\">10a</span><span class=\"ds-hour-v\">47°</span><span class=\"ds-rank\" style=\"--w:20%\"></span></button></li></ul>",
-      "css": ".ds-hours { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; display: flex; gap: 10px; list-style: none; margin: 0; padding: 8px; background: var(--background, #f3f1eb); } .ds-hour { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 60px; height: 100px; padding-bottom: 8px; border: 0; border-radius: 14px; box-shadow: 0 0 0 1px var(--hair, #dcd7cc); font: inherit; cursor: pointer; } .ds-hour-t { font-size: 0.75rem; font-weight: 600; opacity: 0.85; } .ds-hour-v { font-size: 0.95rem; font-weight: 700; } .ds-rank { position: absolute; left: 8px; right: 8px; bottom: 6px; height: 4px; } .ds-rank::after { content: ''; display: block; height: 100%; width: var(--w); border-radius: 9999px; background: currentColor; opacity: 0.75; } .ds-b0 { background: var(--run-0, #1c5a39); color: var(--run-ink-0, #fff); } .ds-b1 { background: var(--run-1, #2f7a50); color: var(--run-ink-1, #fff); } .ds-b3 { background: var(--run-3, #c3dfcb); color: var(--run-ink-3, #16181a); } .ds-b4 { background: var(--run-4, #e6e4dc); color: var(--run-ink-4, #16181a); } .ds-sel { background: var(--foreground, #16181a); color: var(--background, #f3f1eb); } .ds-best { outline: 3px solid var(--window, #1c5a39); outline-offset: 2px; } .ds-good { outline: 2px dashed var(--window, #1c5a39); outline-offset: 2px; } .ds-hour:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; } .ds-hour { transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-hour:active { transform: scale(0.97); }"
-    },
-    {
-      "name": "Hazard Marks",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Severity by shape plus words: diamond for caution/warning, octagon for danger.",
-      "html": "<ul class=\"ds-hazards\"><li><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M12 1.5 22.5 12 12 22.5 1.5 12Z\" fill=\"var(--caution, #f0b429)\" stroke=\"#16181a\" stroke-width=\"1.2\"/><path d=\"M12 7v6M12 16.5v.5\" stroke=\"#16181a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><p><b>Ice possible.</b> <span>Bridges and shaded paths may be slick.</span></p></li><li><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9Z\" fill=\"var(--danger, #b3261e)\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M12 7v6M12 16.5v.5\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><p><b>Thunderstorm.</b> <span>Lightning within the hour. Run inside.</span></p></li></ul>",
-      "css": ".ds-hazards { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; list-style: none; margin: 0; padding: 0; color: var(--foreground, #16181a); font-size: 0.95rem; } .ds-hazards li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; } .ds-hazards p { margin: 0; } .ds-hazards span { color: var(--muted-foreground, #5c5850); } .ds-hazards svg { flex: none; }"
-    },
-    {
-      "name": "Text Field",
+      "name": "Switch",
       "kind": "input",
-      "refersTo": "input",
-      "description": "48px raised-chalk field with 12px corners; outline-colour focus.",
-      "html": "<label class=\"ds-field-label\" for=\"ds-pace\">Easy <span>min:sec /mi</span></label><input id=\"ds-pace\" class=\"ds-input\" type=\"text\" inputmode=\"numeric\" placeholder=\"8:00\" />",
-      "css": ".ds-field-label { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; display: block; margin-bottom: 6px; font-weight: 600; } .ds-field-label span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--muted-foreground, #5c5850); } .ds-input { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; height: 48px; width: 100%; padding: 0 12px; border: 1px solid var(--input, #cfc9bc); border-radius: 12px; background: var(--card, #fbfaf6); color: var(--foreground, #16181a); font-size: 1rem; caret-color: var(--primary, #a83f2a); } .ds-input:focus { border-color: var(--outline, #1c5a39); outline: none; } .ds-input:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 1px; }"
+      "refersTo": "switch-on",
+      "description": "On or off setting that applies at once.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"I run hot\"><span><i></i></span></button>",
+      "css": ".ds-switch { display: flex; min-height: 44px; align-items: center; padding: 0; border: 0; border-radius: 9999px; background: transparent; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-switch span { display: flex; width: 56px; height: 32px; align-items: center; border-radius: 9999px; background: var(--input, #6b7891); } .ds-switch[aria-checked=true] span { background: var(--foreground, #16233f); } .ds-switch i { width: 24px; height: 24px; border-radius: 9999px; background: var(--card, #fbfcfd); transform: translateX(4px); } .ds-switch[aria-checked=true] i { transform: translateX(28px); } .ds-switch:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-switch:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-switch, .ds-switch:active { transition: none; transform: none; } }"
     },
     {
       "name": "Choice Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Hairline pills in the run log; the selected chip fills with ink.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Too cold</button><button class=\"ds-chip\" aria-pressed=\"true\">Just right</button><button class=\"ds-chip\" aria-pressed=\"false\">Too warm</button></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font-family: var(--font-body, Barlow, sans-serif); font-variant-numeric: tabular-nums; min-height: 44px; padding: 0 16px; border: 1px solid var(--hair, #dcd7cc); border-radius: 9999px; background: transparent; color: var(--foreground, #16181a); font-size: 0.95rem; font-weight: 600; cursor: pointer; } .ds-chip:hover { background: var(--muted, #e9e6dd); } .ds-chip[aria-pressed=true] { border-color: var(--foreground, #16181a); background: var(--foreground, #16181a); color: var(--background, #f3f1eb); } .ds-chip:focus-visible { outline: 3px solid var(--outline, #1c5a39); outline-offset: 2px; } .ds-chip { transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; } .ds-chip:active { transform: scale(0.97); }"
+      "description": "Hairline pills in the run log; selected chips fill navy.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Just right</button><button class=\"ds-chip\" aria-pressed=\"false\">Too warm</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font-family: var(--face-body, Geologica, sans-serif); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; cursor: pointer; transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background-color 120ms ease-out; min-height: 44px; padding: 0 16px; border: 1px solid var(--hair, #c9d2dc); background: transparent; color: var(--foreground, #16233f); font-size: 0.95rem; font-weight: 600; } .ds-chip:hover { background: var(--muted, #dfe6ec); } .ds-chip[aria-pressed=true] { border-color: var(--foreground, #16233f); background: var(--foreground, #16233f); color: var(--background, #eef2f5); } .ds-chip:focus-visible { outline: 3px solid var(--outline, #16233f); outline-offset: 2px; } .ds-chip:active { transform: scale(0.97); } @media (prefers-reduced-motion: reduce) { .ds-chip, .ds-chip:active { transition: none; transform: none; } }"
     }
   ],
   "narrative": {
-    "northStar": "Track Lanes",
-    "overview": "**Creative North Star: \"Track Lanes\"**\n\nThe runner's day is laid out as a running track. The answer sits on the infield: a single raised green panel carrying the verdict (\"Run 6–7 AM\", or \"Treadmill day\") at condensed display scale. Directly beneath it, fused to its bottom edge, the five effort lanes run in oxide-red track rubber, divided by white lane paint, each numbered in a gutter and carrying today's condition-adjusted pace painted over the struck-through base pace. Everything else (hours, kit, conditions, windows) lives on a flat chalk ground, divided by hairlines and opened on demand in spring-loaded sheets.\n\nThe system is dense, legible and athletic rather than meteorological. It refuses the weather-app default of a giant temperature over stacked cards: weather appears only as the reasoning behind the run. Night mode is the stadium after dark, a near-black ground with the same rubber and infield deepened, never an inverted copy of day.\n\nColour is reserved for things a runner acts on. Green means the infield and the answer; red rubber means your efforts; amber and signal red appear only on hazard marks. Every coloured meaning is doubled by shape, position or words.",
+    "northStar": "Mountain Pass",
+    "overview": "**Creative North Star: \"Mountain Pass\"**\n\nThe week is terrain. The better the hour, the higher the ground, and the best time to run is the summit with the flag on it. A runner reads the verdict (\"Run 8 to 9 AM\"), sees the peak it stands on, drags across the ridge to try another hour, and watches the sun, sky, paces and kit follow.\n\nThe look is Swiss shaded relief: teal valleys, meadow green, ochre slopes, pale summits and blue-violet shadow under the real sky of the chosen hour. Only the scene is rich. Below it the page is flat: a cool mist ground, navy ink, hairline rules and one typeface. Dark theme is the valley after sunset, with its own ground, ink and lifted magenta.\n\nIt is a running tool, not a weather app. There is no giant temperature and no stack of cards; weather appears as the reason behind the run. The terrain is data, not decoration: every crest passes exactly through the hourly scores.",
     "keyCharacteristics": [
-      "One raised object per screen: the infield verdict panel.",
-      "Lanes as full-bleed pressable rows (52px), lane paint as dividers, numerals in a gutter.",
-      "Chalk ground with hairline dividers; no cards inside cards.",
-      "Barlow Condensed uppercase for headings, numerals and paces; Barlow for everything else; tabular figures everywhere.",
-      "Hazards marked by shape (diamond, octagon) plus words.",
-      "Hour quality as five ranked green bands, each with a rank bar and screen-reader words.",
-      "Sheets for depth: bottom sheets on phones, right-side drawers on desktop."
+      "Height means one thing: how good the hour is to run.",
+      "One full-bleed lit scene; everything under it is flat and ruled.",
+      "Magenta marks the best time. The chosen hour is navy or white.",
+      "One horizontal scale shared by terrain, flag, hour labels and slider.",
+      "Geologica throughout, in sentence case, with tabular figures.",
+      "Fixed slots for changing text, so the ground never moves under a dragging finger.",
+      "Content pages open on a still, script-free version of the same ridge."
     ],
     "rules": [
       {
-        "name": "The Infield Rule",
-        "body": "Green surfaces carry the answer. Only the verdict, the best window and confirmations are green; decoration never is.",
+        "name": "The Best Is Magenta Rule",
+        "body": "In the scene, axis and hour list, a magenta fill means the best time. The hour the runner has chosen is a navy pill with white text, or a white pill with navy text at night. If the chosen hour is the best hour, magenta wins.",
         "section": "colors"
       },
       {
-        "name": "The Paired Ink Rule",
-        "body": "Every fill ships with its ink. Text pairs are ≥4.5:1 everywhere and band text is ≥5:1; a new fill without a checked ink is not done.",
+        "name": "The Scene Has Its Own Light Rule",
+        "body": "The sky follows the chosen hour, not the theme. Text and markers on it switch between navy and white with day and night.",
         "section": "colors"
       },
       {
-        "name": "The Never-Colour-Alone Rule",
-        "body": "Hazards are a shape plus words; bands are a rank bar plus screen-reader words; best and good windows are a solid and a dashed outline. Strip the colour and every meaning survives.",
+        "name": "The Never Colour Alone Rule",
+        "body": "Best and good times are named in words, hazards have a shape and a title, and height is repeated as text for screen readers.",
         "section": "colors"
       },
       {
-        "name": "The Family-Name Rule",
-        "body": "Apply the faces with `font-(family-name:--font-display)` / `font-(family-name:--font-body)`. In Tailwind v4, `font-(--font-display)` compiles to a font-weight declaration, not a family, and silently does nothing useful.",
+        "name": "The One Face Rule",
+        "body": "Geologica is the only loaded typeface. Apply it with `font-(family-name:--face-display)` or `font-(family-name:--face-body)`; without `family-name:`, Tailwind v4 does not set a family.",
         "section": "typography"
       },
       {
-        "name": "The Condensed-Is-Signage Rule",
-        "body": "Barlow Condensed is for headings, numerals and paces. In-sheet step titles and kit zone labels stay in Barlow.",
+        "name": "The Sentence Case Rule",
+        "body": "Headings, tabs, buttons and labels are sentence case. There are no uppercase kicker labels above headings.",
         "section": "typography"
       },
       {
-        "name": "The One Raised Rule",
-        "body": "Only the verdict panel is raised on the page. If something else needs emphasis, give it position or type, not a shadow.",
-        "section": "elevation"
+        "name": "The Still Ground Rule",
+        "body": "Nothing above the scene may change height while dragging. The verdict has a fixed height, the advice truncates, conditions always hold two lines, and warnings sit in one 44px row with \"+2\" for the rest. Below the scene, the reason holds three lines and the pace note holds one.",
+        "section": "layout"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Hairlines divide; containers don't nest. There are no cards inside cards: inside a panel or sheet, sections are separated by a 1px hairline top border.",
+        "name": "The One Scale Rule",
+        "body": "Terrain, flag, hour labels and slider use the same hour-to-position mapping. A new layer must use it too.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Below Rule",
+        "body": "Under the scene, use a hairline, a tone or space. Don't add shadows or nested cards.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep the verdict panel as the only raised surface on the page, and fuse the lanes directly beneath it.",
-      "**Do** pair every fill with a checked ink: ≥4.5:1 for all text, ≥5:1 on run bands.",
-      "**Do** double every colour meaning: shape + words for hazards, rank bar + screen-reader words for bands, solid vs dashed outlines (offset onto the page ground) for windows.",
-      "**Do** make every target at least 44px, and give every control a visible 3px `:focus-visible` outline (white on coloured panels).",
-      "**Do** apply fonts with `font-(family-name:--font-display)`; never `font-(--font-display)`, which sets weight in Tailwind v4.",
-      "**Do** use tabular figures for every number, and Barlow Condensed uppercase for headings, numerals and paces.",
-      "**Do** animate only transform and opacity: halo springs for sheets, `lane-settle` and `verdict-enter` for the briefing, a 0.97 press scale for buttons. All of it switches off under `prefers-reduced-motion`.",
-      "**Do** divide with hairlines and open depth in a sheet (bottom sheet on phones, right drawer on desktop)."
+      "**Do** keep higher ground meaning a better hour, with the best hour ahead as the summit.",
+      "**Do** keep hours that are over flat, and later days low and in haze.",
+      "**Do** mark the chosen hour with a navy or white pill, and the best hour in magenta.",
+      "**Do** give any changing line above the scene a fixed slot, and test it by dragging across the whole day.",
+      "**Do** make controls at least 44px, with a visible 3px `:focus-visible` outline.",
+      "**Do** meet WCAG 2.2 AA: 4.5:1 for text and 3:1 for control edges, in both themes and against both day and night skies.",
+      "**Do** say in words anything shown by colour or height.",
+      "**Do** give every movement a reduced-motion path.",
+      "**Do** write copy with commas, full stops and \"to\" for ranges, as in \"Run 8 to 9 AM\"."
     ],
     "donts": [
-      "**Don't** lead with weather: no giant temperature, no stack of weather cards. The run is the headline.",
-      "**Don't** nest cards inside cards or add shadows to aside sections, lists or hour cells.",
-      "**Don't** carry meaning by colour alone, including hazard levels, hour quality and run windows.",
-      "**Don't** put green on decoration; green is the infield and the answer.",
-      "**Don't** use caution amber or danger red anywhere except hazard marks and errors.",
-      "**Don't** turn on halo's glass blur or coat gradients in this world."
+      "**Don't** invert the terrain or use height for temperature, effort or anything else.",
+      "**Don't** fill the chosen hour, tabs, chips or primary buttons with magenta.",
+      "**Don't** let the verdict or other text overlap the peaks.",
+      "**Don't** use middots or em dashes in copy.",
+      "**Don't** use decorative glass, gradient text or uppercase kicker labels.",
+      "**Don't** lead with a giant temperature or stack weather cards.",
+      "**Don't** use amber or red outside hazard marks and errors.",
+      "**Don't** add a second typeface."
     ]
   }
 }

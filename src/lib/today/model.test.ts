@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   bandBarPercent, bandsAhead, bandsFor, bandWord, daylightNote, defaultHourIndex, hourLabel,
-  isNightHour, paceAdjLabel, paceTitle, shortHour, timeRange, verdictContext, verdictHeadline, windowHours,
+  hourWhen, isNightHour, paceAdjLabel, paceTitle, shortHour, timeRange, windowHours,
 } from "./model";
 import type { BestWindowResult } from "../formulas/best-window";
 import type { HourlyWeather } from "../weather";
@@ -41,33 +41,12 @@ describe("time formatting", () => {
   });
 });
 
-describe("verdict", () => {
-  const best = bw(["2026-11-27T09:00", "2026-11-27T10:00"]);
-  it("headlines the best window when it's selected", () => {
-    expect(verdictHeadline("ANY", "2026-11-27T09:00", best, true)).toBe(`Run 9–10${NB}AM`);
-  });
-  it("headlines the chosen hour otherwise and points back to the best window", () => {
-    expect(verdictHeadline("EASY", "2026-11-27T15:00", best, false)).toBe(`Run at 3${NB}PM`);
-    expect(verdictContext(best, false)).toBe(`Your pick. The best window is 9–10${NB}AM.`);
-    expect(verdictContext(best, true)).toBeNull();
-  });
-  it("says treadmill day regardless of hour", () => {
-    expect(verdictHeadline("TREADMILL", "2026-11-27T09:00", best, true)).toBe("Treadmill day");
-  });
-  it("notes darkness and an imminent sunset", () => {
-    const sr = "2026-11-27T06:56", ss = "2026-11-27T16:30";
-    expect(daylightNote("2026-11-27T20:00", sr, ss, "4:30 PM")).toBe("Dark. Wear lights");
-    expect(daylightNote("2026-11-27T16:00", sr, ss, "4:30 PM")).toBe("Sunset 4:30 PM");
-    expect(daylightNote("2026-11-27T12:00", sr, ss, "4:30 PM")).toBeNull();
-  });
-});
-
 describe("pace labels", () => {
   it("describes the adjustment", () => {
     expect(paceAdjLabel({ min: 2, max: 4, type: "cold" }, 5)).toBe("+2–4% for cold");
     expect(paceAdjLabel({ min: 2, max: 4, type: "cold" }, 12)).toBe("+2–4% for cold and wind");
     expect(paceAdjLabel({ min: 0, max: 0, type: "heat" }, 12)).toBe("Wind adjusted");
-    expect(paceAdjLabel({ min: 0, max: 0, type: "heat" }, 3)).toBe("No adjustment today");
+    expect(paceAdjLabel({ min: 0, max: 0, type: "heat" }, 3)).toBe("No adjustment needed");
     expect(paceAdjLabel({ min: 10, max: Infinity, type: "heat", warning: "Hard running not advised" }, 3)).toBe("Hard running not advised");
   });
   it("titles by day without awkward possessives", () => {
@@ -128,5 +107,21 @@ describe("windows and default hour", () => {
   });
   it("falls back to the last hour when nothing is late enough", () => {
     expect(defaultHourIndex(hours("2026-11-27", 6), "", true, new Date("2026-11-27T22:00"))).toBe(5);
+  });
+});
+
+describe("hour notes", () => {
+  it("knows which hours have gone", () => {
+    const now = new Date("2026-11-27T12:46");
+    expect(hourWhen("2026-11-27T07:00", now)).toBe("over");
+    expect(hourWhen("2026-11-27T12:00", now)).toBe("now");
+    expect(hourWhen("2026-11-27T13:00", now)).toBe("ahead");
+  });
+  it("notes darkness and an imminent sunset", () => {
+    const sr = "2026-11-27T06:56", ss = "2026-11-27T16:30";
+    expect(daylightNote("2026-11-27T20:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Dark. Wear lights");
+    expect(daylightNote("2026-11-27T06:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunrise 6:56 AM");
+    expect(daylightNote("2026-11-27T16:00", sr, ss, "4:30 PM", "6:56 AM")).toBe("Sunset 4:30 PM");
+    expect(daylightNote("2026-11-27T12:00", sr, ss, "4:30 PM", "6:56 AM")).toBeNull();
   });
 });

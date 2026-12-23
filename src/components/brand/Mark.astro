@@ -1,0 +1,9 @@
+---
+type Props = { class?: string };
+const { class: className = "h-7 w-7" } = Astro.props;
+---
+
+<svg viewBox="0 0 32 32" class:list={["shrink-0", className]} aria-hidden="true">
+  <path d="M3 16h7v13H3zM22 11h7v18h-7z" fill="currentColor" />
+  <path d="M12.500 3h7v26h-7z" fill="var(--mark, var(--yellow))" />
+</svg>

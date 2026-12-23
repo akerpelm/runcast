@@ -1,7 +1,8 @@
 import { createContext, useContext } from "react";
 import type { EffortLevel, HourBriefing, UserPaces } from "@/lib/state";
-import type { BestWindowResult } from "@/lib/formulas/best-window";
-import type { DailyWeather, HourlyWeather } from "@/lib/weather";
+import type { ComputeBestWindowParams } from "@/lib/compute";
+import type { BestWindowResult, Cost } from "@/lib/formulas/best-window";
+import type { DailyWeather, HourlyWeather, WeatherData } from "@/lib/weather";
 import type { GeoLocation } from "@/lib/geo";
 import type { SheetId } from "@/lib/today/url";
 import type { FeedbackContext } from "@/lib/feedback";
@@ -10,6 +11,8 @@ export type Prefs = {
   paces: UserPaces;
   effort: EffortLevel;
   runsHot: boolean;
+  /** Keep weekday working hours clear when choosing the best time. */
+  workday: boolean;
   celsius: boolean;
   metric: boolean;
 };
@@ -23,6 +26,7 @@ export type TodayView = {
   approximate: boolean;
   /** Background refresh in flight while older data is on screen. */
   updating: boolean;
+  weather: WeatherData;
   days: DailyWeather[];
   day: string;
   dayLabel: string;
@@ -31,6 +35,10 @@ export type TodayView = {
   isBestHour: boolean;
   b: HourBriefing;
   bw: BestWindowResult;
+  /** What counts against each hour of the day, by hour time. */
+  costs: Map<string, Cost[]>;
+  /** What the scores were computed from; the scene scores every other day the same way. */
+  scoring: ComputeBestWindowParams;
   /** Run band per hour time (0 best .. 4 worst); missing = already passed. */
   bands: Map<string, number>;
   prefs: Prefs;
@@ -47,6 +55,7 @@ export type TodayActions = {
   closeSheet: () => void;
   savePaces: (paces: UserPaces) => void;
   setRunsHot: (value: boolean) => void;
+  setWorkday: (value: boolean) => void;
   setUnits: (units: { celsius?: boolean; metric?: boolean }) => void;
   setTheme: (choice: ThemeChoice) => void;
   theme: ThemeChoice;

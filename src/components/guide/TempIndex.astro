@@ -12,7 +12,7 @@ const { current, class: className } = Astro.props;
         href={guidePath(t)}
         aria-current={t === current ? "page" : undefined}
         class:list={[
-          "flex min-h-11 items-center justify-center rounded-[10px] border font-(family-name:--font-display) text-lg font-bold tabular-nums",
+          "flex min-h-11 items-center justify-center rounded-[10px] border font-(family-name:--face-display) text-lg font-semibold tabular-nums",
           t === current ? "border-foreground bg-foreground text-background" : "border-hair text-foreground hover:border-foreground",
         ]}
       >

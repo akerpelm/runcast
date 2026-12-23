@@ -40,7 +40,7 @@ export function suggestRunType(
   if (combined > 180) {
     return {
       type: "TREADMILL",
-      reason: `Dangerously hot and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}) - take it indoors`,
+      reason: `Dangerously hot and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}). Take it indoors`,
     };
   }
 
@@ -48,14 +48,14 @@ export function suggestRunType(
     return {
       type: "TREADMILL_OR_EASY",
       reason:
-        "High ice risk - treadmill or very cautious easy run on treated roads",
+        "High ice risk. Treadmill or very cautious easy run on treated roads",
     };
   }
 
   if (conditions.windChillF < 0) {
     return {
       type: "TREADMILL_OR_EASY",
-      reason: `Extreme cold (wind chill ${formatTemp(conditions.windChillF)}) - treadmill or short easy run with full coverage`,
+      reason: `Extreme cold (wind chill ${formatTemp(conditions.windChillF)}). Treadmill or short easy run with full coverage`,
     };
   }
 
@@ -63,14 +63,14 @@ export function suggestRunType(
   if (visMiles < 0.5) {
     return {
       type: "TREADMILL_OR_EASY",
-      reason: "Near-zero visibility — treadmill or stay on closed, well-lit paths only",
+      reason: "Near-zero visibility. Treadmill, or stay on closed, well-lit paths only",
     };
   }
 
   if (conditions.precipProb > 80 && conditions.tempF < 35) {
     return {
       type: "TREADMILL",
-      reason: `Freezing precipitation expected (${conditions.precipProb}% at ${formatTemp(conditions.tempF)}) - stay inside`,
+      reason: `Freezing precipitation expected (${conditions.precipProb}% at ${formatTemp(conditions.tempF)}). Stay inside`,
     };
   }
 
@@ -78,7 +78,7 @@ export function suggestRunType(
   if (combined > 160) {
     return {
       type: "EASY",
-      reason: `Very hot and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}) - keep it easy, stay hydrated`,
+      reason: `Very hot and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}). Keep it easy, stay hydrated`,
     };
   }
 
@@ -92,21 +92,21 @@ export function suggestRunType(
   if (conditions.windChillF < 15) {
     return {
       type: "EASY",
-      reason: `Very cold (wind chill ${formatTemp(conditions.windChillF)}) - keep effort moderate, shorten if needed`,
+      reason: `Very cold (wind chill ${formatTemp(conditions.windChillF)}). Keep effort moderate, shorten if needed`,
     };
   }
 
   if (conditions.iceRisk === "MODERATE") {
     return {
       type: "EASY",
-      reason: "Moderate ice risk - easy pace on well-traveled routes, watch footing",
+      reason: "Moderate ice risk. Easy pace on well-traveled routes, watch footing",
     };
   }
 
   if (conditions.precipProb > 60) {
     return {
       type: "EASY",
-      reason: `Rain likely (${conditions.precipProb}%) - easy run, watch for slick surfaces`,
+      reason: `Rain likely (${conditions.precipProb}%). Easy run, watch for slick surfaces`,
     };
   }
 
@@ -114,21 +114,21 @@ export function suggestRunType(
   if (combined > 140) {
     return {
       type: "MODERATE",
-      reason: `Warm and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}) - not ideal for hard efforts`,
+      reason: `Warm and humid (${formatTemp(conditions.tempF)}, dew point ${formatTemp(conditions.dewPointF)}). Not ideal for hard efforts`,
     };
   }
 
   if (conditions.windMph > 15) {
     return {
       type: "MODERATE",
-      reason: `Windy (${formatSpeed(conditions.windMph)} sustained) - manageable but expect resistance on exposed routes`,
+      reason: `Windy (${formatSpeed(conditions.windMph)} sustained). Manageable but expect resistance on exposed routes`,
     };
   }
 
   if (conditions.windChillF < 25) {
     return {
       type: "MODERATE",
-      reason: `Cold (wind chill ${formatTemp(conditions.windChillF)}) - manageable but keep hard efforts short`,
+      reason: `Cold (wind chill ${formatTemp(conditions.windChillF)}). Manageable but keep hard efforts short`,
     };
   }
 
@@ -143,13 +143,13 @@ export function suggestRunType(
     return {
       type: "ANY",
       reason:
-        "Great conditions - tempo, intervals, long run, whatever's on the schedule",
+        "Great conditions. Tempo, intervals, long run, whatever's on the schedule",
     };
   }
 
   // Default fallback
   return {
     type: "MODERATE_TO_HARD",
-    reason: "Decent conditions - listen to your body on harder efforts",
+    reason: "Decent conditions. Listen to your body on harder efforts",
   };
 }

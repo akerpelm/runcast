@@ -1,58 +1,32 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 
+/** A crossing, longer for better hours, with the best one in yellow. */
+const STRIPES = [40, 60, 110, 190, 230, 210, 150, 90, 60, 50, 60, 100, 160, 200, 170, 110, 60];
+
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getCollection("blog");
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { title: post.data.title, description: post.data.description },
+    props: { title: post.data.title },
   }));
 };
 
 export const GET: APIRoute = ({ props }) => {
-  const { title, description } = props as { title: string; description: string };
+  const { title } = props as { title: string };
 
   // Escape XML entities
   const esc = (s: string) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  // Wrap title text at ~35 chars per line
-  const titleLines = wrapText(title, 35);
-  // Truncate description to ~100 chars
-  const desc = description.length > 100 ? description.slice(0, 97) + "..." : description;
+  const titleLines = wrapText(title, 30);
+  const font = `font-family="Overpass, 'Helvetica Neue', Arial, sans-serif" fill="#f4f2ea"`;
 
   const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f3f1eb"/>
-      <stop offset="100%" stop-color="#f3f1eb"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#bg)"/>
-
-  <!-- Accent stripe -->
-  <rect x="0" y="0" width="8" height="630" fill="#a83f2a"/>
-
-  <!-- Logo -->
-  <text x="80" y="85" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="28" fill="#16181a">
-    Should I <tspan fill="#a83f2a">Run</tspan>
-  </text>
-  <text x="80" y="112" font-family="sans-serif" font-size="14" fill="#5c5850">Blog</text>
-
-  <!-- Title -->
-  ${titleLines.map((line, i) => `<text x="80" y="${220 + i * 56}" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="48" fill="#16181a">${esc(line)}</text>`).join("\n  ")}
-
-  <!-- Description -->
-  <text x="80" y="${220 + titleLines.length * 56 + 40}" font-family="sans-serif" font-size="20" fill="#5c5850">${esc(desc)}</text>
-
-  <!-- Footer -->
-  <text x="80" y="580" font-family="sans-serif" font-size="16" fill="#A8A29E">shouldirun.today</text>
-
-  <!-- Decorative circle -->
-  <circle cx="1080" cy="315" r="120" fill="none" stroke="#a83f2a" stroke-width="2" opacity="0.15"/>
-  <circle cx="1080" cy="315" r="80" fill="none" stroke="#a83f2a" stroke-width="1.5" opacity="0.1"/>
+  <rect width="1200" height="630" fill="#1d1e22"/>
+  ${STRIPES.map((h, i) => `<rect x="${72 + i * 63}" y="${590 - h}" width="42" height="${h}" fill="${i === 4 ? "#ffc417" : "#f4f2ea"}"/>`).join("")}
+  <text x="72" y="92" ${font} font-weight="800" font-size="30">Should I Run</text>
+  ${titleLines.map((line, i) => `<text x="72" y="${184 + i * 70}" ${font} font-weight="900" font-size="64" letter-spacing="-2">${esc(line)}</text>`).join("\n  ")}
 </svg>`;
 
   return new Response(svg, {

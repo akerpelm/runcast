@@ -1,5 +1,5 @@
-// Should I Run Service Worker — Offline-first caching
-const CACHE_VERSION = "sir-v3";
+// Should I Run Service Worker: offline-first caching
+const CACHE_VERSION = "sir-v5";
 const APP_SHELL = [
   "/",
   "/about/",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "/icon-512.png",
   "/manifest.json",
   "/offline.html",
+  "/road/first_cloud.webp",
 ];
 
 // Install: cache app shell

@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/layout/Header.astro";
+import RoadHead from "@/components/layout/RoadHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 import {
   Accordion,
@@ -23,12 +23,12 @@ const faqItems = [
   {
     question: "How does Should I Run detect ice risk for runners?",
     answer:
-      "Our 6-scenario algorithm checks active freezing precipitation, black ice from freeze-after-rain cycles, frost formation on clear calm nights, freezing fog, bridge/overpass warnings, and morning radiative cooling. Risk levels never downgrade \u2014 the final risk is the worst of all triggered scenarios.",
+      "Our 6-scenario algorithm checks active freezing precipitation, black ice from freeze-after-rain cycles, frost formation on clear calm nights, freezing fog, bridge/overpass warnings, and morning radiative cooling. Risk levels never downgrade: the final risk is the worst of all triggered scenarios.",
   },
   {
     question: "How does Should I Run find the best time to run?",
     answer:
-      "Every future hour gets a composite penalty score based on temperature (ideal 45\u201355\u00b0F), humidity, wind, gusts, precipitation probability, UV index, darkness, unsocial hours, and ice risk. We scan all windows of your target duration and pick the top 3 non-overlapping options.",
+      "Every hour still ahead is scored for heat and humidity, cold, wind and gusts, how likely and how heavy rain or snow is, thunderstorms, UV, air quality, visibility, darkness, ice risk and unsocial hours. On weekdays, working hours count against an hour too, unless you switch that off. We show the best hour, plus the best option in each other part of the day, such as before work, lunch and after work.",
   },
   {
     question: "What safety alerts does Should I Run provide?",
@@ -43,12 +43,12 @@ const faqItems = [
   {
     question: "What should I wear running in cold weather?",
     answer:
-      "We use eight temperature tiers from singlet (>75\u00b0F) to triple-layer (<15\u00b0F). For cold weather, the key insight is the runner metabolic heat offset: you should dress for roughly 15\u201320\u00b0F warmer than the feels-like temperature. At 35\u00b0F, dress for ~50\u00b0F \u2014 running tights and a long-sleeve base layer with a half-zip. Wind above 15 mph adds a wind-resistant outer layer. Effort level matters too: a tempo run at 35\u00b0F needs lighter clothing than an easy jog.",
+      "We use eight temperature tiers from singlet (>75\u00b0F) to triple-layer (<15\u00b0F). For cold weather, the key insight is the runner metabolic heat offset: you should dress for roughly 15\u201320\u00b0F warmer than the feels-like temperature. At 35\u00b0F, dress for ~50\u00b0F: running tights and a long-sleeve base layer with a half-zip. Wind above 15 mph adds a wind-resistant outer layer. Effort level matters too: a tempo run at 35\u00b0F needs lighter clothing than an easy jog.",
   },
   {
     question: "How does wind affect running pace?",
     answer:
-      "Headwinds slow you by approximately 1.2 seconds per mile for every mph of wind speed. A 15 mph headwind costs roughly 18 seconds per mile. Tailwinds help, but only about half as much \u2014 aerodynamic drag isn't symmetric. Should I Run calculates the headwind penalty and displays it alongside your adjusted pace. Wind gusts above 30 mph trigger an 'Easy day' recommendation regardless of other conditions.",
+      "Headwinds slow you by approximately 1.2 seconds per mile for every mph of wind speed. A 15 mph headwind costs roughly 18 seconds per mile. Tailwinds help, but only about half as much, because aerodynamic drag isn't symmetric. Should I Run calculates the headwind penalty and displays it alongside your adjusted pace. Wind gusts above 30 mph trigger an 'Easy day' recommendation regardless of other conditions.",
   },
   {
     question: "Is it safe to run in high humidity?",
@@ -64,65 +64,59 @@ const faqItems = [
 ---
 
 <Layout
-  title="About Should I Run — How Running Weather Recommendations Work"
+  title="About Should I Run: How Running Weather Recommendations Work"
   description="Learn how Should I Run calculates pace adjustments, clothing recommendations, ice risk, and best run timing using exercise science and real-time weather data. Free forever."
 >
-  <Header />
+  <RoadHead>
+    <h1 class="page-title">About Should I Run</h1>
+    <p class="mt-4 max-w-[52ch] text-lg leading-snug font-semibold sm:text-xl">Weather apps give you a number. We give you a plan.</p>
+  </RoadHead>
 
-  <main class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  <main class="mx-auto max-w-4xl px-4 pt-10 pb-12 sm:px-6">
     <article>
       <section>
-        <h1 class="text-3xl tracking-tight text-foreground sm:text-4xl">
-          About <span class="text-primary">Should I Run</span>
-        </h1>
+        <p class="max-w-[65ch] text-lg leading-relaxed">
+          Should I Run is a free daily running briefing for runners who want more
+          than a wardrobe assistant. We take the same weather data everyone
+          else has and layer actionable running intelligence on top: pace
+          adjustments, surface warnings, optimal timing, and run type
+          suggestions.
+        </p>
 
-        <div class="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p>
-            <strong class="text-foreground">Weather apps give you a number. We give you a plan.</strong>
-          </p>
-          <p>
-            Should I Run is a free daily running briefing for runners who want more
-            than a wardrobe assistant. We take the same weather data everyone
-            else has and layer actionable running intelligence on top: pace
-            adjustments, surface warnings, optimal timing, and run type
-            suggestions.
-          </p>
-        </div>
-
-        <h2 class="mt-10 text-xl text-foreground">What We Do</h2>
+        <h2 class="mt-10 text-2xl text-foreground">What We Do</h2>
         <dl class="mt-4 grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
           <div class="border-b border-border py-4">
-            <dt class="text-sm font-semibold text-foreground">Pace Adjustment</dt>
-            <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">
+            <dt class="font-semibold text-foreground">Pace Adjustment</dt>
+            <dd class="mt-1 leading-relaxed text-muted-foreground">
               Based on the Hadley temp+dew point method for heat, and wind chill
               for cold. Backed by exercise science.
             </dd>
           </div>
           <div class="border-b border-border py-4">
-            <dt class="text-sm font-semibold text-foreground">Surface Warnings</dt>
-            <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">
+            <dt class="font-semibold text-foreground">Surface Warnings</dt>
+            <dd class="mt-1 leading-relaxed text-muted-foreground">
               We check precipitation history, freezing conditions, and fog to
               warn about ice risk on sidewalks and bridges.
             </dd>
           </div>
           <div class="border-b border-border py-4">
-            <dt class="text-sm font-semibold text-foreground">Best Window</dt>
-            <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">
+            <dt class="font-semibold text-foreground">Best Window</dt>
+            <dd class="mt-1 leading-relaxed text-muted-foreground">
               We scan every hour and score it for running suitability:
-              temperature, wind, UV, precipitation, and daylight.
+              weather, air quality, daylight, and whether you're likely to be at work.
             </dd>
           </div>
           <div class="border-b border-border py-4">
-            <dt class="text-sm font-semibold text-foreground">Run Type Suggestion</dt>
-            <dd class="mt-1 text-sm leading-relaxed text-muted-foreground">
+            <dt class="font-semibold text-foreground">Run Type Suggestion</dt>
+            <dd class="mt-1 leading-relaxed text-muted-foreground">
               Conditions dictate the workout. We'll tell you when it's a
               treadmill day, an easy day, or go-time.
             </dd>
           </div>
         </dl>
 
-        <h2 class="mt-10 text-xl text-foreground">Weather Data</h2>
-        <div class="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <h2 class="mt-10 text-2xl text-foreground">Weather Data</h2>
+        <div class="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
           <p>
             Weather data comes from <a
               href="https://open-meteo.com"
@@ -134,8 +128,8 @@ const faqItems = [
           </p>
         </div>
 
-        <h2 class="mt-10 text-xl text-foreground">Run Logging</h2>
-        <div class="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <h2 class="mt-10 text-2xl text-foreground">Run Logging</h2>
+        <div class="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
           <p>
             After each run you can log how the clothing felt, your effort level,
             and which shoes you wore. Entries are stored locally and synced
@@ -146,8 +140,8 @@ const faqItems = [
           </p>
         </div>
 
-        <h2 class="mt-10 text-xl text-foreground">Free to Use</h2>
-        <div class="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <h2 class="mt-10 text-2xl text-foreground">Free to Use</h2>
+        <div class="mt-3 max-w-[65ch] leading-relaxed text-muted-foreground">
           <p>
             No subscription required. No paywall. No display ads. Your feedback
             keeps Should I Run free.
@@ -156,26 +150,26 @@ const faqItems = [
       </section>
 
       <section class="mt-14 border-t border-border pt-10">
-        <h2 class="text-xl text-foreground">
+        <h2 class="text-2xl text-foreground">
           The Science <span class="text-sm font-normal text-muted-foreground">(for nerds)</span>
         </h2>
-        <p class="mt-2 mb-6 text-sm text-muted-foreground">
+        <p class="mt-2 mb-6 text-muted-foreground">
           Every recommendation is backed by a specific algorithm.
         </p>
 
         <Accordion type="multiple">
           <AccordionItem value="pace">
             <AccordionTrigger>
-              <span class="text-sm font-semibold">Heat & Cold Pace Adjustment</span>
+              <span class="font-semibold">Heat & Cold Pace Adjustment</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div class="space-y-3 text-sm text-muted-foreground">
+              <div class="space-y-3 text-muted-foreground">
                 <p>
                   <strong class="text-foreground">Heat:</strong> We use the Hadley
                   method:
                   <code class="rounded bg-muted px-1.5 py-0.5 text-xs font-mono">hadleyIndex = tempF + dewPointF</code>.
                 </p>
-                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-xs font-mono leading-relaxed">
+                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-sm font-mono leading-relaxed">
                   hadleyIndex &le; 100 &rarr; no adjustment<br />
                   101&ndash;110 &rarr; 0&ndash;0.5% slower<br />
                   111&ndash;120 &rarr; 0.5&ndash;1%<br />
@@ -197,12 +191,12 @@ const faqItems = [
 
           <AccordionItem value="clothing">
             <AccordionTrigger>
-              <span class="text-sm font-semibold">Clothing & Feels-Like Temperature</span>
+              <span class="font-semibold">Clothing & Feels-Like Temperature</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div class="space-y-3 text-sm text-muted-foreground">
+              <div class="space-y-3 text-muted-foreground">
                 <p>Runners generate significant metabolic heat. Three offsets:</p>
-                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-xs font-mono leading-relaxed">
+                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-sm font-mono leading-relaxed">
                   runnerFeelsLike = apparentTemp + 15&deg;F (base)<br />
                   &plus; effortOffset (Easy: +15&deg;F &hellip; Interval: +25&deg;F)<br />
                   &plus; runsHotOffset (+5&deg;F if toggled)<br />
@@ -215,18 +209,18 @@ const faqItems = [
 
           <AccordionItem value="ice">
             <AccordionTrigger>
-              <span class="text-sm font-semibold">Ice Risk Detection</span>
+              <span class="font-semibold">Ice Risk Detection</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div class="space-y-3 text-sm text-muted-foreground">
+              <div class="space-y-3 text-muted-foreground">
                 <p>6-scenario algorithm checking current conditions against 24-hour history:</p>
-                <ol class="list-decimal list-inside space-y-1.5 text-xs">
-                  <li><strong class="text-foreground">Active freezing precipitation</strong> &mdash; temp &le; 34&deg;F with active precip.</li>
-                  <li><strong class="text-foreground">Black ice</strong> &mdash; freeze after rain cycle.</li>
-                  <li><strong class="text-foreground">Frost formation</strong> &mdash; clear, calm, near-dew-point conditions.</li>
-                  <li><strong class="text-foreground">Freezing fog</strong> &mdash; rapid ice on all surfaces.</li>
-                  <li><strong class="text-foreground">Bridge/overpass warning</strong> &mdash; freezes before roads.</li>
-                  <li><strong class="text-foreground">Morning radiative cooling</strong> &mdash; ground colder than air.</li>
+                <ol class="list-decimal list-inside space-y-1.5">
+                  <li><strong class="text-foreground">Active freezing precipitation:</strong> temp &le; 34&deg;F with active precip.</li>
+                  <li><strong class="text-foreground">Black ice:</strong> freeze after rain cycle.</li>
+                  <li><strong class="text-foreground">Frost formation:</strong> clear, calm, near-dew-point conditions.</li>
+                  <li><strong class="text-foreground">Freezing fog:</strong> rapid ice on all surfaces.</li>
+                  <li><strong class="text-foreground">Bridge/overpass warning:</strong> freezes before roads.</li>
+                  <li><strong class="text-foreground">Morning radiative cooling:</strong> ground colder than air.</li>
                 </ol>
                 <p>Risk levels only escalate. Final risk = worst triggered scenario.</p>
               </div>
@@ -235,26 +229,36 @@ const faqItems = [
 
           <AccordionItem value="window">
             <AccordionTrigger>
-              <span class="text-sm font-semibold">Best Run Window Scoring</span>
+              <span class="font-semibold">Best Run Window Scoring</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div class="space-y-3 text-sm text-muted-foreground">
-                <p>Composite penalty score per hour (lower = better):</p>
-                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-xs font-mono leading-relaxed">
-                  Temperature: ideal 45&ndash;55&deg;F, penalty per &deg;F deviation<br />
-                  Humidity, wind, gusts, precipitation, UV, darkness, unsocial hours, ice risk
+              <div class="space-y-3 text-muted-foreground">
+                <p>Points against each hour (lower is better):</p>
+                <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-sm font-mono leading-relaxed">
+                  Heat: 1 per &deg;F over 60, plus 0.5 per point of temp + dew point over 100<br />
+                  Cold: 1 per &deg;F of feels-like under 45<br />
+                  Wind: 1 per mph over 8, plus 0.5 per mph of gust over 20<br />
+                  Rain or snow: likelihood &times; (8 to 48, by amount)<br />
+                  Thunderstorm: 100<br />
+                  UV: 2.5 per point over 3<br />
+                  Air quality: 0.3 per AQI point over 50, plus 40 over 150<br />
+                  Visibility: 5 under 3 miles, 10 under 1, 30 under half a mile<br />
+                  Darkness: up to 15, by share of the hour<br />
+                  Ice risk: 5, 20 or 40<br />
+                  Unsocial hours: from 6 at 9 PM up to 70 at 2 AM, easing to 14 at 5 AM<br />
+                  Weekday work, 8 AM to 5 PM: 24 at lunch, up to 42 mid-morning
                 </div>
-                <p>Top 3 non-overlapping windows selected.</p>
+                <p>The lowest score is the best time. The other suggestions are the lowest score in each other part of the day.</p>
               </div>
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="safety">
             <AccordionTrigger>
-              <span class="text-sm font-semibold">Safety Alert Thresholds</span>
+              <span class="font-semibold">Safety Alert Thresholds</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div class="space-y-3 text-sm text-muted-foreground">
+              <div class="space-y-3 text-muted-foreground">
                 <p>NWS, WHO, and EPA thresholds:</p>
                 <div class="space-y-2 text-xs">
                   <div class="rounded-[var(--radius-inner)] bg-error/5 p-2.5">

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { EFFORTS, EFFORT_LABELS, EMPTY_PACES, MILE_KM, parsePace, type EffortLevel } from "@/lib/state";
 import { paceForDisplay, paceUnit } from "@/lib/display";
 import { formatPace } from "@/lib/formulas/pace";
+import { Switch } from "./switch";
 import { useToday } from "./today-context";
 import { fieldClass, primaryButtonClass } from "./field";
 
@@ -36,12 +37,11 @@ export function PacesSheet() {
   return (
     <form onSubmit={save} noValidate>
       <p className="text-[0.95rem] text-muted-foreground">
-        Enter the paces you train at, and each lane shows how today's weather changes them. Type <span className="font-semibold text-foreground">830</span> for 8:30. Leave any you don't use blank.
+        Enter the paces you train at, and each row shows how today's weather changes them. Type <span className="font-semibold text-foreground">830</span> for 8:30. Leave any you don't use blank.
       </p>
       <div className="mt-3">
-        {EFFORTS.map((e, i) => (
-          <div key={e} className="grid grid-cols-[2.5rem_1fr_7.5rem] items-center gap-3 border-t border-hair py-2">
-            <span className="flex h-11 items-center justify-center rounded-[10px] bg-track font-(family-name:--font-display) text-xl font-extrabold text-track-ink" aria-hidden="true">{i + 1}</span>
+        {EFFORTS.map((e) => (
+          <div key={e} className="grid grid-cols-[1fr_7.5rem] items-center gap-3 border-t border-hair py-2">
             <label htmlFor={`pace-${e}`} className="text-base font-semibold">
               {EFFORT_LABELS[e]}
               <span className="block text-sm font-normal text-muted-foreground">min:sec {pu}</span>
@@ -74,16 +74,7 @@ export function PacesSheet() {
         <span id="runs-hot-label" className="text-base font-semibold">
           I run hot<span className="block text-sm font-normal text-muted-foreground">Dress about 5° lighter</span>
         </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={prefs.runsHot}
-          aria-labelledby="runs-hot-label"
-          onClick={() => actions.setRunsHot(!prefs.runsHot)}
-          className={`press relative inline-flex h-8 w-14 shrink-0 items-center rounded-full ${prefs.runsHot ? "bg-infield" : "bg-input"}`}
-        >
-          <span className={`inline-block h-6 w-6 rounded-full bg-white shadow transition-transform ${prefs.runsHot ? "translate-x-7" : "translate-x-1"}`} />
-        </button>
+        <Switch checked={prefs.runsHot} onChange={actions.setRunsHot} labelledBy="runs-hot-label" />
       </div>
       <div className="sticky bottom-0 -mx-1 bg-[var(--raised)] px-1 pt-2 pb-1">
         <button type="submit" className={`${primaryButtonClass} w-full`}>

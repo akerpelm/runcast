@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './road.css' layer(components);
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
@@ -25,9 +26,9 @@
     }
   }
 
-  --radius-container: 16px;
-  --radius-base: 12px;
-  --radius-inner: 8px;
+  --radius-container: 2px;
+  --radius-base: 2px;
+  --radius-inner: 2px;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -59,152 +60,109 @@
   --color-input: var(--input);
   --color-outline: var(--outline);
 
-  --color-track: var(--track);
-  --color-track-deep: var(--track-deep);
-  --color-track-ink: var(--track-ink);
-  --color-track-muted: var(--track-muted);
-  --color-infield: var(--infield);
-  --color-infield-muted: var(--infield-muted);
-  --color-indoor: var(--indoor);
+  --color-pick: var(--pick);
+  --color-pick-ink: var(--pick-ink);
   --color-caution: var(--caution);
   --color-caution-ink: var(--caution-ink);
   --color-danger: var(--danger);
   --color-hair: var(--hair);
   --color-raised: var(--raised);
   --color-window: var(--window);
+  --color-tar: var(--tar);
+  --color-paint: var(--paint);
+  --color-yellow: var(--yellow);
 
-  --radius-xs: calc(var(--radius) - 0.375rem);
-  --radius-sm: calc(var(--radius) - 0.25rem);
-  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 0.25rem);
-  --radius-2xl: calc(var(--radius) + 0.5rem);
-  --radius-3xl: calc(var(--radius) + 1rem);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
 }
 
 
 /*
- * ==========================================================================
- * TRACK WORLD: light (chalk ground, rubber lanes, infield verdict)
- * Contrast (checked): ink on chalk 15.8, muted on chalk 6.3,
- * white on track 6.2, white on infield 8.2, ink on caution 9.6.
- * ==========================================================================
+ * LONG SHADOWS. Tarmac, white road paint, one road-marking yellow for the best time and what is chosen.
+ * The Today screen is always the dark set; the guides follow the theme.
  */
 :root {
-  --background: #f3f1eb;
-  --foreground: #16181a;
-
-  --card: #fbfaf6;
-  --card-foreground: #16181a;
-  --popover: #fbfaf6;
-  --popover-foreground: #16181a;
-  --raised: #fbfaf6;
-
-  --primary: #a83f2a;
+  --background: #f4f2ea;
+  --foreground: #1d1e22;
+  --card: #fffdf7;
+  --card-foreground: #1d1e22;
+  --popover: #fffdf7;
+  --popover-foreground: #1d1e22;
+  --raised: #fffdf7;
+  --primary: #6b4a00;
   --primary-foreground: #ffffff;
-  --primary-accent: #7f2e1f;
-
-  --secondary: #1c5a39;
+  --primary-accent: #4f3600;
+  --secondary: #1f5f46;
   --secondary-foreground: #ffffff;
-
-  --muted: #e9e6dd;
-  --muted-foreground: #5c5850;
-
-  --accent: #1c5a39;
+  --muted: #e6e3d8;
+  --muted-foreground: #55545a;
+  --accent: #1f5f46;
   --accent-foreground: #ffffff;
-
-  --info: #1c5a39;
+  --info: #1f5f46;
   --info-foreground: #ffffff;
-  --success: #1c5a39;
+  --success: #1f5f46;
   --success-foreground: #ffffff;
-  --warning: #f0b429;
-  --warning-foreground: #16181a;
-  --error: #b3261e;
+  --warning: #ffc417;
+  --warning-foreground: #1d1e22;
+  --error: #a3231a;
   --error-foreground: #ffffff;
-
-  --border: #dcd7cc;
-  --input: #cfc9bc;
-  --outline: #1c5a39;
-
-  --track: #a83f2a;
-  --track-deep: #7f2e1f;
-  --track-ink: #ffffff;
-  --track-muted: #f6d9d0;
-  --infield: #1c5a39;
-  --infield-muted: #cfe6d8;
-  --indoor: #2b2e31;
-  --caution: #f0b429;
-  --caution-ink: #16181a;
-  --danger: #b3261e;
-  --hair: #dcd7cc;
-  --window: #1c5a39;
-
-  --radius: 0.75rem;
+  --border: #cfcbbd;
+  --input: #77756f;
+  --outline: #1d1e22;
+  --pick: #ffc417;
+  --pick-ink: #1d1e22;
+  --caution: #ffc417;
+  --caution-ink: #1d1e22;
+  --danger: #a3231a;
+  --hair: #cfcbbd;
+  --window: #ffc417;
+  /* Road colours stay put in either theme. */
+  --tar: #1d1e22;
+  --tar-raised: #2a2b30;
+  --paint: #f4f2ea;
+  --yellow: #ffc417;
+  --radius: 0.125rem;
   --shadow-card: none;
   --shadow-card-hover: none;
-  --shadow-raised: 0 1px 2px rgb(22 24 26 / 0.08), 0 10px 28px -12px rgb(22 24 26 / 0.28);
-
-
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.12), 0 18px 40px -16px rgb(0 0 0 / 0.45);
+  --face-display: var(--font-overpass);
+  --face-body: var(--font-overpass);
   color-scheme: light;
 }
 
-/*
- * TRACK WORLD: dark (the stadium at night)
- * Contrast (checked): ink 15.9, muted 7.5, white on track 7.8,
- * white on infield 10.4.
- */
 .dark {
-  --background: #0f1110;
-  --foreground: #edebe4;
-
-  --card: #181b19;
-  --card-foreground: #edebe4;
-  --popover: #181b19;
-  --popover-foreground: #edebe4;
-  --raised: #181b19;
-
-  --primary: #e07a62;
-  --primary-foreground: #0f1110;
-  --primary-accent: #f0a08c;
-
-  --secondary: #6fc395;
-  --secondary-foreground: #0f1110;
-
-  --muted: #1f2321;
-  --muted-foreground: #a7a39a;
-
-  --accent: #6fc395;
-  --accent-foreground: #0f1110;
-
-  --info: #6fc395;
-  --info-foreground: #0f1110;
-  --success: #6fc395;
-  --success-foreground: #0f1110;
-  --warning: #f0b429;
-  --warning-foreground: #16181a;
-  --error: #f2847a;
-  --error-foreground: #0f1110;
-
-  --border: #2a2e2b;
-  --input: #3a3f3b;
-  --outline: #6fc395;
-
-  --track: #8e3626;
-  --track-deep: #6b281c;
-  --track-ink: #ffffff;
-  --track-muted: #f2cfc4;
-  --infield: #16492f;
-  --infield-muted: #c9e3d3;
-  --indoor: #2b2e31;
-  --caution: #f0b429;
-  --caution-ink: #16181a;
-  --danger: #b3261e;
-  --hair: #2a2e2b;
-  --window: #6fc395;
-
-  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
-
-
+  --background: #1d1e22;
+  --foreground: #f4f2ea;
+  --card: #2a2b30;
+  --card-foreground: #f4f2ea;
+  --popover: #2a2b30;
+  --popover-foreground: #f4f2ea;
+  --raised: #2a2b30;
+  --primary: #ffc417;
+  --primary-foreground: #1d1e22;
+  --primary-accent: #ffd658;
+  --secondary: #8fd6b4;
+  --secondary-foreground: #1d1e22;
+  --muted: #35363c;
+  --muted-foreground: #c9c8c4;
+  --accent: #8fd6b4;
+  --accent-foreground: #1d1e22;
+  --info: #8fd6b4;
+  --info-foreground: #1d1e22;
+  --success: #8fd6b4;
+  --success-foreground: #1d1e22;
+  --error: #ff9d8f;
+  --error-foreground: #1d1e22;
+  --border: #4a4b52;
+  --input: #8d8c8a;
+  --outline: #ffc417;
+  --hair: #55565d;
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -16px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
 
@@ -219,7 +177,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground font-(family-name:--font-body) antialiased;
+    @apply bg-background text-foreground font-(family-name:--face-body) font-medium antialiased;
     font-variant-numeric: tabular-nums;
   }
   button {
@@ -231,21 +189,18 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--face-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   ::selection {
-    background: var(--infield);
-    color: #fff;
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   :focus-visible {
     outline: 3px solid var(--outline);
     outline-offset: 2px;
-  }
-  /* Coloured panels (infield, track) need a white ring to stay visible. */
-  [data-surface="color"] :focus-visible {
-    outline-color: #ffffff;
   }
   input {
     caret-color: var(--primary);
@@ -326,53 +281,33 @@
   }
 }
 
-/* Lane highlight settles with a short spring-like overshoot. */
-@keyframes lane-settle {
-  0% {
-    transform: scaleX(0.6);
-    opacity: 0;
+@layer components {
+  .page-title {
+    font-size: clamp(2.25rem, 8.5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-  70% {
-    transform: scaleX(1.02);
-    opacity: 1;
+  .section-title {
+    font-family: var(--face-display);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes verdict-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@layer utilities {
-  .lane-settle {
-    transform-origin: left center;
-    animation: lane-settle 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .verdict-enter {
-    animation: verdict-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  .text-link {
+    min-height: 2.75rem;
+    flex: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-pulse,
-  .lane-settle,
-  .verdict-enter {
-    animation: none;
-  }
-  .press,
-  .press:active {
-    transition: none;
-    transform: none;
-  }
+  .skeleton-pulse { animation: none; }
+  .press, .press:active { transition: none; transform: none; }
 }
 
 /* ==========================================================================
@@ -385,10 +320,10 @@
   --halo-fg-muted: var(--muted-foreground);
   --halo-edge: var(--hair);
   --halo-focus: var(--outline);
-  --halo-success: var(--infield);
+  --halo-success: var(--secondary);
   --halo-error: var(--danger);
   --halo-warning: var(--caution);
-  --halo-info: var(--infield);
+  --halo-info: var(--secondary);
   --halo-blur: 0px;
   --halo-saturate: 1;
   --halo-world-edge: var(--hair);
@@ -410,12 +345,11 @@
   padding: 16px 20px 6px;
 }
 .sheet-title {
-  font-family: var(--font-display);
+  font-family: var(--face-display);
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.03em;
 }
 .sheet-desc {
   padding: 0 20px 8px;
@@ -443,37 +377,5 @@
 @media (max-width: 600px) {
   html .halo-toaster[data-x="center"] {
     translate: none;
-  }
-}
-
-/* Run bands: an hour's run score relative to the rest of its day.
-   Darker (light theme) / brighter (dark theme) = better. Text pairs checked ≥5:1. */
-:root {
-  --run-0: #1c5a39; --run-ink-0: #ffffff;
-  --run-1: #2f7a50; --run-ink-1: #ffffff;
-  --run-2: #86bb98; --run-ink-2: #16181a;
-  --run-3: #c3dfcb; --run-ink-3: #16181a;
-  --run-4: #e6e4dc; --run-ink-4: #16181a;
-}
-.dark {
-  --run-0: #79d0a0; --run-ink-0: #0f1110;
-  --run-1: #4fa577; --run-ink-1: #0f1110;
-  --run-2: #2c6a49; --run-ink-2: #ffffff;
-  --run-3: #1f4331; --run-ink-3: #ffffff;
-  --run-4: #1b201d; --run-ink-4: #edebe4;
-}
-@layer utilities {
-  .run-band-0 { background: var(--run-0); color: var(--run-ink-0); }
-  .run-band-1 { background: var(--run-1); color: var(--run-ink-1); }
-  .run-band-2 { background: var(--run-2); color: var(--run-ink-2); }
-  .run-band-3 { background: var(--run-3); color: var(--run-ink-3); }
-  .run-band-4 { background: var(--run-4); color: var(--run-ink-4); }
-}
-@layer utilities {
-  /* Past hours: dashed edge and no fill, distinct from the worst band's solid fill; text stays at AA. */
-  .run-band-past {
-    background: transparent;
-    color: var(--muted-foreground);
-    border: 1.5px dashed var(--input);
   }
 }
