@@ -7,7 +7,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   ogImage?: string;
-  /** Iframe preview on the portfolio hub: no analytics, no service worker. */
+  /** Iframe preview on the portfolio hub: no service worker. */
   embed?: boolean;
 }
 
@@ -89,17 +89,6 @@ const ogImageURL = ogImage
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalURL.href} />
-
-    {!embed && (
-      <>
-        <!-- Privacy-friendly analytics by Plausible -->
-        <script async src="https://plausible.io/js/pa-DjNsHBzg9pQdRPNvM3OdN.js"></script>
-        <script is:inline>
-          window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-          plausible.init();
-        </script>
-      </>
-    )}
 
     <title>{title}</title>
 
