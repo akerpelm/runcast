@@ -30,6 +30,47 @@ const ogImageURL = ogImage
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      Each deploy renames the built files, and for a few minutes Cloudflare can answer from both versions,
+      so a page may ask for files that are gone. Reloading fetches a page that matches. Inline, because
+      any built script could be the missing one.
+    -->
+    <script is:inline>
+      (() => {
+        const FORGET_MS = 10 * 60 * 1000;
+        let reloading = false;
+
+        function reloadAfter(key, waits) {
+          if (reloading || !navigator.onLine) return;
+          try {
+            const last = JSON.parse(sessionStorage.getItem(key) ?? "{}");
+            const tries = Date.now() - last.at < FORGET_MS ? last.tries : 0;
+            if (tries >= waits.length) return;
+            sessionStorage.setItem(key, JSON.stringify({ tries: tries + 1, at: Date.now() }));
+            reloading = true;
+            setTimeout(() => location.reload(), waits[tries] * 1000);
+          } catch {
+            // Without storage we couldn't count, and might reload forever.
+          }
+        }
+        const pageBroken = () => reloadAfter("runcast-reload-page", [0, 3, 5, 10, 20, 30, 60, 60]);
+
+        // Only stylesheets: ad blockers stop some scripts, and reloading wouldn't bring those back.
+        addEventListener("error", (e) => {
+          if (e.target instanceof HTMLLinkElement && e.target.rel === "stylesheet") pageBroken();
+        }, true);
+        // Astro only logs an island that fails to load. Browsers don't share failed imports, so ours can work
+        // when Astro's didn't: also check that the island started ("ssr" goes away when it does).
+        addEventListener("DOMContentLoaded", () => {
+          for (const island of document.querySelectorAll('astro-island[client="only"]')) {
+            const files = ["component-url", "renderer-url"].map((attr) => import(island.getAttribute(attr)));
+            Promise.all(files).then(() => setTimeout(() => island.hasAttribute("ssr") && pageBroken(), 2000), pageBroken);
+          }
+        });
+        // The page still works without a part it loads later, so try once.
+        addEventListener("vite:preloadError", () => reloadAfter("runcast-reload-part", [0]));
+      })();
+    </script>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
