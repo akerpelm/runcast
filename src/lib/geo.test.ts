@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeName, withoutRegionNumber } from "./geo";
+import { placeFromCloudflare, placeName, withoutRegionNumber } from "./geo";
 
 describe("placeName", () => {
   it("uses the state code where people do", () => {
@@ -26,5 +26,20 @@ describe("withoutRegionNumber", () => {
   });
   it("leaves good names alone", () => {
     for (const name of ["Brooklyn, NY", "Rome, Italy", "Rome", "Paris, Île-de-France"]) expect(withoutRegionNumber(name)).toBe(name);
+  });
+});
+
+describe("placeFromCloudflare", () => {
+  it("turns Cloudflare's text coordinates into a named place", () => {
+    expect(placeFromCloudflare({ latitude: "43.15660", longitude: "-77.60880", city: "Rochester", country: "US", regionCode: "NY" }))
+      .toEqual({ latitude: 43.1566, longitude: -77.6088, name: "Rochester, NY" });
+    expect(placeFromCloudflare({ latitude: "41.9", longitude: "12.5", city: "Rome", country: "IT", regionCode: "62" })?.name).toBe("Rome, Italy");
+  });
+  it("still gives the weather a place when the city is unknown", () => {
+    expect(placeFromCloudflare({ latitude: "43.2", longitude: "-77.6", country: "US" })).toEqual({ latitude: 43.2, longitude: -77.6, name: "Your Location" });
+  });
+  it("is null without coordinates, so the page falls back to Brooklyn", () => {
+    expect(placeFromCloudflare(undefined)).toBeNull();
+    expect(placeFromCloudflare({ country: "US" })).toBeNull();
   });
 });
