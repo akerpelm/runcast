@@ -113,16 +113,32 @@ function getBrowserLocation(): Promise<GeolocationPosition> {
   });
 }
 
+/** The parts of Cloudflare's `request.cf` that say where a visitor is. Coordinates arrive as text. */
+export type CloudflarePlace = {
+  latitude?: string;
+  longitude?: string;
+  city?: string;
+  country?: string;
+  regionCode?: string;
+};
+
+/** Null when Cloudflare has no coordinates for the visitor, which happens on some networks. */
+export function placeFromCloudflare(cf: CloudflarePlace | undefined): Pick<GeoLocation, "latitude" | "longitude" | "name"> | null {
+  if (!cf?.latitude || !cf.longitude) return null;
+  const country = cf.country ?? "";
+  return {
+    latitude: Number(cf.latitude),
+    longitude: Number(cf.longitude),
+    name: placeName(cf.city ?? "", country, `${country}-${cf.regionCode ?? ""}`),
+  };
+}
+
 async function getLocationFromIP(): Promise<GeoLocation> {
-  const response = await fetchInTime("https://ipapi.co/json/", { limitMs: 4000 });
+  const response = await fetchInTime("/api/where", { limitMs: 4000 });
   if (!response.ok) {
     throw new Error("IP geolocation request failed");
   }
-  const data = await response.json();
-  const latitude: number = data.latitude;
-  const longitude: number = data.longitude;
-  const city: string = data.city ?? "Your Location";
-  return { latitude, longitude, name: city, source: "ip" };
+  return { ...await response.json(), source: "ip" };
 }
 
 /** True only when the user already granted geolocation, so reading it shows no prompt. */

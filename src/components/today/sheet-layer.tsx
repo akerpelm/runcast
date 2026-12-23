@@ -40,7 +40,7 @@ function spec(id: SheetId, place: string, dayLabel: string): SheetSpec {
     case "paces": return { title: "Your paces", snapPoints: [0.94], body: <PacesSheet /> };
     case "settings": return { title: "Settings", body: <SettingsSheet /> };
     case "location": return { title: "Location", snapPoints: [0.94], body: <LocationSheet /> };
-    case "log": return { title: "Log today's run", description: "About ten seconds. It tunes your kit picks over time.", snapPoints: [0.7, 0.94], body: <LogSheet /> };
+    case "log": return { title: "Log today's run", description: "About ten seconds. Saying you were too cold or too warm twice changes your kit picks.", snapPoints: [0.7, 0.94], body: <LogSheet /> };
   }
 }
 

@@ -58,10 +58,10 @@ import Footer from "@/components/layout/Footer.astro";
               <li><strong class="text-foreground">Anonymous identifier.</strong> We generate a random anonymous ID stored in your browser's localStorage. This ID has no connection to your real identity. You can reset it at any time by clearing site data.</li>
               <li><strong class="text-foreground">No cookies or third-party trackers.</strong> We don't use cookies, advertising trackers, or fingerprinting.</li>
               <li><strong class="text-foreground">Visit counts.</strong> We count visits ourselves as daily totals: the page, the site you came from, your country, phone or larger screen, whether you've visited before, and whether the run log was opened or finished. We don't store your IP address or any ID with these counts. Your browser keeps the date of your last visit so you aren't counted twice in a day.</li>
-              <li><strong class="text-foreground">Local storage.</strong> Your preferences (paces, effort level, runs-hot toggle), feedback entries, and shoe history are stored in your browser's localStorage.</li>
-              <li><strong class="text-foreground">Feedback sync.</strong> When you log a run, your feedback entry is synced to our server (Cloudflare D1) so we can improve recommendations. No personally identifiable information is collected.</li>
+              <li><strong class="text-foreground">Local storage.</strong> Your preferences (paces, effort level, runs-hot toggle), feedback entries, shoe history, and the last hour you looked at each day (so we can ask how the kit was) are stored in your browser's localStorage.</li>
+              <li><strong class="text-foreground">Feedback sync.</strong> When you log a run or answer how the kit was, your answer is synced to our server (Cloudflare D1) so we can improve recommendations. No personally identifiable information is collected.</li>
               <li><strong class="text-foreground">Data retention.</strong> Synced feedback entries are retained indefinitely to improve recommendations. Contact us with your anonymous ID (<code class="rounded bg-muted px-1.5 py-0.5 text-xs font-mono">runcast-anon-id</code>) to request deletion.</li>
-              <li><strong class="text-foreground">Location data.</strong> Your coordinates are sent directly from your browser to third-party weather APIs. Synced feedback includes approximate location (~1 km precision).</li>
+              <li><strong class="text-foreground">Location data.</strong> On a first visit, we use the approximate city our host, Cloudflare, estimates from your connection. We don't store it on our server. Your coordinates are sent directly from your browser to third-party weather APIs. Synced feedback includes approximate location (~1 km precision).</li>
             </ul>
             <p>
               To clear all locally stored data, use your browser's "Clear site data" option.
@@ -86,11 +86,6 @@ import Footer from "@/components/layout/Footer.astro";
                 <p class="text-sm font-semibold text-foreground">BigDataCloud</p>
                 <p class="mt-1 text-sm text-muted-foreground">Reverse geocoding to display your city/state name.</p>
                 <a href="https://www.bigdatacloud.com/privacy-policy" class="mt-1 inline-block text-sm text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-              </div>
-              <div class="rounded-[var(--radius-inner)] bg-muted p-4">
-                <p class="text-sm font-semibold text-foreground">ipapi.co</p>
-                <p class="mt-1 text-sm text-muted-foreground">IP-based geolocation fallback.</p>
-                <a href="https://ipapi.co/privacy/" class="mt-1 inline-block text-sm text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
               </div>
             </div>
           </div>

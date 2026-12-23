@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { syncFeedback } from "@/lib/sync";
 import { ConditionsStrip } from "./conditions-strip";
 import { ErrorState } from "./error-state";
 import { Hero } from "./hero";
 import { KitList } from "./kit-list";
+import { KitQuestion } from "./kit-question";
 import { LogRow } from "./log-row";
 import { MoreFacts } from "./more-facts";
 import { LAYER_EVENT } from "./notify";
@@ -14,7 +15,8 @@ import { TodayContext } from "./today-context";
 import { useTodayState } from "./use-today-state";
 import { Verdict } from "./verdict";
 
-const SheetLayer = lazy(() => import("./sheet-layer").then((m) => ({ default: m.SheetLayer })));
+// If the drawers can't load, the page carries on without them.
+const SheetLayer = lazy<ComponentType>(() => import("./sheet-layer").then((m) => ({ default: m.SheetLayer }), () => ({ default: () => null })));
 
 function TodayScreen({ embed }: { embed: boolean }) {
   const state = useTodayState(embed);
@@ -57,6 +59,7 @@ function TodayScreen({ embed }: { embed: boolean }) {
         <Hero />
         <ConditionsStrip />
         <Verdict />
+        {!embed && <KitQuestion />}
         <div className="road-more">
           <div className="min-w-0">
             <PaceRows />

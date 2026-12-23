@@ -11,6 +11,7 @@ import {
 import { computeBestWindow, computeForHour, computeHourCosts, computeHourScores, getFeedbackContext } from "@/lib/compute";
 import { getDayLabel, localDateStr } from "@/lib/display";
 import { hasFeedbackToday } from "@/lib/feedback";
+import { loadKitShift } from "@/lib/kit-answers";
 import { bandsAhead, defaultHourIndex } from "@/lib/today/model";
 import { parseTodayUrl, serializeTodayUrl, type SheetId, type TodayUrlState } from "@/lib/today/url";
 import { readCachedForecast, readLastForecast, writeCachedForecast } from "@/lib/today/cache";
@@ -54,6 +55,7 @@ export function useTodayState(embed: boolean): TodayState {
   const [url, setUrl] = useState<TodayUrlState>(() => (embed ? { day: null, hour: null, sheet: null } : parseTodayUrl(location.search)));
   const [theme, setThemeState] = useState<ThemeChoice>(() => (embed ? "system" : readTheme()));
   const [logged, setLogged] = useState(() => !embed && hasFeedbackToday());
+  const [kitShift, setKitShift] = useState(() => (embed ? 0 : loadKitShift()));
 
   const urlTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -142,7 +144,7 @@ export function useTodayState(embed: boolean): TodayState {
   if (!hour) return { status: "error", retry: () => void queryClient.invalidateQueries() };
 
   const b = computeForHour({
-    hour, weather, airQuality, paces: prefs.paces, selectedEffort: prefs.effort, runsHot: prefs.runsHot,
+    hour, weather, airQuality, paces: prefs.paces, selectedEffort: prefs.effort, runsHot: prefs.runsHot, kitShift,
     selectedDayDate: day, availableDays: days, useCelsius: prefs.celsius, useMetric: prefs.metric,
   });
 
@@ -167,6 +169,7 @@ export function useTodayState(embed: boolean): TodayState {
     prefs,
     sheet: url.sheet,
     logged,
+    kitShift,
     feedbackContext: getFeedbackContext(bwParams, loc.name, loc.latitude, loc.longitude, prefs.effort, prefs.runsHot, prefs.paces[prefs.effort] || 0),
   };
 
@@ -235,7 +238,10 @@ export function useTodayState(embed: boolean): TodayState {
         notify("error", "Couldn't get your location", "Location access is off for this site. Search for your city instead.");
       }
     },
-    markLogged: () => setLogged(true),
+    answersChanged: () => {
+      setLogged(hasFeedbackToday());
+      setKitShift(loadKitShift());
+    },
     notify,
   };
 

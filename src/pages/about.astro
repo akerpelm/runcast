@@ -195,13 +195,15 @@ const faqItems = [
             </AccordionTrigger>
             <AccordionContent>
               <div class="space-y-3 text-muted-foreground">
-                <p>Runners generate significant metabolic heat. Three offsets:</p>
+                <p>Runners generate significant metabolic heat. Offsets:</p>
                 <div class="rounded-[var(--radius-inner)] bg-muted p-3 text-sm font-mono leading-relaxed">
                   runnerFeelsLike = apparentTemp + 15&deg;F (base)<br />
                   &plus; effortOffset (Easy: +15&deg;F &hellip; Interval: +25&deg;F)<br />
                   &plus; runsHotOffset (+5&deg;F if toggled)<br />
+                  &plus; yourAnswers (5&deg;F colder or warmer per repeat, up to 15&deg;F)<br />
                   &minus; 15&deg;F (net recalculation)
                 </div>
+                <p>When you say the kit was too cold or too warm twice within five answers, later picks move 5&deg;F that way. Answers about clothes we didn't pick don't count.</p>
                 <p>Maps to eight clothing tiers. Modifiers: wind &gt;15 mph, active precipitation, UV &ge;6, darkness.</p>
               </div>
             </AccordionContent>

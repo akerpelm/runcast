@@ -46,6 +46,8 @@ export type TodayView = {
   prefs: Prefs;
   sheet: SheetId | null;
   logged: boolean;
+  /** Degrees F the runner's own answers add to the temperature they dress for. */
+  kitShift: number;
   feedbackContext: FeedbackContext;
 };
 
@@ -63,7 +65,8 @@ export type TodayActions = {
   theme: ThemeChoice;
   changeLocation: (loc: GeoLocation) => void;
   usePreciseLocation: () => Promise<void>;
-  markLogged: () => void;
+  /** A run was logged or a kit question answered. */
+  answersChanged: () => void;
   notify: (kind: "success" | "error" | "info", title: string, description?: string) => void;
 };
 

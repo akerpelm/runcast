@@ -7,6 +7,7 @@ import { EFFORT_HEAT_OFFSET } from "../state";
 import type { BestWindowResult } from "../formulas/best-window";
 import type { HourlyWeather } from "../weather";
 import { getRunnerFeelsLike } from "../formulas/clothing";
+import { tempDeltaDisplay } from "../display";
 
 // ─── Time formatting ─────────────────────────────────────────────────────────
 function hourParts(d: Date): { h: string; ap: string } {
@@ -92,9 +93,18 @@ export function paceTitle(dayLabel: string): string {
 }
 
 // ─── Kit ─────────────────────────────────────────────────────────────────────
-/** The temperature the runner should dress for, given effort and the runs-hot preference. */
-export function dressingFor(apparentF: number, effort: EffortLevel, runsHot: boolean): number {
-  return getRunnerFeelsLike(apparentF) - 15 + EFFORT_HEAT_OFFSET[effort] + (runsHot ? 5 : 0);
+/** The temperature the runner should dress for, given effort, the runs-hot preference and what their answers taught us. */
+export function dressingFor(apparentF: number, effort: EffortLevel, runsHot: boolean, kitShift = 0): number {
+  return getRunnerFeelsLike(apparentF) - 15 + EFFORT_HEAT_OFFSET[effort] + (runsHot ? 5 : 0) + kitShift;
+}
+
+/** What the runner's own answers changed, in words; null when they changed nothing. */
+export function kitShiftNote(kitShift: number, celsius: boolean): string | null {
+  if (kitShift === 0) return null;
+  const by = tempDeltaDisplay(Math.abs(kitShift), celsius);
+  return kitShift < 0
+    ? `You've said you were too cold, so we dress you for ${by} colder.`
+    : `You've said you were too warm, so we dress you for ${by} warmer.`;
 }
 
 // ─── Hour bands ──────────────────────────────────────────────────────────────

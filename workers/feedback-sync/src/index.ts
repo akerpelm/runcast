@@ -3,6 +3,7 @@
  * Receives run logs (/feedback) and visit counts (/visit) and persists them in D1.
  * Run logs are idempotent on `id` field (INSERT OR IGNORE).
  */
+import type { D1Database } from "@cloudflare/workers-types";
 
 interface Env {
   DB: D1Database;
@@ -229,4 +230,4 @@ export default {
       return jsonResponse({ error: "Internal error" }, 500, corsHeaders);
     }
   },
-} satisfies ExportedHandler<Env>;
+};

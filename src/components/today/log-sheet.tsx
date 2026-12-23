@@ -5,6 +5,7 @@ import {
 } from "@/lib/feedback";
 import { syncFeedback } from "@/lib/sync";
 import { countVisit } from "@/lib/visits";
+import { kitShiftNote } from "@/lib/today/model";
 import { useToday } from "./today-context";
 import { fieldClass, primaryButtonClass } from "./field";
 
@@ -53,7 +54,7 @@ export function LogSheet() {
 
   if (alreadyLogged) {
     const count = getFeedbackCount();
-    const insight = getPersonalInsight();
+    const insight = kitShiftNote(view.kitShift, view.prefs.celsius) ?? getPersonalInsight();
     return (
       <div className="py-2">
         <p className="text-lg font-bold">Logged. See you tomorrow.</p>
@@ -86,9 +87,9 @@ export function LogSheet() {
     saveFeedback(b, view.feedbackContext, state);
     syncFeedback();
     countVisit("log_done");
-    actions.markLogged();
+    actions.answersChanged();
     actions.closeSheet();
-    actions.notify("success", "Run logged", "Thanks. Your kit picks get sharper with every log.");
+    actions.notify("success", "Run logged", "Thanks. Two answers of too cold or too warm change your kit picks.");
   }
 
   return (
@@ -121,7 +122,7 @@ export function LogSheet() {
                 <dd className="font-semibold">{bottom}</dd>
               </dl>
               <p className="mt-2 text-sm text-muted-foreground">
-                {top === b.clothing.top && bottom === b.clothing.bottom ? "Matches today's pick." : "Different from today's pick. That helps tune it."}
+                {top === b.clothing.top && bottom === b.clothing.bottom ? "Matches today's pick." : "Different from today's pick."}
               </p>
               <div className="mt-3 flex gap-2">
                 {!wornConfirmed && <button type="button" onClick={() => setWornConfirmed(true)} className={primary}>Wore this</button>}
