@@ -21,7 +21,7 @@ Clothing apps tell you what to wear; Should I Run tells you how to run today. It
 ## Operating Context
 
 - Used mostly on a phone, often standing at the door, sometimes the evening before. It is also installable as a PWA with an offline fallback.
-- Location comes from the browser, then IP, then a default (Brooklyn, NY), and can be searched and saved.
+- The browser asks for location once, on the first visit. Until it is allowed, the city is estimated from the network, then defaults to Brooklyn, NY. A searched city is kept; a device location is checked again on each visit.
 - Personal settings live in localStorage: paces per effort, selected effort, runs-hot toggle, °F/°C, mi/km, and theme.
 - Optional post-run log ("Did you run today?") records clothing comfort, effort feel, and shoes. It syncs to a Cloudflare Worker backed by D1.
 - "How was the kit?" is asked in one tap on the first visit after the hour someone looked at. Two answers of too cold or too warm within five move that runner's kit picks by 5°F, up to 15°F.
