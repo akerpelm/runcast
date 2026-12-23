@@ -18,7 +18,7 @@ export function RunWindows() {
         {bw.ranked.map((w, i) => (
           <li key={w.startHour} className="border-t border-hair py-3">
             <div>
-              <p className="text-base font-bold">{w.label}, {timeRange(w.startHour, w.endHour)}{i === 0 ? ". Best" : ""}</p>
+              <p className="text-base font-bold">{w.label}, {timeRange(w.startHour, w.endHour)}{i === 0 ? (w.duringWork ? ". Best, during work" : ". Best") : ""}</p>
               <p className="text-sm text-muted-foreground">{w.summary}</p>
             </div>
           </li>

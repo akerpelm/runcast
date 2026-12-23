@@ -11,8 +11,8 @@ describe("whyHour", () => {
     expect(whyHour(best, best, true, "left today")).toBe(`Best hour left today: dry, calm and comfortable. The catch is darkness.`);
   });
   it("compares any other hour with the best, biggest difference first", () => {
-    const lunch = { hour: hour(13), costs: [{ factor: "workday" as const, points: 24 }, { factor: "wind" as const, points: 5 }] };
-    expect(whyHour(lunch, best, true, "left today")).toBe(`Not as good as 5${NB}PM: during work and windier.`);
+    const lunch = { hour: hour(13), costs: [{ factor: "cold" as const, points: 24 }, { factor: "wind" as const, points: 5 }] };
+    expect(whyHour(lunch, best, true, "left today")).toBe(`Not as good as 5${NB}PM: colder and windier.`);
   });
   it("doesn't invent a difference", () => {
     expect(whyHour({ hour: hour(18), costs: [{ factor: "dark", points: 14 }] }, best, true, "left today")).toBe(`About as good as 5${NB}PM.`);

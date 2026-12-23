@@ -33,7 +33,7 @@ export function Verdict() {
               <li key={w.startHour}>
                 <button type="button" aria-pressed={index === hourIndex} onClick={() => actions.selectHour(index)}>
                   <span><strong>{hourLabel(w.startHour)}</strong> {w.label}</span>
-                  <span>{w === best ? "Best" : worse.length ? capital(worse.join(", ")) : "Just as good"}</span>
+                  <span>{w === best ? (w.duringWork ? "Best, during work" : "Best") : worse.length ? capital(worse.join(", ")) : "Just as good"}</span>
                 </button>
               </li>
             );

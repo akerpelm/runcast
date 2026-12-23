@@ -7,11 +7,11 @@ const NOTICEABLE = 3;
 
 const WORSE: Record<Factor, string> = {
   cold: "colder", heat: "hotter", wind: "windier", rain: "more likely to rain", snow: "more likely to snow", storm: "thunderstorms",
-  sun: "stronger sun", air: "worse air", fog: "poor visibility", dark: "darker", ice: "icier", night: "an unsocial hour", workday: "during work",
+  sun: "stronger sun", air: "worse air", fog: "poor visibility", dark: "darker", ice: "icier", night: "an unsocial hour",
 };
 const CATCH: Record<Factor, string> = {
   cold: "the cold", heat: "the heat", wind: "the wind", rain: "a chance of rain", snow: "a chance of snow", storm: "thunderstorms",
-  sun: "strong sun", air: "air quality", fog: "poor visibility", dark: "darkness", ice: "ice risk", night: "the hour", workday: "the workday",
+  sun: "strong sun", air: "air quality", fog: "poor visibility", dark: "darkness", ice: "ice risk", night: "the hour",
 };
 
 const list = (words: string[]) => (words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`);

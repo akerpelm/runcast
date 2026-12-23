@@ -136,7 +136,7 @@ export function useTodayState(embed: boolean): TodayState {
   const bwParams = { weather, selectedDayDate: day, availableDays: days, useCelsius: prefs.celsius, airQuality, workday: prefs.workday };
   const bw = computeBestWindow(bwParams);
   const fromUrl = url.hour === null ? -1 : hours.findIndex((h) => new Date(h.time).getHours() === url.hour);
-  const hourIndex = fromUrl !== -1 ? fromUrl : defaultHourIndex(hours, bw.startHour, day === todayStr, now);
+  const hourIndex = fromUrl !== -1 ? fromUrl : defaultHourIndex(hours, bw.suggested, day === todayStr, now);
   const hour = hours[hourIndex];
   if (!hour) return { status: "error", retry: () => void queryClient.invalidateQueries() };
 
@@ -176,7 +176,7 @@ export function useTodayState(embed: boolean): TodayState {
     selectHour: (i) => {
       const h = hours[i];
       if (!h) return;
-      const isDefault = i === defaultHourIndex(hours, bw.startHour, day === todayStr, now);
+      const isDefault = i === defaultHourIndex(hours, bw.suggested, day === todayStr, now);
       commitUrl({ ...url, hour: isDefault ? null : new Date(h.time).getHours() }, "replace");
     },
     selectEffort: (effort: EffortLevel) => {
@@ -204,6 +204,7 @@ export function useTodayState(embed: boolean): TodayState {
     setWorkday: (workday) => {
       saveWorkday(workday);
       updatePrefs({ workday });
+      commitUrl({ ...url, hour: null }, "replace"); // go to the hour the new plan suggests
     },
     setUnits: ({ celsius, metric }) => {
       if (celsius !== undefined) saveUnits(celsius);

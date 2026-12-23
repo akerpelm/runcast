@@ -11,13 +11,13 @@ const at = (day: string, hour: number, patch: Partial<HourlyConditions> = {}): H
 });
 const dayOf = (day: string, patch: (hour: number) => Partial<HourlyConditions> = () => ({})) => Array.from({ length: 24 }, (_, h) => at(day, h, patch(h)));
 const midnight = (day: string) => new Date(`${day}T00:00`);
-const points = (h: HourlyConditions, factor: string, workday = false) => hourCosts(h, sun(h.time.slice(0, 10)), workday).find((c) => c.factor === factor)?.points ?? 0;
+const points = (h: HourlyConditions, factor: string) => hourCosts(h, sun(h.time.slice(0, 10))).find((c) => c.factor === factor)?.points ?? 0;
 const pick = (hours: HourlyConditions[], day: string, workday: boolean, now = midnight(day)) => findBestWindow(hours, sun(day), { workday, now });
 const plan = (hours: HourlyConditions[], day: string, workday: boolean, now?: Date) =>
   pick(hours, day, workday, now).ranked.map((w) => `${w.label} ${new Date(w.startHour).getHours()}`);
 
 describe("hourCosts", () => {
-  it("finds nothing against an ideal hour", () => expect(hourCosts(at(SAT, 12), sun(SAT), true)).toEqual([]));
+  it("finds nothing against an ideal hour", () => expect(hourCosts(at(SAT, 12), sun(SAT))).toEqual([]));
   it("weighs rain by how much is coming, not just how likely", () => {
     const drizzle = points(at(SAT, 12, { precipProbability: 30, precipitation: 0 }), "rain");
     const downpour = points(at(SAT, 12, { precipProbability: 90, precipitation: 0.3 }), "rain");
@@ -25,8 +25,8 @@ describe("hourCosts", () => {
     expect(downpour).toBeGreaterThan(40);
   });
   it("never lets a thunderstorm hour win on temperature", () => {
-    const storm = hourlyRunScore(at(SAT, 12, { weatherCode: 95 }), sun(SAT), false);
-    expect(storm).toBeGreaterThan(hourlyRunScore(at(SAT, 20, { temperature: 85, dewPoint: 65 }), sun(SAT), false));
+    const storm = hourlyRunScore(at(SAT, 12, { weatherCode: 95 }), sun(SAT));
+    expect(storm).toBeGreaterThan(hourlyRunScore(at(SAT, 20, { temperature: 85, dewPoint: 65 }), sun(SAT)));
   });
   it("counts dirty air and fog", () => {
     expect(points(at(SAT, 12, { aqi: 160 }), "air")).toBeGreaterThan(60);
@@ -38,20 +38,39 @@ describe("hourCosts", () => {
     expect(points(at(SAT, 17), "dark")).toBeGreaterThan(points(at(SAT, 16), "dark"));
     expect(points(at(SAT, 19), "dark")).toBe(15);
   });
-  it("keeps weekday working hours clear, lunch less so, and leaves weekends alone", () => {
-    expect(points(at(TUE, 10), "workday", true)).toBeGreaterThan(points(at(TUE, 12), "workday", true));
-    expect(points(at(TUE, 7), "workday", true)).toBe(0);
-    expect(points(at(TUE, 17), "workday", true)).toBe(0);
-    expect(points(at(SAT, 10), "workday", true)).toBe(0);
-    expect(points(at(TUE, 10), "workday", false)).toBe(0);
-  });
 });
 
 describe("findBestWindow", () => {
-  it("offers one time either side of work and one at lunch on a weekday", () => {
-    const labels = pick(dayOf(TUE), TUE, true).ranked.map((w) => w.label);
-    expect([...labels].sort()).toEqual(["After work", "Before work", "Lunch"]);
-    expect(labels[0]).not.toBe("Lunch");
+  it("picks the same best hour whether or not you plan around work", () => {
+    const hours = dayOf(TUE, (h) => ({ apparentTemperature: h === 13 ? 45 : 25 }));
+    const [on, off] = [pick(hours, TUE, true), pick(hours, TUE, false)];
+    expect(on.startHour).toBe(`${TUE}T13:00`);
+    expect(on.startHour).toBe(off.startHour);
+    expect(on.score).toBe(off.score);
+  });
+  it("offers and opens on times outside work, with the best still first", () => {
+    const { ranked, suggested } = pick(dayOf(TUE, (h) => ({ apparentTemperature: h === 13 ? 45 : 35 })), TUE, true);
+    expect(ranked.map((w) => w.duringWork)).toEqual([true, false, false]);
+    expect(ranked.slice(1).map((w) => w.label).sort()).toEqual(["After work", "Before work"]);
+    expect(suggested).toBe(ranked[1]?.startHour);
+  });
+  it("opens on the best hour when work isn't in the way", () => {
+    const mild = dayOf(TUE, (h) => ({ apparentTemperature: h === 13 ? 45 : 35 }));
+    const evening = dayOf(TUE, (h) => ({ apparentTemperature: h === 18 ? 45 : 20 }));
+    for (const r of [pick(mild, TUE, false), pick(evening, TUE, true), pick(dayOf(SAT), SAT, true)]) {
+      expect(r.suggested).toBe(r.startHour);
+      expect(r.ranked[0]?.duringWork).toBe(false);
+    }
+  });
+  it("offers 5 PM when the best hour is 4 PM at work", () => {
+    const r = pick(dayOf(TUE, (h) => ({ apparentTemperature: h === 16 ? 45 : h > 16 ? 60 - h : 20 })), TUE, true);
+    expect(r.startHour).toBe(`${TUE}T16:00`);
+    expect(r.suggested).toBe(`${TUE}T17:00`);
+  });
+  it("falls back to the best hour when nothing outside work is worth offering", () => {
+    const r = pick(dayOf(TUE, (h) => (h < 8 || h >= 17 ? { weatherCode: 95 } : {})), TUE, true);
+    expect(r.ranked).toHaveLength(1);
+    expect(r.suggested).toBe(r.startHour);
   });
   it("spreads weekend suggestions across the day", () => {
     expect(pick(dayOf(SAT), SAT, true).ranked.map((w) => w.label).sort()).toEqual(["Afternoon", "Evening", "Morning"]);
@@ -60,7 +79,7 @@ describe("findBestWindow", () => {
     const hours = dayOf(TUE, (h) => ({ apparentTemperature: 30 + h }));
     const now = new Date(`${TUE}T12:08`);
     const { ranked } = pick(hours, TUE, true, now);
-    const ahead = hours.filter((h) => new Date(h.time) >= now).map((h) => hourlyRunScore(h, sun(TUE), true));
+    const ahead = hours.filter((h) => new Date(h.time) >= now).map((h) => hourlyRunScore(h, sun(TUE)));
     expect(ranked[0]?.score).toBe(Math.min(...ahead));
   });
   it("skips the hour already under way", () => {

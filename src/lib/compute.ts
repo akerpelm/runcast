@@ -183,7 +183,7 @@ export interface ComputeBestWindowParams {
   availableDays: DailyWeather[];
   useCelsius: boolean;
   airQuality: AirQualityData | null;
-  /** Keep weekday working hours clear. */
+  /** Offer times either side of weekday work. Never changes the best hour. */
   workday: boolean;
 }
 
@@ -223,7 +223,7 @@ export function computeBestWindow(params: ComputeBestWindowParams): BestWindowRe
 /** What counts against each hour of the day, from the same costs the best window uses. */
 export function computeHourCosts(params: ComputeBestWindowParams): Map<string, Cost[]> {
   const { conditions, daily } = dayConditions(params);
-  return new Map(conditions.map((c) => [c.time, hourCosts(c, daily, params.workday)]));
+  return new Map(conditions.map((c) => [c.time, hourCosts(c, daily)]));
 }
 
 /** Each hour's run score (lower is better). */
