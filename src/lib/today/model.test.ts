@@ -9,8 +9,8 @@ import type { HourlyWeather } from "../weather";
 const NB = " ";
 
 function bw(...ranges: [string, string][]): BestWindowResult {
-  const ranked = ranges.map(([startHour, endHour], i) => ({ startHour, endHour, score: i, summary: "", label: i ? "Good" : "Best" }));
-  return { startHour: ranked[0]?.startHour ?? "", endHour: ranked[0]?.endHour ?? "", score: 0, summary: "", ranked };
+  const ranked = ranges.map(([startHour, endHour], i) => ({ startHour, endHour, score: i, summary: "", label: i ? "Good" : "Best", duringWork: false }));
+  return { startHour: ranked[0]?.startHour ?? "", endHour: ranked[0]?.endHour ?? "", score: 0, summary: "", suggested: ranked[0]?.startHour ?? "", ranked };
 }
 
 function hours(day: string, count = 24): HourlyWeather[] {

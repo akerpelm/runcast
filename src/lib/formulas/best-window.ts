@@ -16,7 +16,7 @@ export type HourlyConditions = {
 };
 
 export type Factor =
-  | "cold" | "heat" | "wind" | "rain" | "snow" | "storm" | "sun" | "air" | "fog" | "dark" | "ice" | "night" | "workday";
+  | "cold" | "heat" | "wind" | "rain" | "snow" | "storm" | "sun" | "air" | "fog" | "dark" | "ice" | "night";
 
 /** What one thing costs an hour, in points. An hour's score is the sum of its costs. */
 export type Cost = { factor: Factor; points: number };
@@ -28,6 +28,8 @@ export type RankedWindow = {
   summary: string;
   /** When it falls in the runner's day: "Before work", "Lunch", "Evening". */
   label: string;
+  /** Falls in weekday working hours that the runner asked to plan around. */
+  duringWork: boolean;
 };
 
 export type BestWindowResult = {
@@ -35,6 +37,8 @@ export type BestWindowResult = {
   endHour: string;
   score: number;
   summary: string;
+  /** The hour to open on: the best one, or the best one outside work when planning around it. */
+  suggested: string;
   /** Best first, then the best of each other part of the day. */
   ranked: RankedWindow[];
 };
@@ -56,8 +60,8 @@ function darkShare(time: string, sun: Sun): number {
 
 /** Unsocial hours, by clock hour: builds from a late evening to the dead of night, then eases toward an early alarm. */
 const NIGHT: Record<number, number> = { 21: 6, 22: 18, 23: 34, 0: 50, 1: 62, 2: 70, 3: 64, 4: 44, 5: 14 };
-/** A 9 to 5, by clock hour. The edges can be stretched, lunch is a squeeze, mid-morning is hardest to slip out of. */
-const WORK: Record<number, number> = { 8: 26, 9: 38, 10: 42, 11: 34, 12: 24, 13: 24, 14: 34, 15: 38, 16: 28 };
+/** A 9 to 5 with time to get there. */
+const WORK = { from: 8, to: 17 };
 
 function isWeekday(time: string): boolean {
   const day = new Date(time).getDay();
@@ -65,7 +69,7 @@ function isWeekday(time: string): boolean {
 }
 
 /** Everything that counts against an hour, biggest first. One point is roughly one degree of discomfort. */
-export function hourCosts(h: HourlyConditions, sun: Sun, workday: boolean): Cost[] {
+export function hourCosts(h: HourlyConditions, sun: Sun): Cost[] {
   const hour = new Date(h.time).getHours();
   const over = (value: number, from: number, each: number) => Math.max(0, value - from) * each;
 
@@ -89,7 +93,6 @@ export function hourCosts(h: HourlyConditions, sun: Sun, workday: boolean): Cost
     dark: darkShare(h.time, sun) * 15,
     ice,
     night: NIGHT[hour] ?? 0,
-    workday: workday && isWeekday(h.time) ? (WORK[hour] ?? 0) : 0,
   };
   return (Object.entries(points) as [Factor, number][])
     .filter(([, p]) => p > 0)
@@ -98,8 +101,8 @@ export function hourCosts(h: HourlyConditions, sun: Sun, workday: boolean): Cost
 }
 
 /** Lower is better. */
-export function hourlyRunScore(h: HourlyConditions, sun: Sun, workday: boolean): number {
-  return hourCosts(h, sun, workday).reduce((sum, c) => sum + c.points, 0);
+export function hourlyRunScore(h: HourlyConditions, sun: Sun): number {
+  return hourCosts(h, sun).reduce((sum, c) => sum + c.points, 0);
 }
 
 type Part = { label: string; from: number; to: number; offer: boolean };
@@ -107,7 +110,7 @@ const WORKDAY_PARTS: Part[] = [
   { label: "Overnight", from: 0, to: 5, offer: false },
   { label: "Before work", from: 5, to: 8, offer: true },
   { label: "Morning", from: 8, to: 12, offer: false },
-  { label: "Lunch", from: 12, to: 14, offer: true },
+  { label: "Lunch", from: 12, to: 14, offer: false },
   { label: "Afternoon", from: 14, to: 17, offer: false },
   { label: "After work", from: 17, to: 22, offer: true },
   { label: "Late night", from: 22, to: 24, offer: false },
@@ -128,6 +131,7 @@ const MIN_GAP = 2;
 /**
  * The best hour still ahead, then the best hour in each other part of the day,
  * so the suggestions suit different schedules instead of clustering together.
+ * Planning around work never changes which hour is best, only which others are offered and where the page opens.
  */
 export function findBestWindow(
   hourly: HourlyConditions[],
@@ -136,16 +140,20 @@ export function findBestWindow(
 ): BestWindowResult {
   const ahead = hourly
     .filter((h) => new Date(h.time) >= now)
-    .map((h) => ({ h, hour: new Date(h.time).getHours(), score: hourlyRunScore(h, sun, workday) }))
+    .map((h) => ({ h, hour: new Date(h.time).getHours(), score: hourlyRunScore(h, sun) }))
     .sort((a, b) => a.score - b.score); // stable, so ties go to the earlier hour
   const best = ahead[0];
-  if (!best) return { startHour: "", endHour: "", score: Infinity, summary: "No forecast data available", ranked: [] };
+  if (!best) return { startHour: "", endHour: "", score: Infinity, summary: "No forecast data available", suggested: "", ranked: [] };
 
-  const parts = workday && isWeekday(best.h.time) ? WORKDAY_PARTS : FREE_PARTS;
+  const atWork = workday && isWeekday(best.h.time);
+  const isWork = (hour: number) => atWork && hour >= WORK.from && hour < WORK.to;
+  // The first hour after work is worth offering even right next to a best hour at work.
+  const gap = isWork(best.hour) ? 1 : MIN_GAP;
+  const parts = atWork ? WORKDAY_PARTS : FREE_PARTS;
   const partOf = (hour: number) => parts.find((p) => hour >= p.from && hour < p.to);
   const others = parts
     .filter((p) => p.offer && p !== partOf(best.hour))
-    .flatMap((p) => ahead.find((x) => partOf(x.hour) === p && Math.abs(x.hour - best.hour) >= MIN_GAP) ?? [])
+    .flatMap((p) => ahead.find((x) => partOf(x.hour) === p && Math.abs(x.hour - best.hour) >= gap) ?? [])
     .filter((x) => x.score <= best.score + WORTH_OFFERING)
     .sort((a, b) => a.score - b.score);
 
@@ -155,9 +163,11 @@ export function findBestWindow(
     score,
     summary: buildSummary(h, sun, formatTemp),
     label: partOf(hour)?.label ?? "",
+    duringWork: isWork(hour),
   }));
   const [first] = ranked;
-  return { startHour: first?.startHour ?? "", endHour: first?.endHour ?? "", score: best.score, summary: first?.summary ?? "", ranked };
+  const suggested = ranked.find((w) => !w.duringWork) ?? first;
+  return { startHour: first?.startHour ?? "", endHour: first?.endHour ?? "", score: best.score, summary: first?.summary ?? "", suggested: suggested?.startHour ?? "", ranked };
 }
 
 function buildSummary(h: HourlyConditions, sun: Sun, formatTemp: (f: number) => string): string {

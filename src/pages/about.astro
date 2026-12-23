@@ -28,7 +28,7 @@ const faqItems = [
   {
     question: "How does Should I Run find the best time to run?",
     answer:
-      "Every hour still ahead is scored for heat and humidity, cold, wind and gusts, how likely and how heavy rain or snow is, thunderstorms, UV, air quality, visibility, darkness, ice risk and unsocial hours. On weekdays, working hours count against an hour too, unless you switch that off. We show the best hour, plus the best option in each other part of the day, such as before work, lunch and after work.",
+      "Every hour still ahead is scored for heat and humidity, cold, wind and gusts, how likely and how heavy rain or snow is, thunderstorms, UV, air quality, visibility, darkness, ice risk and unsocial hours. We show the best hour, plus the best option in other parts of the day. On weekdays you can plan around a 9 to 5: we then suggest times before and after work, and still flag the best hour even if it falls during work.",
   },
   {
     question: "What safety alerts does Should I Run provide?",
@@ -103,7 +103,7 @@ const faqItems = [
             <dt class="font-semibold text-foreground">Best Window</dt>
             <dd class="mt-1 leading-relaxed text-muted-foreground">
               We scan every hour and score it for running suitability:
-              weather, air quality, daylight, and whether you're likely to be at work.
+              weather, air quality, daylight, and how unsocial the hour is.
             </dd>
           </div>
           <div class="border-b border-border py-4">
@@ -245,10 +245,9 @@ const faqItems = [
                   Visibility: 5 under 3 miles, 10 under 1, 30 under half a mile<br />
                   Darkness: up to 15, by share of the hour<br />
                   Ice risk: 5, 20 or 40<br />
-                  Unsocial hours: from 6 at 9 PM up to 70 at 2 AM, easing to 14 at 5 AM<br />
-                  Weekday work, 8 AM to 5 PM: 24 at lunch, up to 42 mid-morning
+                  Unsocial hours: from 6 at 9 PM up to 70 at 2 AM, easing to 14 at 5 AM
                 </div>
-                <p>The lowest score is the best time. The other suggestions are the lowest score in each other part of the day.</p>
+                <p>The lowest score is the best time. The other suggestions are the lowest score in each other part of the day. Planning around a 9 to 5 limits those to before 8 AM and after 5 PM on weekdays. It never changes the scores.</p>
               </div>
             </AccordionContent>
           </AccordionItem>

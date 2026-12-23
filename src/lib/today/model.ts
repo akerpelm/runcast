@@ -138,10 +138,10 @@ export function windowHours(bw: BestWindowResult): { best: Set<string>; good: Se
   return { best, good };
 }
 
-/** The verdict defaults to the day's best window; otherwise now (today) or 8 AM. */
-export function defaultHourIndex(hours: HourlyWeather[], bestStart: string, isToday: boolean, now: Date): number {
-  const bestIdx = hours.findIndex((h) => h.time === bestStart);
-  if (bestIdx !== -1) return bestIdx;
+/** The verdict defaults to the suggested hour; otherwise now (today) or 8 AM. */
+export function defaultHourIndex(hours: HourlyWeather[], suggested: string, isToday: boolean, now: Date): number {
+  const at = hours.findIndex((h) => h.time === suggested);
+  if (at !== -1) return at;
   const target = isToday ? now.getHours() : 8;
   const idx = hours.findIndex((h) => new Date(h.time).getHours() >= target);
   return idx === -1 ? Math.max(0, hours.length - 1) : idx;
