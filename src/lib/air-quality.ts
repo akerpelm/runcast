@@ -1,3 +1,4 @@
+import { cityNow } from "./city-clock";
 import { fetchInTime } from "./fetch-in-time";
 
 export interface AirQualityData {
@@ -23,6 +24,7 @@ interface AQICategoryInfo {
 }
 
 interface OpenMeteoAirQualityResponse {
+  utc_offset_seconds: number;
   hourly: {
     time: string[];
     us_aqi: (number | null)[];
@@ -83,8 +85,7 @@ export function getAQICategory(aqi: number | null | undefined): AQICategoryInfo 
  * Finds the current hour's index in the hourly data array.
  * Returns the index of the hour closest to the current time.
  */
-function getCurrentHourIndex(times: string[]): number {
-  const now = new Date();
+function getCurrentHourIndex(times: string[], now: Date): number {
   let closestIndex = 0;
   let minDiff = Infinity;
 
@@ -117,7 +118,7 @@ export async function fetchAirQuality(
   url.searchParams.append("hourly", "us_aqi,pm10,pm2_5");
   url.searchParams.append("timezone", "auto");
 
-  const response = await fetchInTime(url.toString(), [2500, 2500]);
+  const response = await fetchInTime(url.toString(), { againMs: 1000, limitMs: 3000 });
 
   if (!response.ok) {
     throw new Error(
@@ -127,7 +128,7 @@ export async function fetchAirQuality(
 
   const data: OpenMeteoAirQualityResponse = await response.json();
 
-  const currentHourIndex = getCurrentHourIndex(data.hourly.time);
+  const currentHourIndex = getCurrentHourIndex(data.hourly.time, cityNow(data.utc_offset_seconds));
 
   const currentAQI = data.hourly.us_aqi[currentHourIndex] ?? null;
   const pm25 = data.hourly.pm2_5[currentHourIndex] ?? 0;

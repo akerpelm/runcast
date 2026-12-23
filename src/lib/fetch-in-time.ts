@@ -1,14 +1,27 @@
+type Limits = {
+  /** Send a second request if the first hasn't answered by now. The first may still win. */
+  againMs?: number;
+  /** Give up on each request after this long. */
+  limitMs: number;
+};
+
 /**
- * Fetch that gives up on a server that never answers, then tries again with the next limit.
- * Without this, one silent request leaves the page loading forever.
+ * Fetch for servers that sometimes never answer. Without a limit, one silent request leaves the page loading forever.
  */
-export async function fetchInTime(url: string, limitsMs: [number, ...number[]]): Promise<Response> {
-  const [limit, ...later] = limitsMs;
+export async function fetchInTime(url: string, { againMs, limitMs }: Limits): Promise<Response> {
+  const first = fetch(url, { signal: AbortSignal.timeout(limitMs) });
+  if (againMs === undefined) return first;
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const second = new Promise<Response>((resolve, reject) => {
+    timer = setTimeout(() => {
+      // "no-store", or the browser holds this one back to share the first one's answer.
+      fetch(url, { signal: AbortSignal.timeout(limitMs), cache: "no-store" }).then(resolve, reject);
+    }, againMs);
+  });
   try {
-    return await fetch(url, { signal: AbortSignal.timeout(limit) });
-  } catch (error) {
-    const [next, ...rest] = later;
-    if (next === undefined) throw error;
-    return fetchInTime(url, [next, ...rest]);
+    return await Promise.any([first, second]);
+  } finally {
+    clearTimeout(timer);
   }
 }

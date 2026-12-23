@@ -21,8 +21,8 @@ export function ConditionsList() {
     ["Visibility", prefs.metric ? `${(h.visibility / 1000).toFixed(0)} km` : `${(h.visibility / 1609).toFixed(0)} mi`],
     ["Daylight", `${b.daylight.sunrise} to ${b.daylight.sunset}`],
   ];
-  if (b.nextThunderstorm) rows.push(["Thunderstorm", `${getDayLabel(b.nextThunderstorm.slice(0, 10))} ${formatTime(new Date(b.nextThunderstorm))}`]);
-  else if (b.nextRain) rows.push(["Next rain", `${getDayLabel(b.nextRain.time.slice(0, 10))} ${formatTime(new Date(b.nextRain.time))} (${b.nextRain.prob}%)`]);
+  if (b.nextThunderstorm) rows.push(["Thunderstorm", `${getDayLabel(b.nextThunderstorm.slice(0, 10), view.now)} ${formatTime(new Date(b.nextThunderstorm))}`]);
+  else if (b.nextRain) rows.push(["Next rain", `${getDayLabel(b.nextRain.time.slice(0, 10), view.now)} ${formatTime(new Date(b.nextRain.time))} (${b.nextRain.prob}%)`]);
 
   return (
     <>

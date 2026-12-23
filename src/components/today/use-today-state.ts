@@ -1,3 +1,4 @@
+import { cityNow } from "@/lib/city-clock";
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getUserLocation, loadSavedLocation, requestPreciseLocation, saveLocation, DEFAULT_LOCATION, type GeoLocation } from "@/lib/geo";
@@ -127,9 +128,9 @@ export function useTodayState(embed: boolean): TodayState {
   }
 
   // ─── Derived view ────────────────────────────────────────────────────────
-  const now = new Date();
-  const todayStr = localDateStr(now);
   const { weather, airQuality } = forecast;
+  const now = cityNow(weather.utcOffsetSeconds);
+  const todayStr = localDateStr(now);
   const days = weather.dailyAll.filter((d) => d.date >= todayStr);
   const day = url.day && days.some((d) => d.date === url.day) ? url.day : todayStr;
   const hours = weather.hourly.filter((h) => h.time.startsWith(day));
@@ -151,9 +152,10 @@ export function useTodayState(embed: boolean): TodayState {
     approximate: loc.source === "ip" || loc.source === "default",
     updating: forecastQuery.isFetching || forecastQuery.isPlaceholderData,
     weather,
+    now,
     days,
     day,
-    dayLabel: getDayLabel(day),
+    dayLabel: getDayLabel(day, now),
     hours,
     hourIndex,
     isBestHour: hour.time === bw.startHour,

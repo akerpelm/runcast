@@ -13,7 +13,7 @@ export function MoreFacts() {
     ["UV index", `${Math.round(h.uvIndex)}`],
     ["Humidity", `${Math.round(h.humidity)}%`],
     ["Visibility", prefs.metric ? `${(h.visibility / 1000).toFixed(0)} km` : `${(h.visibility / 1609).toFixed(0)} mi`],
-    ...(b.nextRain ? [["Next rain", `${getDayLabel(b.nextRain.time.slice(0, 10))} ${formatTime(new Date(b.nextRain.time))}`] as [string, string]] : []),
+    ...(b.nextRain ? [["Next rain", `${getDayLabel(b.nextRain.time.slice(0, 10), view.now)} ${formatTime(new Date(b.nextRain.time))}`] as [string, string]] : []),
     ...(light ? [["Light", light] as [string, string]] : []),
   ];
   return (

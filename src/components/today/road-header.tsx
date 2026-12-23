@@ -32,7 +32,7 @@ export function RoadHeader() {
       <nav aria-label="Choose a day" data-scroll-row className="road-days">
         {view.days.map((d) => {
           const on = d.date === view.day;
-          const full = getDayLabel(d.date);
+          const full = getDayLabel(d.date, view.now);
           return (
             <button key={d.date} ref={on ? active : undefined} type="button" aria-pressed={on} onClick={() => actions.selectDay(d.date)}>
               {/\d/.test(full) ? <><span aria-hidden="true">{weekday(d.date)}</span><span className="sr-only">{full}</span></> : full}
