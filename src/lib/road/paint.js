@@ -40,5 +40,7 @@ function drawPaint(cv) {
     const gap = Math.abs(i - v.hourIndex), lab = small ? i % 4 === 0 && gap > 3 : gap > (cell < 50 ? 1 : 0) + (cell < 90 ? 1 : 0) - (cell >= 50 && cell < 90 ? 0 : 0); if (lab) { c.fillStyle = "#fff"; c.font = `700 ${small ? 12 : 15}px ${font}`; c.textAlign = "center"; c.fillText(h.short, B.x + (i + .5) * cell, top + full + 23.5); c.textAlign = "left"; }
     if (h.best) { const bw = small ? 38 : 46, bh = small ? 19 : 22, bx = clamp(B.x + (i + .5) * cell - bw / 2, B.x, B.x + B.w - bw), by = top + full - hh - bh; c.globalAlpha = 1; c.fillStyle = INK.yellow; line(c, bx, by, bw, bh + 1); c.fillStyle = "#17181b"; c.font = `900 ${small ? 13 : 16}px ${font}`; c.textAlign = "center"; c.fillText("Best", bx + bw / 2, by + bh - 5); c.textAlign = "left"; } c.globalAlpha = 1; });
 }
-return { layout, drawPaint };
+/** The boxes holding small lettering, in page pixels: the kit, and the row of hours. Right after drawPaint, which sets the sizes. */
+function lettered() { const L = layout(), g = kitGrid(L); return [{ x: L.kit.x, y: L.kit.y, w: g.cols * g.cw, h: g.bottom + 6 }, { x: L.bar.x, y: L.bar.y + L.bar.h - 32, w: L.bar.w, h: 32 }]; }
+return { layout, drawPaint, lettered };
 }
