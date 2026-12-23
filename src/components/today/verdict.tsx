@@ -10,7 +10,7 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export function Verdict() {
   const { view, actions } = useToday();
   const { b, bw, costs, hours, hourIndex, days, day } = view;
-  const over = hourWhen(b.hour.time, new Date()) === "over";
+  const over = hourWhen(b.hour.time, view.now) === "over";
   const best = bw.ranked[0];
   const bestHour = hours.find((h) => h.time === bw.startHour);
   const subject = (hour: HourlyWeather) => ({ hour, costs: costs.get(hour.time) ?? [] });

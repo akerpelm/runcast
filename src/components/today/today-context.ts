@@ -11,7 +11,7 @@ export type Prefs = {
   paces: UserPaces;
   effort: EffortLevel;
   runsHot: boolean;
-  /** Keep weekday working hours clear when choosing the best time. */
+  /** Offer times either side of weekday work. */
   workday: boolean;
   celsius: boolean;
   metric: boolean;
@@ -27,6 +27,8 @@ export type TodayView = {
   /** Background refresh in flight while older data is on screen. */
   updating: boolean;
   weather: WeatherData;
+  /** The time in the forecast's city. */
+  now: Date;
   days: DailyWeather[];
   day: string;
   dayLabel: string;

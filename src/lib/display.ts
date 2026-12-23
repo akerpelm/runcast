@@ -13,10 +13,10 @@ export function esc(str: string): string {
   return div.innerHTML;
 }
 
-export function getDayLabel(dateStr: string): string {
-  const today = localDateStr(new Date());
+export function getDayLabel(dateStr: string, now: Date): string {
+  const today = localDateStr(now);
   if (dateStr === today) return "Today";
-  const tomorrow = new Date();
+  const tomorrow = new Date(now);
   tomorrow.setDate(tomorrow.getDate() + 1);
   if (dateStr === localDateStr(tomorrow)) return "Tomorrow";
   const d = new Date(dateStr + "T12:00:00");

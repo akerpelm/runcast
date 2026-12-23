@@ -136,7 +136,7 @@ const MIN_GAP = 2;
 export function findBestWindow(
   hourly: HourlyConditions[],
   sun: Sun,
-  { workday, now = new Date(), formatTemp = (f: number) => `${Math.round(f)}°F` }: { workday: boolean; now?: Date; formatTemp?: (f: number) => string },
+  { workday, now, formatTemp = (f: number) => `${Math.round(f)}°F` }: { workday: boolean; now: Date; formatTemp?: (f: number) => string },
 ): BestWindowResult {
   const ahead = hourly
     .filter((h) => new Date(h.time) >= now)

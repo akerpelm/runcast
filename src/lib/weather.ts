@@ -1,3 +1,5 @@
+import { cityNow } from "./city-clock";
+import { localDateStr } from "./display";
 import { fetchInTime } from "./fetch-in-time";
 
 export interface WeatherData {
@@ -5,6 +7,7 @@ export interface WeatherData {
   hourly: HourlyWeather[];
   daily: DailyWeather; // today's entry (backward compat)
   dailyAll: DailyWeather[]; // all days from API
+  utcOffsetSeconds?: number; // the city's offset; missing from forecasts saved by older versions
 }
 
 export interface CurrentWeather {
@@ -84,6 +87,7 @@ interface OpenMeteoDailyResponse {
 }
 
 interface OpenMeteoResponse {
+  utc_offset_seconds: number;
   current: OpenMeteoCurrentResponse;
   hourly: OpenMeteoHourlyResponse;
   daily: OpenMeteoDailyResponse;
@@ -137,7 +141,7 @@ export async function fetchWeather(lat: number, lng: number): Promise<WeatherDat
 
   let response: Response;
   try {
-    response = await fetchInTime(url, [4000, 6000]);
+    response = await fetchInTime(url, { againMs: 1500, limitMs: 8000 });
   } catch (err) {
     throw new Error(
       `Weather fetch failed: network error - ${err instanceof Error ? err.message : String(err)}`
@@ -215,10 +219,10 @@ export async function fetchWeather(lat: number, lng: number): Promise<WeatherDat
   }));
 
   // Today's entry for backward compat
-  const todayDate = new Date().toISOString().slice(0, 10);
+  const todayDate = localDateStr(cityNow(raw.utc_offset_seconds));
   let todayIndex = d.time.findIndex((t) => t === todayDate);
   if (todayIndex === -1) todayIndex = Math.max(0, dailyAll.length - 1);
   const daily = dailyAll[todayIndex];
 
-  return { current, hourly, daily, dailyAll };
+  return { current, hourly, daily, dailyAll, utcOffsetSeconds: raw.utc_offset_seconds };
 }

@@ -1,6 +1,7 @@
 /**
  * Weather computation functions — computeForHour, computeBestWindow, generateBriefingSummary.
  */
+import { cityNow } from "./city-clock";
 import type { WeatherData, HourlyWeather, DailyWeather } from "./weather";
 import type { AirQualityData } from "./air-quality";
 import { getAQICategory } from "./air-quality";
@@ -36,7 +37,7 @@ export interface ComputeForHourParams {
 export function computeForHour(params: ComputeForHourParams): HourBriefing {
   const { hour, weather, airQuality, paces, selectedEffort, runsHot, selectedDayDate, availableDays, useCelsius, useMetric } = params;
   const daily = availableDays.find(d => d.date === selectedDayDate) || weather.daily;
-  const now = new Date();
+  const now = cityNow(weather.utcOffsetSeconds);
 
   // Bound display helpers to current units
   const td = (f: number) => tempDisplay(f, useCelsius);
@@ -192,7 +193,7 @@ function dayConditions(params: ComputeBestWindowParams): { conditions: HourlyCon
   const { weather, selectedDayDate, availableDays, airQuality } = params;
   const daily = availableDays.find(d => d.date === selectedDayDate) || weather.daily;
   const dayHours = weather.hourly.filter(h => h.time.startsWith(selectedDayDate));
-  const now = new Date();
+  const now = cityNow(weather.utcOffsetSeconds);
 
   const past24h = weather.hourly.filter(h => {
     const t = new Date(h.time);
@@ -217,7 +218,7 @@ function dayConditions(params: ComputeBestWindowParams): { conditions: HourlyCon
 
 export function computeBestWindow(params: ComputeBestWindowParams): BestWindowResult {
   const { conditions, daily } = dayConditions(params);
-  return findBestWindow(conditions, daily, { workday: params.workday, formatTemp: (f) => tempDisplay(f, params.useCelsius) });
+  return findBestWindow(conditions, daily, { workday: params.workday, now: cityNow(params.weather.utcOffsetSeconds), formatTemp: (f) => tempDisplay(f, params.useCelsius) });
 }
 
 /** What counts against each hour of the day, from the same costs the best window uses. */
