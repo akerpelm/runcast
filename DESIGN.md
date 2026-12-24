@@ -29,7 +29,8 @@ A road seen from above. Whatever matters is painted on the tarmac: the hour, wha
 - `src/lib/road/view.ts` turns the forecast into what the road needs. Tested.
 - `src/lib/road/paint.js` letters the canvas, to fit the boxes placed by `src/styles/road.css`.
 - `src/lib/road/engine.js` draws the 3D road (three.js). It loads after the page is usable.
-- `src/components/today/road.tsx` shows a still picture first and fades the 3D in. Without WebGL2, or if the graphics chip drops out, the still picture stays.
+- `src/components/today/still-road.tsx` is the simple road: a photograph of the 3D road in the hour's light, with the lettering shaded by a second photograph of the same road painted white. Everyone sees it first. `scripts/shoot-road.mjs` takes the photographs; retake them when the road's look changes.
+- `src/components/today/road.tsx` fades the 3D in over it. The simple road stays without WebGL2 or a graphics card (`can-draw.ts`), if the graphics chip drops out, or if 3D stays under 25 frames a second (`keep-up.ts`), which is remembered for a week.
 - Add `?check` to the address to see shader errors, which are otherwise off because reading them back stalls the page.
 
 ## Speed

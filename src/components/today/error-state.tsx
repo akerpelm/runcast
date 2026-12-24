@@ -4,7 +4,7 @@ import { Wordmark } from "./wordmark";
 export function ErrorState({ retry }: { retry: () => void }) {
   return (
     <section role="alert" className="road-stage dark min-h-dvh text-foreground">
-      <div className="road-ground" data-sky="cloud" aria-hidden="true" />
+      <div className="road-ground" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-10">
         <a href="/" className="inline-flex min-h-16 items-center"><Wordmark /></a>
         <h2 className="page-title mt-8">No forecast yet</h2>

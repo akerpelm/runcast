@@ -10,4 +10,6 @@ export function createRoad(options: {
   font: string;
   onLive: () => void;
   onFail: (error: unknown) => void;
+  /** This device can't keep the road moving. */
+  onSlow: () => void;
 }): Road;
