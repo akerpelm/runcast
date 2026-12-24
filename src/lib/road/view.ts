@@ -81,8 +81,16 @@ export function roadView(view: TodayView): RoadView {
   };
 }
 
-/** Which still picture stands in for the road until it is ready. */
-export function skyOf({ snow, raw, sun }: RoadView): string {
-  const weather = snow ? "snow" : raw.precipitation > 0 ? "rain" : raw.cloudCover > 60 ? "cloud" : "sun";
-  return sun.alt < -0.05 ? `${weather} night` : weather;
+export type Still = "sun" | "low" | "cloud" | "rain" | "snow" | "night" | "rain-night" | "snow-night";
+
+const LOW_SUN = 0.2; // radians, about 11 degrees
+
+/** Which photograph of the road shows this hour. scripts/shoot-road.mjs takes them. */
+export function stillOf({ snow, raw, sun }: Pick<RoadView, "snow" | "raw" | "sun">): Still {
+  const wet = raw.precipitation > 0;
+  if (sun.alt < -0.05) return snow ? "snow-night" : wet ? "rain-night" : "night";
+  if (snow) return "snow";
+  if (wet) return "rain";
+  if (raw.cloudCover > 60) return "cloud";
+  return sun.alt < LOW_SUN ? "low" : "sun";
 }

@@ -1,13 +1,13 @@
 import * as THREE from "three";
 import { rainfall } from "./rain.js"; import { headlamp, QUIET } from "./headlamp.js"; import { canopy } from "./canopy.js"; import { cloth, REAL } from "./cloth.js"; import { litter } from "./litter.js";
-import { Figure } from "./figure.js"; import { bodyOf, CAST, dress, gearFor, outfit } from "./cast.js"; import { still, clamp, lerp } from "./util.js"; import { painter } from "./paint.js";
+import { Figure } from "./figure.js"; import { bodyOf, CAST, dress, gearFor, outfit } from "./cast.js"; import { still, clamp, lerp } from "./util.js"; import { painter } from "./paint.js"; import { frameWatch, SOFTEST } from "./keep-up";
 const GONE = Symbol("road removed");
 /**
  * The road seen from above, for one hour of the forecast.
  * parts: the page elements it lines up with { stage, bar, kit, clock }. first: the view to open on (RoadView in view.ts).
- * onLive runs once it is ready to be shown; onFail if it can't be.
+ * onLive runs once it is ready to be shown; onFail if it can't be; onSlow if this device can't keep it moving.
  */
-export function createRoad({ canvas, parts, first, font, onLive, onFail }) {
+export function createRoad({ canvas, parts, first, font, onLive, onFail, onSlow }) {
 const { stage, bar } = parts, R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }), scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 80);
 R.debug.checkShaderErrors = location.search.includes("check"); /* reading errors back stalls every shader; add ?check when changing one */ R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NeutralToneMapping;
 /** Nearly straight down: enough tilt to see faces turn into caps, shoulders and strides, while the ground still maps straight to the page. */
@@ -137,12 +137,11 @@ function reflect() {
 }
 let gearKey = "", last = 0, was = 0, time = 0;
 function dressAll() { const g = gearFor(v), k = JSON.stringify(g); if (k === gearKey) return; gearKey = k; for (const c of crowd) { c.gear = dress(g, c.who); c.f.wear(outfit(c.gear, c.who)); c.f.root.traverse((o) => { if (o.isMesh) dapple(o.material); }); } }
-/** If this device can't keep up, draw fewer pixels; if that didn't help, the limit is elsewhere, so put them back. */
-let sharp = 1, pace60 = { n: 0, ms: 0, before: 0, done: false };
+let sharp = 1, sharper = 1; const watch = frameWatch();
 function keepUp(ms) {
-  const p = pace60; if (p.done || still || ms > 250 || !live) return; p.ms += ms; if (++p.n < 90) return; const avg = p.ms / p.n; p.n = p.ms = 0;
-  if (p.before && avg > p.before * .9) { sharp = p.was; p.done = true; resize(true); canvas.dataset.sharp = sharp.toFixed(1); return; }
-  if (avg < 18.5 || sharp <= .7) { p.before = 0; return; } p.before = avg; p.was = sharp; sharp = Math.max(.7, sharp - .15); resize(true); canvas.dataset.sharp = sharp.toFixed(1);
+  if (still || !live) return; const next = watch(ms, sharp); if (next === "fine") return;
+  if (next === "give-up") { setTimeout(() => gone || onSlow()); return; } // after this frame, as it removes the road
+  if (next === "soften") { sharper = sharp; sharp = Math.max(SOFTEST, sharp - .15); } else sharp = sharper; resize(true); canvas.dataset.sharp = sharp.toFixed(1);
 }
 let onScreen = true, asleep = false; const looker = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen && asleep) { asleep = false; requestAnimationFrame(frame); } }); looker.observe(stage);
 let live = false, late = false, gone = false, watcher = null; const tick = () => new Promise((go, stop) => requestAnimationFrame((t) => gone ? stop(GONE) : go(t)));

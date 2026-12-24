@@ -26,20 +26,40 @@ function stretch(c, text, x, y, w, h, align = "left", max = 9) { c.save(); c.fon
 const LABEL = () => small ? 15 : 24;
 /** Where each stencil goes, and how far down the last label reaches, so the cleared patch always covers all of them. */
 function kitGrid(L) { const n = pieces(v.kit).length, cols = small ? Math.max(4, Math.ceil(n / (n > 5 ? 2 : 1))) : Math.min(4, Math.max(3, Math.ceil(n / 2))), rows = Math.ceil(n / cols), cw = L.kit.w / cols, rh = Math.min(L.kit.h / Math.max(rows, small ? 1 : 1.6), cw * 1.32), s = Math.min(cw * .72, rh * .72, rh - LABEL() - 10); return { cols, cw, rh, s, bottom: (rows - 1) * rh + s + LABEL() }; }
-function drawPaint(cv) {
+/**
+ * photos: the same road photographed { paint, tar } under this hour's light. The simple version passes them, so its
+ * lettering takes the shadows and lamplight; the 3D road lights the paint itself.
+ */
+function drawPaint(cv, photos) {
   ({ v, small, W, H, dpr } = at = get()); cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, W, H); const L = layout(), [n, ap] = v.time.split(/\s/);
-  const plow = at.snow; if (plow) { c.fillStyle = c.strokeStyle = "#33353c"; c.lineJoin = "round"; for (const [x, y, w, h] of [[L.clock.x - 16, L.clock.y - 14, L.clock.w * .9, L.clock.h + 30], [L.kit.x - 14, L.kit.y - 12, L.kit.w, kitGrid(L).bottom + 24], [L.bar.x - 8, L.bar.y - (small ? 74 : 56), L.bar.w + 16, L.bar.h + (small ? 90 : 76)]]) { c.beginPath(); const N = 40; for (let i = 0; i <= N; i++) c.lineTo(x + w * i / N, y + Math.sin(i * 1.7) * 4 + Math.sin(i * .6) * 6); for (let i = 1; i < 12; i++) c.lineTo(x + w + Math.sin(i * 1.9) * 6 + Math.sin(i * .8) * 5, y + h * i / 12); for (let i = N; i >= 0; i--) c.lineTo(x + w * i / N, y + h + Math.sin(i * 1.3 + 2) * 4 + Math.sin(i * .5) * 5); for (let i = 11; i > 0; i--) c.lineTo(x + Math.sin(i * 1.6) * 6 + Math.sin(i * .7) * 5, y + h * i / 12); c.fill(); } }
+  const letters = []; const plow = at.snow; if (plow) { c.fillStyle = c.strokeStyle = "#33353c"; c.lineJoin = "round"; if (photos) { c.shadowColor = "#33353c"; c.shadowBlur = 12 * dpr; } for (const [x, y, w, h] of [[L.clock.x - 16, L.clock.y - 14, L.clock.w * .9, L.clock.h + 30], [L.kit.x - 14, L.kit.y - 12, L.kit.w, kitGrid(L).bottom + 24], [L.bar.x - 8, L.bar.y - (small ? 74 : 56), L.bar.w + 16, L.bar.h + (small ? 90 : 76)]]) { c.beginPath(); const N = 40; for (let i = 0; i <= N; i++) c.lineTo(x + w * i / N, y + Math.sin(i * 1.7) * 4 + Math.sin(i * .6) * 6); for (let i = 1; i < 12; i++) c.lineTo(x + w + Math.sin(i * 1.9) * 6 + Math.sin(i * .8) * 5, y + h * i / 12); for (let i = N; i >= 0; i--) c.lineTo(x + w * i / N, y + h + Math.sin(i * 1.3 + 2) * 4 + Math.sin(i * .5) * 5); for (let i = 11; i > 0; i--) c.lineTo(x + Math.sin(i * 1.6) * 6 + Math.sin(i * .7) * 5, y + h * i / 12); c.fill(); }
+    c.shadowColor = "transparent"; c.shadowBlur = 0; if (photos?.tar) keepTo(c, photos.tar); }
+  const B = L.bar, cell = B.w / 24, top = B.y + 26, full = B.h - 60;
+  c.fillStyle = "rgba(23,24,27,.62)"; line(c, B.x - 4, top + full + 5, B.w + 8, 27); // fresh tar under the hours, so they read in any light
+  const under = photos && copyOf(cv); if (photos) c.clearRect(0, 0, W, H);
   c.fillStyle = INK.white; const k = L.clock, nw = stretch(c, n, k.x, k.y, k.w * (n.length > 1 ? .70 : .56), k.h, "left", 1.15); clock.dataset.shape = nw / k.h; stretch(c, ap, k.x + nw + k.w * .035, k.y + k.h * .5, k.w * .27, k.h * .5, "left", 1);
   // kit stencils
   const ps = pieces(v.kit), { cols, cw, rh, s, bottom } = kitGrid(L); kit.dataset.bottom = L.kit.y + bottom + 6;
-  ps.forEach(([id, name], i) => { const x = L.kit.x + (i % cols) * cw, y = L.kit.y + Math.floor(i / cols) * rh; c.save(); c.translate(x, y); c.scale(s / 100, s / 100); c.fill(new Path2D(ICON[id])); c.restore(); c.fillStyle = "#fff"; c.font = `800 ${small ? 12 : Math.min(19, cw * .135)}px ${font}`; c.shadowColor = "rgba(20,21,24,.85)"; c.shadowBlur = 7 * dpr; c.fillText(name, x, y + s + LABEL()); c.fillText(name, x, y + s + LABEL()); c.shadowBlur = 0; c.shadowColor = "transparent"; c.fillStyle = INK.white; });
+  ps.forEach(([id, name], i) => { const x = L.kit.x + (i % cols) * cw, y = L.kit.y + Math.floor(i / cols) * rh; c.save(); c.translate(x, y); c.scale(s / 100, s / 100); c.fill(new Path2D(ICON[id])); c.restore(); letters.push(() => { c.fillStyle = "#fff"; c.font = `800 ${small ? 12 : Math.min(19, cw * .135)}px ${font}`; c.shadowColor = "rgba(20,21,24,.85)"; c.shadowBlur = 7 * dpr; c.fillText(name, x, y + s + LABEL()); c.fillText(name, x, y + s + LABEL()); c.shadowBlur = 0; c.shadowColor = "transparent"; c.fillStyle = INK.white; }); });
   // the crossing: 24 stripes, longer is better
-  const B = L.bar, cell = B.w / 24, top = B.y + 26, full = B.h - 60;
-  c.fillStyle = "rgba(23,24,27,.62)"; line(c, B.x - 4, top + full + 5, B.w + 8, 27); // fresh tar under the hours, so they read in any light
-  v.hours.forEach((h, i) => { const q = h.passed ? .06 : [1, .74, .5, .26, .1][h.band], hh = full * q, x = B.x + i * cell + cell * .16, w = cell * .68; c.globalAlpha = h.passed ? .45 : 1; c.fillStyle = h.best ? INK.yellow : INK.white; line(c, x, top + full - hh, w, hh);
-    const gap = Math.abs(i - v.hourIndex), lab = small ? i % 4 === 0 && gap > 3 : gap > (cell < 50 ? 1 : 0) + (cell < 90 ? 1 : 0) - (cell >= 50 && cell < 90 ? 0 : 0); if (lab) { c.fillStyle = "#fff"; c.font = `700 ${small ? 12 : 15}px ${font}`; c.textAlign = "center"; c.fillText(h.short, B.x + (i + .5) * cell, top + full + 23.5); c.textAlign = "left"; }
+   v.hours.forEach((h, i) => { const q = h.passed ? .06 : [1, .74, .5, .26, .1][h.band], hh = full * q, x = B.x + i * cell + cell * .16, w = cell * .68; c.globalAlpha = h.passed ? .45 : 1; c.fillStyle = h.best ? INK.yellow : INK.white; line(c, x, top + full - hh, w, hh);
+    const gap = Math.abs(i - v.hourIndex), lab = small ? i % 4 === 0 && gap > 3 : gap > (cell < 50 ? 1 : 0) + (cell < 90 ? 1 : 0) - (cell >= 50 && cell < 90 ? 0 : 0); if (lab) letters.push(() => { c.globalAlpha = h.passed ? .45 : 1; c.fillStyle = "#fff"; c.font = `700 ${small ? 12 : 15}px ${font}`; c.textAlign = "center"; c.fillText(h.short, B.x + (i + .5) * cell, top + full + 23.5); c.textAlign = "left"; c.globalAlpha = 1; });
     if (h.best) { const bw = small ? 38 : 46, bh = small ? 19 : 22, bx = clamp(B.x + (i + .5) * cell - bw / 2, B.x, B.x + B.w - bw), by = top + full - hh - bh; c.globalAlpha = 1; c.fillStyle = INK.yellow; line(c, bx, by, bw, bh + 1); c.fillStyle = "#17181b"; c.font = `900 ${small ? 13 : 16}px ${font}`; c.textAlign = "center"; c.fillText("Best", bx + bw / 2, by + bh - 5); c.textAlign = "left"; } c.globalAlpha = 1; });
+  if (photos) { shadeBy(cv, c, photos.paint); beneath(c, under); if (photos.dim) dimUnder(c, lettered()); }
+  letters.forEach((letter) => letter());
 }
+/* ---- the simple version: photographs in place of light ---- */
+const copyOf = (cv) => { const e = document.createElement("canvas"); e.width = cv.width; e.height = cv.height; e.getContext("2d").drawImage(cv, 0, 0); return e; };
+/** Fills the canvas with a photo the way CSS "cover" does, so it lines up with the ground behind. */
+const cover = (c, photo) => { const s = Math.max(W / photo.width, H / photo.height), w = photo.width * s, h = photo.height * s; c.drawImage(photo, (W - w) / 2, (H - h) / 2, w, h); };
+const mode = (c, how, draw) => { c.save(); c.globalCompositeOperation = how; draw(); c.restore(); };
+/** Shows the photo only where something is already painted. */
+const keepTo = (c, photo) => mode(c, "source-in", () => cover(c, photo));
+/** Multiplies the paint by its photo, then trims back to the paint's own shape. */
+const shadeBy = (cv, c, photo) => { const shape = copyOf(cv); mode(c, "multiply", () => cover(c, photo)); mode(c, "destination-in", () => c.drawImage(shape, 0, 0, W, H)); };
+const beneath = (c, layer) => mode(c, "destination-over", () => c.drawImage(layer, 0, 0, W, H));
+/** Soft dark tar behind small lettering where the road is bright or busy: only the shadows of boxes drawn far off the canvas. */
+const dimUnder = (c, boxes) => mode(c, "destination-over", () => { c.shadowColor = "rgba(14,13,14,.6)"; c.shadowBlur = (small ? 44 : 110) * dpr; c.shadowOffsetX = 9999 * dpr; for (const b of boxes) c.fillRect(b.x - 9999, b.y, b.w, b.h); });
 /** The boxes holding small lettering, in page pixels: the kit, and the row of hours. Right after drawPaint, which sets the sizes. */
 function lettered() { const L = layout(), g = kitGrid(L); return [{ x: L.kit.x, y: L.kit.y, w: g.cols * g.cw, h: g.bottom + 6 }, { x: L.bar.x, y: L.bar.y + L.bar.h - 32, w: L.bar.w, h: 32 }]; }
 return { layout, drawPaint, lettered };

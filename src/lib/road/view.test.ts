@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { snowOnGround, sunAltitude } from "./view";
+import type { HourlyWeather } from "@/lib/weather";
+import { snowOnGround, stillOf, sunAltitude } from "./view";
 
 const deg = (rad: number) => (rad * 180) / Math.PI;
 
@@ -35,5 +36,23 @@ describe("snowOnGround", () => {
   it("is false on a cold, dry day and before the snow", () => {
     expect(snowOnGround(day([], () => 10), "t12")).toBe(false);
     expect(snowOnGround(day([20], () => 10), "t12")).toBe(false);
+  });
+});
+
+describe("stillOf", () => {
+  const at = (alt: number, { cloudCover = 0, precipitation = 0, snow = false } = {}) =>
+    stillOf({ sun: { alt }, snow, raw: { cloudCover, precipitation } as HourlyWeather });
+  it("follows the sun on a clear day", () => {
+    expect([0.6, 0.1, -0.3].map((alt) => at(alt))).toEqual(["sun", "low", "night"]);
+  });
+  it("puts weather before the sun", () => {
+    expect(at(0.1, { cloudCover: 90 })).toBe("cloud");
+    expect(at(0.6, { cloudCover: 90, precipitation: 0.1 })).toBe("rain");
+    expect(at(0.6, { precipitation: 0.1, snow: true })).toBe("snow");
+  });
+  it("has wet and snowy nights", () => {
+    expect(at(-0.3, { precipitation: 0.1 })).toBe("rain-night");
+    expect(at(-0.3, { snow: true })).toBe("snow-night");
+    expect(at(-0.3, { cloudCover: 90 })).toBe("night");
   });
 });
